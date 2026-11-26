@@ -66,7 +66,7 @@ class PostReservationCreated extends MRIPostResNotifier
         MriAttributeValues::set(
             $seriesId,
             MriPostResSettings::logbookLinkAttributeId(),
-            $this->logbookLink($reservationSeries, $instance, $responseIds)
+            $this->logbookLink($reservationSeries, $instance, $responseIds, $this->logbookToken($context, $instance))
         );
 
         MriAttributeValues::replaceIfPresent(
@@ -80,7 +80,8 @@ class PostReservationCreated extends MRIPostResNotifier
     {
         $seriesId = $reservationSeries->SeriesId();
         $linkText = MriMessages::text(MriMessages::SCREENING_LINK_TEXT);
-        $token = $instance->ReferenceNumber();
+        // a later visit shares the participant of its study, so the link must carry that participant's token
+        $token = $context->screening->participantToken ?? $instance->ReferenceNumber();
         $baseUrl = MriPostResSettings::lsBaseUrl();
 
         if ($context->showScreeningLink) {

@@ -58,6 +58,18 @@ class ScreeningPlannerTest extends TestBase
         $this->assertSame('SHARED', $context->screening->participantToken);
     }
 
+    public function testLaterVisitOfAnIncompleteStudyShowsTheScreeningLinkOfItsParticipant()
+    {
+        $directory = ['firstname:HOF_001' => new Participant('SHARED', '7', 'HOF_001', false)];
+
+        $context = $this->planner($directory)->forNewReservation($this->multi('REF-3'));
+
+        $this->assertFalse($context->createParticipant);
+        $this->assertTrue($context->showScreeningLink);
+        $this->assertTrue($context->screening->isMultiX);
+        $this->assertFalse($context->screening->completed);
+    }
+
     public function testPhantomReservationIsCompleteAndNeverLooksUpLimesurvey()
     {
         $directory = new class () implements ParticipantDirectory {

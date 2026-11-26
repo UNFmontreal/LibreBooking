@@ -117,7 +117,7 @@ final class ScreeningPlanner
         // a multi-session reservation without a participant is the first visit, later visits share its participant
         $isFirstVisit = $byName === null;
 
-        return ['completed' => $completed, 'show' => $isFirstVisit, 'create' => $isFirstVisit, 'multi1' => $isFirstVisit, 'multiX' => !$isFirstVisit, 'byName' => $byName];
+        return ['completed' => $completed, 'show' => !$completed, 'create' => $isFirstVisit, 'multi1' => $isFirstVisit, 'multiX' => !$isFirstVisit, 'byName' => $byName];
     }
 
     /**
@@ -183,7 +183,7 @@ final class ScreeningPlanner
             // the old first visit or phantom had no participant of its own to rename
             $plan['create'] = $old->isMulti() || $old->isPhantom;
         } elseif ($byName !== null) {
-            $plan['show'] = false;
+            $plan['show'] = !$plan['completed'];
             $plan['create'] = false;
         } else {
             $plan['show'] = true;
@@ -220,7 +220,7 @@ final class ScreeningPlanner
             $plan['completed'] = false;
             $plan['show'] = true;
         } else {
-            $plan['show'] = false;
+            $plan['show'] = !$plan['completed'];
         }
 
         return $plan;

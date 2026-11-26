@@ -279,19 +279,29 @@ abstract class MRIPostResNotifier implements IReservationNotificationService
     }
 
     /**
+     * The token of the logbook link: the participant of the screening, so a later visit shares the logbook of its
+     * study like it shares the screening; the reservation's own reference otherwise.
+     */
+    protected function logbookToken(MriReservationContext $context, $instance): string
+    {
+        return $context->screening->participantToken ?? $instance->ReferenceNumber();
+    }
+
+    /**
      * Builds the placeholder values of the logbook link for one reservation instance.
      *
      * @param ReservationSeries|ExistingReservationSeries $series
      * @param Reservation $instance
      * @param int[] $responseIds screening response ids, [0] and [1]
+     * @param string $token the logbook token, see logbookToken()
      */
-    protected function logbookLink($series, $instance, array $responseIds): string
+    protected function logbookLink($series, $instance, array $responseIds, string $token): string
     {
         $timezone = $series->BookedBy()->Timezone;
         $values = [
             '[LS_BASEURL]' => MriPostResSettings::lsBaseUrl(),
             '[LogbookSurveyID]' => (string) MriPostResSettings::logbookSurveyId(),
-            '[TOKEN]' => $instance->ReferenceNumber(),
+            '[TOKEN]' => $token,
             '[session_name]' => urlencode($this->sessionName($series)),
             '[RA]' => urlencode($this->researchAssociate($series)),
             '[START_TIME]' => $instance->StartDate()->ToTimezone($timezone)->Format('H:i'),

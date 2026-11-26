@@ -22,8 +22,7 @@ use LibreBooking\Mri\Settings;
  * the post-reservation notifiers and the valid screening cron write them:
  *  - a phantom reservation has no screening participant, so its screening link says the screening is completed;
  *  - a screened reservation links to the answers of its screening (or says completed when it has none);
- *  - a reservation still to be screened links to the survey token page, or says not completed when a later visit of a
- *    multi-session study relies on the first visit.
+ *  - a reservation still to be screened links to the survey token page, or says not completed when no link is due.
  * The logbook link is only built for reservations whose screening is completed, like the notifiers do.
  *
  * A non-phantom reservation without a screening participant in LimeSurvey is reported and left unchanged. LimeSurvey is
@@ -209,8 +208,8 @@ final class LinkMigrationJob
         return strtr($this->settings->linkToLogbook, [
             '[LS_BASEURL]' => $this->settings->lsBaseUrl,
             '[LogbookSurveyID]' => (string) $this->settings->logbookSurveyId,
-            // the logbook of a reservation is recorded against its own token, as the post-reservation notifiers do
-            '[TOKEN]' => $reservation->referenceNumber,
+            // the logbook is recorded against the participant's token, as the post-reservation notifiers do
+            '[TOKEN]' => $state?->participantToken ?? $reservation->referenceNumber,
             '[session_name]' => urlencode($reservation->sessionName),
             '[RA]' => urlencode($reservation->ra),
             '[START_TIME]' => $reservation->start->format('H:i'),

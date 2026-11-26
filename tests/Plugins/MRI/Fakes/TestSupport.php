@@ -36,7 +36,7 @@ final class TestSupport
             notCompletedText: 'Not complete',
             linkToLogbook: 'https://ls/logbook?token=[TOKEN]&id=[URL_ID]',
             logbookLinkText: 'Logbook',
-            screeningNotCompletedText: 'not yet screened',
+            screeningNotCompletedText: 'not yet screened: {LINK}',
             screeningEmailSubject: 'Screening for {SESSION}',
             screeningEmailBody: 'Hi {FIRST}, {SCREENING_NOT_COMPLETED}: {LINK}',
             logbookEmailSubject: 'Logbook for {SESSION}',

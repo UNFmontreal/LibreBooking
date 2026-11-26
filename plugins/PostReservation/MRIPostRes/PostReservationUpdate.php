@@ -186,8 +186,9 @@ class PostReservationUpdate extends MRIPostResNotifier
     {
         $seriesId = $reservationSeries->SeriesId();
 
-        // the logbook link opens the logbook of this reservation's token, so the participant has to exist
-        $this->ensureLogbookParticipant($lsClient, $sessionKey, $instance->ReferenceNumber());
+        // the logbook link opens the logbook of the token, so the participant has to exist
+        $logbookToken = $this->logbookToken($context, $instance);
+        $this->ensureLogbookParticipant($lsClient, $sessionKey, $logbookToken);
         $responseIds = $this->isPhantom($reservationSeries)
             ? [0, 0]
             : $this->screeningResponseIds($lsClient, $sessionKey, $context->screening->participantName, $surveyId, true);
@@ -195,7 +196,7 @@ class PostReservationUpdate extends MRIPostResNotifier
         MriAttributeValues::set(
             $seriesId,
             MriPostResSettings::logbookLinkAttributeId(),
-            $this->logbookLink($reservationSeries, $instance, $responseIds)
+            $this->logbookLink($reservationSeries, $instance, $responseIds, $logbookToken)
         );
 
         MriAttributeValues::set(
@@ -209,7 +210,8 @@ class PostReservationUpdate extends MRIPostResNotifier
     {
         $seriesId = $reservationSeries->SeriesId();
         $linkText = MriMessages::text(MriMessages::SCREENING_LINK_TEXT);
-        $token = $instance->ReferenceNumber();
+        // a later visit shares the participant of its study, so the link must carry that participant's token
+        $token = $context->screening->participantToken ?? $instance->ReferenceNumber();
         $baseUrl = MriPostResSettings::lsBaseUrl();
 
         if ($context->showScreeningLink) {

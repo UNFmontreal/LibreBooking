@@ -72,9 +72,11 @@ final class ScreeningReminderJob
             '{END}' => $reservation->end->format($this->settings->timeFormat),
             '{SESSION}' => $reservation->sessionName,
             '{TOKEN}' => $reservation->referenceNumber,
-            '{SCREENING_NOT_COMPLETED}' => $this->settings->screeningNotCompletedText,
             '{LINK}' => $this->surveyUrl($reservation->referenceNumber),
         ];
+        // the not-completed text is a template of its own: its {LINK} is filled before it is put in the body,
+        // because strtr() does not replace the placeholders that a replacement value contains
+        $values['{SCREENING_NOT_COMPLETED}'] = strtr($this->settings->screeningNotCompletedText, $values);
 
         $this->mailer->send(
             $reservation->ownerEmail,

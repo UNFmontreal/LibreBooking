@@ -31,7 +31,8 @@ class ScreeningReminderJobTest extends TestBase
         $this->assertSame(1, $sent);
         $this->assertSame('owner@example.test', $mailer->sent[0]['to']);
         $this->assertSame('Screening for ANT_001', $mailer->sent[0]['subject']);
-        $this->assertStringContainsString('Hi Jane, not yet screened: https://ls/12/token/REF-1', $mailer->sent[0]['body']);
+        $this->assertSame('Hi Jane, not yet screened: https://ls/12/token/REF-1: https://ls/12/token/REF-1', $mailer->sent[0]['body']);
+        $this->assertStringNotContainsString('{LINK}', $mailer->sent[0]['body']);
     }
 
     public function testCompletedScreeningIsNotReminded()
