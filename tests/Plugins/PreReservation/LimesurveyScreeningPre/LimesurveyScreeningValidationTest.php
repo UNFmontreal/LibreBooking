@@ -169,7 +169,7 @@ class LimesurveyScreeningValidationTest extends TestBase
             $requests[] = $request;
             return null;
         });
-        $studies = fn (): StudyCatalog => StudyCatalog::fromDownload(self::URL, 3600, $this->cacheFile, fn (string $url): ?string => self::JSON);
+        $studies = fn (): StudyCatalog => StudyCatalog::fromDownload(self::URL, 3600, $this->cacheFile, fn (string $url): string => self::JSON);
         $settings = new LimesurveyScreeningSettings([self::RESOURCE], self::SESSION_ATTRIBUTE, self::PHANTOM_ATTRIBUTE, self::MSG_REQUIRED, self::MSG_INVALID_SESSION, self::MSG_UNAVAILABLE);
         $validation = new LimesurveyScreeningValidation($this->validBase(), $settings, false, $studies, $rules, $this->createMock(IReservationRepository::class));
 
@@ -356,7 +356,7 @@ class LimesurveyScreeningValidationTest extends TestBase
         ?IReservationRepository $reservations = null,
         ?callable $checkLogbook = null
     ): LimesurveyScreeningValidation {
-        $studies = fn (): StudyCatalog => StudyCatalog::fromDownload(self::URL, 3600, $this->cacheFile, $fetcher ?? fn (string $url): ?string => self::JSON);
+        $studies = fn (): StudyCatalog => StudyCatalog::fromDownload(self::URL, 3600, $this->cacheFile, $fetcher ?? fn (string $url): string => self::JSON);
 
         $settings = new LimesurveyScreeningSettings(
             monitoredResourceIds: [self::RESOURCE],

@@ -76,7 +76,7 @@ class StudyCatalogDownloadTest extends TestBase
     public function testDownloadIsCachedForLaterRequests()
     {
         $calls = 0;
-        $fetcher = function (string $url) use (&$calls): ?string {
+        $fetcher = function (string $url) use (&$calls): string {
             $calls++;
             return self::JSON;
         };
@@ -93,14 +93,14 @@ class StudyCatalogDownloadTest extends TestBase
     public function testStudiesAreLoadedOnlyOncePerInstance()
     {
         $calls = 0;
-        $fetcher = function (string $url) use (&$calls): ?string {
+        $fetcher = function (string $url) use (&$calls): string {
             $calls++;
             return self::JSON;
         };
 
         $source = StudyCatalog::fromDownload(self::URL, 0, $this->cacheFile, $fetcher);
-        $source->studies();
-        $source->studies();
+        $this->assertCount(2, $source->studies());
+        $this->assertCount(2, $source->studies());
 
         $this->assertSame(1, $calls);
     }
@@ -108,13 +108,13 @@ class StudyCatalogDownloadTest extends TestBase
     public function testZeroTtlDownloadsEveryTimeAndDoesNotWriteCache()
     {
         $calls = 0;
-        $fetcher = function (string $url) use (&$calls): ?string {
+        $fetcher = function (string $url) use (&$calls): string {
             $calls++;
             return self::JSON;
         };
 
-        (StudyCatalog::fromDownload(self::URL, 0, $this->cacheFile, $fetcher))->studies();
-        (StudyCatalog::fromDownload(self::URL, 0, $this->cacheFile, $fetcher))->studies();
+        $this->assertCount(2, StudyCatalog::fromDownload(self::URL, 0, $this->cacheFile, $fetcher)->studies());
+        $this->assertCount(2, StudyCatalog::fromDownload(self::URL, 0, $this->cacheFile, $fetcher)->studies());
 
         $this->assertSame(2, $calls);
         $this->assertFileDoesNotExist($this->cacheFile);
@@ -129,7 +129,7 @@ class StudyCatalogDownloadTest extends TestBase
 
     public function testInvalidDownloadWithoutCacheReturnsNullAndWritesNothing()
     {
-        $source = StudyCatalog::fromDownload(self::URL, 3600, $this->cacheFile, fn (string $url): ?string => 'not json');
+        $source = StudyCatalog::fromDownload(self::URL, 3600, $this->cacheFile, fn (string $url): string => 'not json');
 
         $this->assertNull($source->studies());
         $this->assertFileDoesNotExist($this->cacheFile);
@@ -150,7 +150,7 @@ class StudyCatalogDownloadTest extends TestBase
         file_put_contents($this->cacheFile, '{"x": {"regex": "^cached$"}}');
 
         $calls = 0;
-        $fetcher = function (string $url) use (&$calls): ?string {
+        $fetcher = function (string $url) use (&$calls): string {
             $calls++;
             return self::JSON;
         };

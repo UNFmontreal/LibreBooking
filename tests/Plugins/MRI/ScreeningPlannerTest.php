@@ -164,7 +164,7 @@ class ScreeningPlannerTest extends TestBase
     {
         $directory = ['token:REF-2' => new Participant('REF-2', '8', 'HOF_001', false)];
 
-        $context = $this->planner($directory, fn (): ?string => 'REF-3')->forUpdate($this->multi('REF-2'), $this->multi('REF-2'), true);
+        $context = $this->planner($directory, fn (): string => 'REF-3')->forUpdate($this->multi('REF-2'), $this->multi('REF-2'), true);
 
         $this->assertEquals(new ParticipantHandover('REF-3', ParticipantHandover::TOKEN_AND_RESPONSE), $context->handover);
         $this->assertNull($context->deleteParticipantId);
@@ -196,7 +196,7 @@ class ScreeningPlannerTest extends TestBase
     {
         $directory = ['token:REF-2' => new Participant('REF-2', '8', 'HOF_001', false)];
 
-        $context = $this->planner($directory, fn (): ?string => 'REF-3')->forDeletion($this->multi('REF-2'));
+        $context = $this->planner($directory, fn (): string => 'REF-3')->forDeletion($this->multi('REF-2'));
 
         $this->assertEquals(new ParticipantHandover('REF-3', ParticipantHandover::TOKEN), $context->handover);
         $this->assertTrue($context->deleteResponses);
@@ -207,7 +207,7 @@ class ScreeningPlannerTest extends TestBase
     {
         $directory = ['token:REF-2' => new Participant('REF-2', '8', 'HOF_001', true)];
 
-        $context = $this->planner($directory, fn (): ?string => 'REF-3')->forDeletion($this->multi('REF-2'));
+        $context = $this->planner($directory, fn (): string => 'REF-3')->forDeletion($this->multi('REF-2'));
 
         $this->assertEquals(new ParticipantHandover('REF-3', ParticipantHandover::LASTNAME), $context->handover);
         $this->assertFalse($context->deleteResponses);

@@ -44,11 +44,11 @@ final readonly class ScreeningState
         $ethic = $match->study->ethic;
 
         if (($byToken !== null && $isMulti) || (!$isMulti && !$isPhantom)) {
-            return new self($referenceNumber, $byToken?->completed ?? false, $isMulti, $isMulti, false, $participantName, $ethic);
+            return new self($referenceNumber, $byToken->completed ?? false, $isMulti, $isMulti, false, $participantName, $ethic);
         }
 
         if ($isMulti) {
-            return new self($byName?->token, $byName?->completed ?? false, true, false, true, $participantName, $ethic);
+            return new self($byName?->token, $byName->completed ?? false, true, false, true, $participantName, $ethic);
         }
 
         // a single-session phantom reservation has no screening participant

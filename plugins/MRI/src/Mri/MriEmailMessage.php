@@ -25,6 +25,9 @@ final class MriEmailMessage implements \IEmailMessage
         return 'UTF-8';
     }
 
+    /**
+     * @return \EmailAddress[]
+     */
     public function To()
     {
         return [$this->to];
@@ -35,11 +38,17 @@ final class MriEmailMessage implements \IEmailMessage
         return $this->from;
     }
 
+    /**
+     * @return \EmailAddress[]
+     */
     public function CC()
     {
         return [];
     }
 
+    /**
+     * @return \EmailAddress[]
+     */
     public function BCC()
     {
         return [];

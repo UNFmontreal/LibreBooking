@@ -30,6 +30,6 @@ final readonly class StudyMatch
             return null;
         }
 
-        return implode('_', array_filter([$this->prefix, $this->subject], 'strlen'));
+        return implode('_', array_filter([$this->prefix, $this->subject], fn (string $part): bool => $part !== ''));
     }
 }

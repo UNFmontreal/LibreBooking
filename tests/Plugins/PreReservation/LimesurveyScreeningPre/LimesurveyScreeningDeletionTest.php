@@ -88,7 +88,7 @@ class LimesurveyScreeningDeletionTest extends TestBase
     private function directory(): ParticipantDirectory
     {
         return new class () implements ParticipantDirectory {
-            public function participant(array $query): ?Participant
+            public function participant(array $query): Participant
             {
                 return new Participant('REF-1', '4', 'ANT_001', false);
             }
@@ -110,7 +110,7 @@ class LimesurveyScreeningDeletionTest extends TestBase
             unfTechnicalIssueAttributeId: self::UNF_ATTRIBUTE,
         );
 
-        $studies = fn (): StudyCatalog => StudyCatalog::fromDownload(self::URL, 3600, $this->cacheFile, fn (string $url): ?string => self::JSON);
+        $studies = fn (): StudyCatalog => StudyCatalog::fromDownload(self::URL, 3600, $this->cacheFile, fn (string $url): string => self::JSON);
         $planner = new ScreeningPlanner($directory, self::SESSION_ATTRIBUTE, fn (): ?string => null);
 
         return new LimesurveyScreeningDeletion($base, $settings, $studies, $planner, $checkLogbook);

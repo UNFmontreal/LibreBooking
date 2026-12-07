@@ -151,7 +151,10 @@ class LimesurveyScreeningValidation implements IReservationValidationService
      */
     private function storedReservation($series)
     {
-        return $this->reservations->LoadByReferenceNumber($series->CurrentInstance()->ReferenceNumber());
+        /** @var ExistingReservationSeries|object|null $stored the repository returns null when there is none */
+        $stored = $this->reservations->LoadByReferenceNumber($series->CurrentInstance()->ReferenceNumber());
+
+        return $stored;
     }
 
     private function denied(string $message): ReservationValidationResult

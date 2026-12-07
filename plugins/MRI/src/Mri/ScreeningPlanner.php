@@ -66,7 +66,7 @@ final class ScreeningPlanner
     {
         $participant = $this->participants->participant(['token' => $old->reference]);
         $plan = [
-            'completed' => $participant?->completed ?? false,
+            'completed' => $participant->completed ?? false,
             'show' => false,
             'create' => false,
             'multi1' => $old->isMulti() && $participant !== null,
@@ -108,7 +108,7 @@ final class ScreeningPlanner
         }
 
         $byName = $this->participants->participant(['firstname' => $facts->participantName()]);
-        $completed = $byName?->completed ?? false;
+        $completed = $byName->completed ?? false;
 
         if (!$facts->isMulti()) {
             return ['completed' => $completed, 'show' => !$completed, 'create' => $byName === null, 'multi1' => false, 'multiX' => false, 'byName' => $byName];
@@ -210,7 +210,7 @@ final class ScreeningPlanner
             $plan['deleteId'] = self::idOf($oldParticipant);
             $plan['deleteResponses'] = true;
         } elseif (!$new->isPhantom && !$new->isMulti()) {
-            $plan['completed'] = $oldParticipant?->completed ?? false;
+            $plan['completed'] = $oldParticipant->completed ?? false;
             $plan['show'] = !$plan['completed'];
         } elseif ($oldParticipant !== null) {
             $plan['show'] = true;

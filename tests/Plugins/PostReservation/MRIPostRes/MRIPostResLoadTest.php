@@ -14,8 +14,8 @@ class MRIPostResLoadTest extends TestBase
     {
         $this->assertTrue(class_exists(MRIPostRes::class));
         $this->assertTrue(class_exists(MRIPostResNotifier::class) || class_exists('MRIPostResNotifier'));
-        $this->assertTrue(is_subclass_of(PostReservationCreated::class, MRIPostResNotifier::class));
-        $this->assertTrue(is_subclass_of(PostReservationUpdate::class, MRIPostResNotifier::class));
-        $this->assertTrue(is_subclass_of(PostReservationDeleted::class, MRIPostResNotifier::class));
+        $this->assertTrue((new ReflectionClass(PostReservationCreated::class))->isSubclassOf(MRIPostResNotifier::class));
+        $this->assertTrue((new ReflectionClass(PostReservationUpdate::class))->isSubclassOf(MRIPostResNotifier::class));
+        $this->assertTrue((new ReflectionClass(PostReservationDeleted::class))->isSubclassOf(MRIPostResNotifier::class));
     }
 }

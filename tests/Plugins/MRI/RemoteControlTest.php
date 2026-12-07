@@ -30,10 +30,10 @@ class RemoteControlTest extends TestBase
         $calls = [];
         $remote = $this->remote($calls);
 
+        $this->expectException(RuntimeException::class);
         try {
             $remote->withSession(fn () => throw new RuntimeException('boom'));
-            $this->fail('exception expected');
-        } catch (RuntimeException $ex) {
+        } finally {
             $this->assertSame('release_session_key', end($calls)[0]);
         }
     }

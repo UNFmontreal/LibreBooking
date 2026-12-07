@@ -246,7 +246,7 @@ final class RemoteControl
     }
 
     /**
-     * @phpstan-assert-if-true array{status: mixed} $result
+     * @phpstan-assert-if-true array{status: mixed, error_code?: mixed} $result
      */
     private static function isFailure(mixed $result): bool
     {

@@ -125,7 +125,7 @@ final class LinkMigrationJob
                 continue;
             }
             $current = $this->attributes->read($reservation->seriesId, $attributeId);
-            if ($current === $wanted || ($wanted === '' && ($current === null || $current === ''))) {
+            if ($current === $wanted || ($wanted === '' && $current === null)) {
                 continue;
             }
 
@@ -219,7 +219,7 @@ final class LinkMigrationJob
             '[LS_BASEURL]' => $this->settings->lsBaseUrl,
             '[LogbookSurveyID]' => (string) $this->settings->logbookSurveyId,
             // the logbook is recorded against the participant's token, as the post-reservation notifiers do
-            '[TOKEN]' => $state?->participantToken ?? $reservation->referenceNumber,
+            '[TOKEN]' => $state->participantToken ?? $reservation->referenceNumber,
             '[session_name]' => urlencode($reservation->sessionName),
             '[RA]' => urlencode($reservation->ra),
             '[START_TIME]' => $reservation->start->format('H:i'),
