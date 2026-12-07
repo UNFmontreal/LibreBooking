@@ -26,13 +26,8 @@ class cz extends en_us
         $dates['short_reservation_date'] = 'j.n.Y H:i';
         $dates['dashboard'] = 'j.n. H:i';
         $dates['period_time'] = 'H:i';
-        $dates['mobile_reservation_date'] = 'j.n. H:i';
-        $dates['general_date_js'] = 'd.m.yy';
-        $dates['general_time_js'] = 'h:mm tt';
-        $dates['momentjs_datetime'] = 'D.M.YY hh:mm';
         $dates['calendar_time'] = 'h:mmt';
         $dates['calendar_dates'] = 'j.n.';
-        $dates['embedded_date'] = 'j.n.';
         $dates['embedded_time'] = 'H:i';
         $dates['embedded_datetime'] = 'j.n. H:i';
         $dates['report_date'] = '%d.%m.';
@@ -81,7 +76,6 @@ class cz extends en_us
         $strings['Password'] = 'Heslo';
         $strings['PasswordConfirmation'] = 'Potvrdit heslo';
         $strings['DefaultPage'] = 'Výchozí hlavní stránka';
-        $strings['MyCalendar'] = 'Můj kalendář';
         $strings['ScheduleCalendar'] = 'Plánovací kalendář';
         $strings['Registration'] = 'Registrace';
         $strings['NoAnnouncements'] = 'Není naplánováno žádné dočasné uzavření provozu.';
@@ -103,8 +97,6 @@ class cz extends en_us
         $strings['Monthly'] = 'Měsíční';
         $strings['Yearly'] = 'Roční';
         $strings['RepeatPrompt'] = 'Opakování';
-        $strings['hours'] = 'hodina';
-        $strings['days'] = '. den';
         $strings['weeks'] = '. týden';
         $strings['months'] = '. měsíc';
         $strings['years'] = '. rok';
@@ -175,19 +167,15 @@ class cz extends en_us
         $strings['ResourceCapacityNone'] = 'Tento prostředek má neomezenou kapacitu';
         $strings['AddNewResource'] = 'Přidat nový prostředek';
         $strings['AddNewUser'] = 'Přidat nového uživatele';
-        $strings['AddUser'] = 'Přidat uživatele';
-        $strings['Schedule'] = 'Plánování';
         $strings['AddResource'] = 'Přidat prostředek';
         $strings['Capacity'] = 'Kapacita';
         $strings['Access'] = 'Přístup';
         $strings['Duration'] = 'Trvání';
         $strings['Active'] = 'Aktivní';
         $strings['Inactive'] = 'Vypnuto';
-        $strings['ResetPassword'] = 'Obnovit heslo';
         $strings['LastLogin'] = 'Poslední přihlášení';
         $strings['Search'] = 'Hledání';
         $strings['ResourcePermissions'] = 'Oprávnění prostředků';
-        $strings['Reservations'] = 'Rezervace';
         $strings['Groups'] = 'Skupiny';
         $strings['ResetPassword'] = 'Resetovat heslo';
         $strings['AllUsers'] = 'Všichni uživatelé';
@@ -222,7 +210,6 @@ class cz extends en_us
         $strings['ReservationDescription'] = 'Volitelný popis';
         $strings['ResourceList'] = 'Rezervované prostředky';
         $strings['Accessories'] = 'Příslušenství';
-        $strings['ParticipantList'] = 'Seznam účastníků';
         $strings['InvitationList'] = 'Pozvání';
         $strings['AccessoryName'] = 'Název příslušenství';
         $strings['QuantityAvailable'] = 'Dostupné množství';
@@ -279,7 +266,6 @@ class cz extends en_us
         $strings['ReservationRemoved'] = 'Rezervace byla odstraněna.';
         $strings['ReservationRequiresApproval'] = 'Jedna nebo více rezervací vyžadují schválení. Do té doby budou označeny jako nevyřízené.';
         $strings['YourReferenceNumber'] = 'Referenční číslo: %s';
-        $strings['UpdatingReservation'] = 'Obnovení rezervace';
         $strings['ChangeUser'] = 'Změnit uživatele';
         $strings['MoreResources'] = 'Přidat další prostředek';
         $strings['ReservationLength'] = 'Délka rezervace';
@@ -315,7 +301,6 @@ class cz extends en_us
         $strings['WhatRolesApplyToThisGroup'] = 'Jaká role se vztahuje k této skupině?';
         $strings['WhoCanManageThisGroup'] = 'Kdo může spravovat tuto skupinu?';
         $strings['WhoCanManageThisSchedule'] = 'Kdo může spravovat tento kalendář?';
-        $strings['AddGroup'] = 'Přidat skupinu';
         $strings['AllQuotas'] = 'Všechny kvóty';
         $strings['QuotaReminder'] = 'Nezapomeňte: Kvóty se uplatňují na základě nastavení časového pásma.';
         $strings['AllReservations'] = 'Všechny rezervace';
@@ -833,7 +818,6 @@ class cz extends en_us
         $strings['PendingApprovalReservations'] = 'Rezervace čekající na schválení';
         $strings['LaterThisMonth'] = 'Později tento měsíc';
         $strings['LaterThisYear'] = 'Později letos';
-        $strings['Remaining'] = 'Zbývající';
         //End Pending Approval Reservations in Dashboard
 
         //Missing Check In/Out Reservations in Dashboard

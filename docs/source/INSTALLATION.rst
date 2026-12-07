@@ -12,6 +12,12 @@ Fresh Installation
 Server Configuration
 ~~~~~~~~~~~~~~~~~~~~
 
+LibreBooking requires PHP 8.4 or newer. The project only aims to support the
+current PHP release and the release before it (PHP 8.5 and 8.4 as of
+2026-11-16), so the minimum PHP version rises as new PHP versions are
+released. Each increase is announced as a breaking change in the release
+notes of a major release.
+
 In an **Apache** or similar server environment, some required modules
 for LibreBooking may not be enabled by default. The following modules
 (or their equivalents) are often not enabled as part of a standard
@@ -189,6 +195,17 @@ This password is required to access the installer.
 
 Then, navigate to the ``/Web/install`` directory in a web browser and follow
 the on-screen instructions.
+
+The installer only installs into a database that does not exist yet or that
+contains no tables. It never drops or empties an existing database: if the
+database already has tables, the installation is refused and nothing is
+changed.
+
+The "Create the database user" option keeps an account that already exists,
+including its password and the rights it already has, and grants it rights on
+the LibreBooking database. If that existing password differs from the one
+in ``config.php``, the installer stops before it creates any tables. Correct
+one of the two and run the installation again.
 
 .. note::
    Some may see directory permission issues displayed on the page.
@@ -410,22 +427,17 @@ Phing build configuration.
 Prerequisites
 ~~~~~~~~~~~~~
 
--  PHP with MySQL support
+-  PHP
 -  `Phing <https://www.phing.info/>`__ build tool
--  MySQL server access for database setup
 -  Composer for PHP dependencies
 
 Build Process
 ~~~~~~~~~~~~~
 
-The build process is configured in ``build.xml`` and includes several targets:
-
-**Database Setup:**
-
-.. code-block:: bash
-
-   # Set up a fresh database with latest schema
-   phing setup.db
+The build process is configured in ``build.xml``. It only packages the
+application; it does not set up or upgrade a database. To set up a fresh
+database see `Manual Database Setup`_, and to upgrade an existing one see
+`Upgrading`_.
 
 **Package Creation:**
 
@@ -452,17 +464,6 @@ The build process automatically excludes development files:
 -  Testing files and documentation
 -  Version control files
 -  Build artifacts
-
-**Database Upgrades:**
-
-For upgrading existing installations:
-
-.. code-block:: bash
-
-   # Upgrade database to latest version
-   phing upgrade.db
-
-This will run any pending database migrations from the ``database_schema/upgrades/`` directory.
 
 **Database File Combination:**
 
@@ -730,17 +731,46 @@ Automatical Database Upgrade
 Manual Database Upgrade
 '''''''''''''''''''''''
 
-| The packaged database scripts make assumptions about your desired
-  database configuration and set default values. Please edit them to
-  suit your environment before running. The files are located in
-  ``librebooking/database_schema/upgrades.`` Depending on your current
-  version, import the ``upgrade.sql`` file within each subdirectory to
-  get to the current version (we recommend
-  `adminer <https://www.adminer.org/>`__ for this)
-| For example, if you are running version 2.0 and the current version is
-  2.2 then you should run
-  ``librebooking/database_schema/upgrade/2.1/upgrade.sql`` then
-  ``librebooking/database_schema/upgrade/2.2/upgrade.sql``
+The upgrade scripts are located in ``librebooking/database_schema/upgrades/``,
+with one subdirectory per database schema version (``2.1``, ``2.2``, and so
+on). The schema version is separate from the LibreBooking release number.
+
+To find the schema version of your database, run:
+
+.. code-block:: sql
+
+   SELECT MAX(version_number) FROM dbversion;
+
+Two very old installations need care when reading the result:
+
+-  If the ``dbversion`` table does not exist, the database is at version 2.0.
+-  If the query returns 2.1 but a ``custom_attributes`` table already exists,
+   the database is really at version 2.2. The original 2.2 upgrade did not
+   record its version number. Do **not** import the 2.2 scripts again: they
+   drop and recreate the custom attribute tables, which deletes their data.
+   Use the automatic upgrade instead, which detects this case, or start from
+   version 2.3.
+
+Import the scripts for every version higher than that one, in ascending
+version order (we recommend `adminer <https://www.adminer.org/>`__ for this).
+Which files to import depends on how you obtained LibreBooking:
+
+-  **Release package (ZIP):** each version subdirectory contains a combined
+   ``upgrade.sql``. Import that file.
+-  **Source checkout (git):** there is no ``upgrade.sql``. Import
+   ``schema.sql`` first and then ``data.sql`` from each version subdirectory.
+
+For example, if your database is at version 2.0 and the scripts go up to 2.2,
+a release package needs
+``librebooking/database_schema/upgrades/2.1/upgrade.sql`` and then
+``librebooking/database_schema/upgrades/2.2/upgrade.sql``. From a source
+checkout, import ``upgrades/2.1/schema.sql``, ``upgrades/2.1/data.sql``,
+``upgrades/2.2/schema.sql`` and ``upgrades/2.2/data.sql``, in that order.
+
+.. warning::
+   Back up your database first, and only import versions that have not been
+   applied yet. Most upgrade scripts are not safe to run twice, and some of
+   the older ones drop and recreate tables.
 
 Migrating from version 1.2
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -812,7 +842,7 @@ client applications.
 Prerequisites
 ^^^^^^^^^^^^^
 
--  PHP 8.2 or greater
+-  PHP 8.4 or greater
 -  To use ‘friendly’ URLs, mod_rewrite or URL rewriting must be enabled
 -  Your web server must accept all verbs: GET, POST, PUT, DELETE
 

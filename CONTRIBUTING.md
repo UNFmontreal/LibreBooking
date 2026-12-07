@@ -59,8 +59,8 @@ about.
 
 ## Getting Started
 
-* **Ensure you have an up-to-date `develop` branch:** Fork the repository and make
-sure your `develop` branch is synced with the upstream project before creating
+* **Ensure you have an up-to-date `main` branch:** Fork the repository and make
+sure your `main` branch is synced with the upstream project before creating
 your feature branch.
 * **Create a new branch** for your changes: `git checkout -b feature/your-feature-name` or `git checkout -b bugfix/issue-number-and-fix`.
 * **Make your changes** and **add tests** if applicable.
@@ -68,7 +68,7 @@ your feature branch.
 * **Ensure your code lints**
 * **Commit your changes** with a clear and descriptive commit message.
 * **Push your branch** to your fork: `git push origin feature/your-feature-name`.
-* **Open a Pull Request** against our `develop` branch.
+* **Open a Pull Request** against our `main` branch.
 
 ## Reporting Bugs
 
@@ -105,7 +105,7 @@ We'd love to hear your ideas for improving LibreBooking.
 LibreBooking follows [Semantic Versioning](https://semver.org/)
 (`MAJOR.MINOR.PATCH`). Version numbers are never chosen or edited by hand:
 [python-semantic-release](https://python-semantic-release.readthedocs.io/)
-derives the next version from the commit messages merged into `develop` since
+derives the next version from the commit messages merged into `main` since
 the previous release.
 
 | Commit                                    | Version bump |
@@ -118,7 +118,7 @@ the previous release.
 The largest bump among the commits wins. If no commit since the previous
 release warrants a bump, no release is made.
 
-Releases are created from the `develop` branch by the `Release` GitHub Actions
+Releases are created from the `main` branch by the `Release` GitHub Actions
 workflow, which runs monthly and can also be started manually by a maintainer.
 It updates the version in `lib/Config/Configuration.php`, `docs/source/conf.py`
 and `SECURITY.md`, updates `CHANGELOG.md`, commits the result as
@@ -132,6 +132,28 @@ commit message. The release tool also parses embedded commit messages and
 `BREAKING CHANGE:` footers, so the PR title alone does not determine the bump.
 For example, a `fix:` header with an embedded `feat:` commit produces a minor
 release, while a `BREAKING CHANGE:` footer produces a major release.
+
+## Supported PHP Versions
+
+LibreBooking only aims to support the current PHP release and the release
+before it (PHP 8.5 and 8.4 as of 2026-11-16). "Release" here means a PHP
+minor version line such as 8.4, not a patch release such as 8.4.1. Older PHP
+versions are not tested and may stop working at any time.
+
+After a new PHP version is released, the project adds it to the CI test
+matrices and raises the minimum version to the previous release. There is no
+fixed schedule for this; it happens once the new version works with
+LibreBooking and its dependencies.
+
+Raising the minimum PHP version is a breaking change. The commit must be
+marked as one (see [Footer](#footer)), so it is only shipped in a major
+release. The commit updates all of these together:
+
+* `require.php` and `config.platform.php` in `composer.json`, and
+  `composer.lock`
+* `REQUIRED_PHP_VERSION` in `lib/preflight.php`
+* the PHP version matrices in `.github/workflows/`
+* the PHP versions stated in `README.md`, `AGENTS.md` and `docs/source/`
 
 ## Commit Message Guidelines
 

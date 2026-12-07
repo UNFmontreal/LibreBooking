@@ -27,13 +27,8 @@ class ar extends en_us
         $dates['short_reservation_date'] = 'n/j/y g:i A';
         $dates['dashboard'] = 'D, n/d g:i A';
         $dates['period_time'] = 'g:i A';
-        $dates['mobile_reservation_date'] = 'n/j g:i A';
-        $dates['general_date_js'] = 'mm/dd/yy';
-        $dates['general_time_js'] = 'h:mm tt';
-        $dates['momentjs_datetime'] = 'M/D/YY h:mm A';
         $dates['calendar_time'] = 'h:mmt';
         $dates['calendar_dates'] = 'M d';
-        $dates['embedded_date'] = 'D d';
         $dates['embedded_time'] = 'g:i A';
         $dates['embedded_datetime'] = 'n/j g:i A';
         $dates['report_date'] = '%m/%d';
@@ -104,8 +99,6 @@ class ar extends en_us
         $strings['Monthly'] = 'شهري';
         $strings['Yearly'] = 'سنوي';
         $strings['RepeatPrompt'] = 'تكرار';
-        $strings['hours'] = 'ساعات';
-        $strings['days'] = 'ايام';
         $strings['weeks'] = 'اسبوعي';
         $strings['months'] = 'شهري';
         $strings['years'] = 'سنوي';
@@ -188,7 +181,6 @@ class ar extends en_us
         $strings['ResourcePermissions'] = 'أذونات الموارد';
         $strings['Reservations'] = 'الحجوزات';
         $strings['Groups'] = 'المجموعات';
-        $strings['Users'] = 'المستخدمين';
         $strings['AllUsers'] = 'جميع المستخدمين';
         $strings['AllGroups'] = 'جميع المجموعات';
         $strings['AllSchedules'] = 'جميع الجداول';
@@ -407,7 +399,6 @@ class ar extends en_us
         $strings['AllTime'] = 'كل الوقت';
         $strings['FilterBy'] = 'مصنف بواسطة';
         $strings['Select'] = 'اختيار';
-        $strings['List'] = 'قائمة';
         $strings['TotalTime'] = 'الوقت';
         $strings['Count'] = 'العدد';
         $strings['Usage'] = 'إستعمال';
@@ -1025,7 +1016,6 @@ class ar extends en_us
         $strings['PendingApprovalReservations'] = 'الحجوزات قيد الموافقة';
         $strings['LaterThisMonth'] = 'في وقت لاحق هذا الشهر';
         $strings['LaterThisYear'] = 'في وقت لاحق هذا العام';
-        $strings['Remaining'] = 'المتبقي';
         //End Pending Approval Reservations in Dashboard
 
         //Missing Check In/Out Reservations in Dashboard

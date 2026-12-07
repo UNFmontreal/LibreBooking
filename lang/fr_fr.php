@@ -70,8 +70,6 @@ class fr_fr extends en_gb
         $strings['Monthly'] = 'Mensuelle';
         $strings['Yearly'] = 'Annuelle';
         $strings['RepeatPrompt'] = 'Répétition';
-        $strings['hours'] = 'heures';
-        $strings['days'] = 'jours';
         $strings['weeks'] = 'semaines';
         $strings['months'] = 'mois';
         $strings['years'] = 'années';
@@ -156,7 +154,6 @@ class fr_fr extends en_gb
         $strings['ResourcePermissions'] = 'Permissions de la ressource';
         $strings['Reservations'] = 'Réservations';
         $strings['Groups'] = 'Groupes';
-        $strings['Users'] = 'Utilisateurs';
         $strings['AllUsers'] = 'Tous les utilisateurs';
         $strings['AllGroups'] = 'Tous les groupes';
         $strings['AllSchedules'] = 'Tous les plannings';
@@ -279,7 +276,6 @@ class fr_fr extends en_gb
         $strings['WhatRolesApplyToThisGroup'] = 'Quels rôles appliquer à ce groupe ?';
         $strings['WhoCanManageThisGroup'] = 'Qui peut gérer ce groupe?';
         $strings['WhoCanManageThisSchedule'] = 'Qui peut gérer cet horaire ?';
-        $strings['AddGroup'] = 'Ajouter un groupe';
         $strings['AllQuotas'] = 'Tous les quotas';
         $strings['QuotaReminder'] = 'Attention: les quotas sont forcément basés sur le fuseau horaire du planning.';
         $strings['AllReservations'] = 'Toutes les réservations';
@@ -308,6 +304,9 @@ class fr_fr extends en_gb
         $strings['AddUser'] = 'Ajouter un Utilisateur';
         $strings['UserPermissionInfo'] = 'L\'accès réel aux ressources peut parfois être différent de ce qui est indiqué ici (rôle de l\'utilisateur, permissions du groupe, réglages de permissions autres)';
         $strings['DeleteUserWarning'] = 'Effacer cet utilisateur supprimera toutes ses réservations passées, actuelles et futures.';
+        $strings['Impersonate'] = 'Voir en tant que';
+        $strings['ImpersonationBannerText'] = 'Vous consultez l\'application en tant que %s.';
+        $strings['SwitchBackToMyAccount'] = 'Revenir à mon compte';
         $strings['AddAnnouncement'] = 'Ajouter une annonce';
         $strings['Announcement'] = 'Annonce';
         $strings['Priority'] = 'Priorité';
@@ -324,6 +323,7 @@ class fr_fr extends en_gb
         $strings['TurnOnSubscription'] = 'Permettre les inscriptions au calendrier';
         $strings['SubscribeToCalendar'] = 'S\'inscrire au calendrier';
         $strings['UrlCopiedToClipboard'] = 'URL copiée dans le presse-papiers';
+        $strings['CopyUrlToClipboard'] = 'Copier l\'URL dans le presse-papiers';
         $strings['SubscriptionsAreDisabled'] = 'L\'administrateur a bloqué les inscriptions à ce calendrier';
         $strings['NoResourceAdministratorLabel'] = '(Pas d\'administrateur de ressources)';
         $strings['WhoCanManageThisResource'] = 'Qui peut gérer cette ressource ?';
@@ -353,7 +353,6 @@ class fr_fr extends en_gb
         $strings['AdditionalAttributes'] = 'Attribut supplémentaire';
         $strings['True'] = 'Vrai';
         $strings['False'] = 'Faux';
-        $strings['ForgotPasswordEmailSent'] = 'Un email a été envoyé à l\'adresse fournie avec les instructions pour réinitialiser votre mot de passe';
         $strings['ActivationEmailSent'] = 'Vous recevrez bientôt un email d\'activation.';
         $strings['AccountActivationError'] = 'Désolé, impossible d\'activer votre compte.';
         $strings['Attachments'] = 'Pièces-jointes';
@@ -377,7 +376,6 @@ class fr_fr extends en_gb
         $strings['AllTime'] = 'Tout';
         $strings['FilterBy'] = 'Filtré par';
         $strings['Select'] = 'Sélectionnez';
-        $strings['List'] = 'Liste';
         $strings['TotalTime'] = 'Temps total';
         $strings['Count'] = 'Compte';
         $strings['Usage'] = 'Utilisation';
@@ -427,6 +425,16 @@ class fr_fr extends en_gb
         $strings['FlipSchedule'] = 'Changer la disposition du planning';
         $strings['Next'] = 'Suivant';
         $strings['Success'] = 'Réussi';
+        $strings['PopoverRequiredError'] = 'Ce champ est obligatoire';
+        $strings['PopoverInvalidIntegerError'] = 'Saisissez un nombre entier valide';
+        $strings['PopoverInvalidNumberError'] = 'Saisissez un nombre valide';
+        $strings['PopoverSaved'] = 'Modification enregistrée';
+        $strings['PopoverSaveError'] = 'Erreur lors de l\'enregistrement';
+        $strings['PopoverConnectionError'] = 'Erreur de connexion';
+        $strings['PopoverClear'] = 'Effacer';
+        $strings['PopoverRichTextUnavailable'] = 'L\'éditeur de texte n\'a pas pu être chargé. Rechargez la page et réessayez.';
+        $strings['PopoverSuggestionRequired'] = 'Choisissez un utilisateur dans la liste';
+        $strings['PopoverSuggestionsHint'] = 'Recherchez, ou ↓ pour tout afficher';
         $strings['Participant'] = 'Participant';
         $strings['ResourceFilter'] = 'Filtre de ressources';
         $strings['ResourceGroups'] = 'Groupes de la ressource';
@@ -471,6 +479,9 @@ class fr_fr extends en_gb
         $strings['AddReservationColorRule'] = 'Ajouter une règle de couleur pour les réservations';
         $strings['LimitAttributeScope'] = 'Afficher dans des cas spécifiques';
         $strings['CollectFor'] = 'Afficher pour';
+        $strings['AdminOnlyHelp'] = 'Seuls les administrateurs peuvent voir et modifier cette valeur d\'attribut';
+        $strings['PrivateHelp'] = 'Cette valeur d\'attribut n\'est visible que pour l\'utilisateur qui possède la réservation et les administrateurs';
+        $strings['LimitAttributeScopeHelp'] = 'Collecter cet attribut uniquement pour les utilisateurs, ressources ou types de ressources sélectionnés';
         $strings['SignIn'] = 'Se connecter';
         $strings['SignInWith'] = 'Se connecter avec';
         $strings['AllParticipants'] = 'Tous les participants';
@@ -594,6 +605,7 @@ class fr_fr extends en_gb
         $strings['ApplyToCurrentUsers'] = 'Appliquer aux utilisateurs actuels';
         $strings['ReasonText'] = 'Texte motif';
         $strings['NoAvailableMatchingTimes'] = 'Il n\'y a pas d\'heures disponibles satisfaisant votre recherche';
+        $strings['AvailableTimesFound'] = 'Heures disponibles trouvées : %s';
         $strings['Schedules'] = 'Plannings';
         $strings['NotifyUser'] = 'Notifier l\'utilisateur';
         $strings['UpdateUsersOnImport'] = 'Mettre à jour l\'utilisateur si l\'email existe déjà';
@@ -836,6 +848,7 @@ class fr_fr extends en_gb
         $strings['CustomAttributeInvalid'] = 'La valeur saisie pour %s est invalide';
         $strings['AttachmentLoadingError'] = 'Désolé, il y a eu un problème de chargement du fichier demandé.';
         $strings['InvalidAttachmentExtension'] = 'Vous pouvez uniquement uploader des fichiers de type : %s';
+        $strings['AttachmentUploadFailed'] = 'Le fichier %s n\'a pas pu être téléversé. La taille maximale de téléversement est de %s Mo.';
         $strings['InvalidStartSlot'] = 'La date et heure de début demandée n\'est pas valide.';
         $strings['InvalidEndSlot'] = 'La date et heure de fin demandée n\'est pas valide.';
         $strings['MaxParticipantsError'] = '%s ne supporte que %s participants.';

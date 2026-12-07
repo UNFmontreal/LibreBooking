@@ -11,7 +11,7 @@ function Calendar(opts) {
     moveReferenceNumber: $('#moveReferenceNumber'),
     moveStartDate: $('#moveStartDate'),
     moveErrorOk: $('#moveErrorOk'),
-    moveErrorDialog: $('#moveErrorDialog'),
+    moveErrorDialog: document.getElementById('moveErrorDialog'),
     moveErrorsList: $('#moveErrorsList'),
   };
 
@@ -190,7 +190,7 @@ function Calendar(opts) {
             var messages = result.errors.join('</li><li>');
             messages = '<li>' + messages + '</li>';
             elements.moveErrorsList.empty().append(messages);
-            elements.moveErrorDialog.modal('show');
+            setDialogVisible(elements.moveErrorDialog, true);
           }
         };
 
@@ -286,29 +286,9 @@ function Calendar(opts) {
       openNewReservation();
     });
 
-    $('#showResourceGroups').click(function (e) {
-      e.preventDefault();
-
-      var resourceGroupsContainer = $('#resourceGroupsContainer');
-
-      if (resourceGroupsContainer.is(':visible')) {
-        resourceGroupsContainer.hide();
-      } else {
-        if (!resourceGroupsContainer.data('positionSet')) {
-          resourceGroupsContainer.position({
-            my: 'left top',
-            at: 'right bottom',
-            of: '#showResourceGroups',
-          });
-        }
-        resourceGroupsContainer.data('positionSet', true);
-        resourceGroupsContainer.show();
-      }
-    });
-
     elements.moveErrorOk.click(function (e) {
       e.preventDefault();
-      elements.moveErrorDialog.modal('hide');
+      setDialogVisible(elements.moveErrorDialog, false);
     });
 
     function selectOwner(ui, textbox) {
@@ -344,10 +324,11 @@ function Calendar(opts) {
   };
 
   Calendar.prototype.bindResourceGroups = function (resourceGroups, selectedNode) {
-    if (resourceGroups.length == 0) {
-      $('#showResourceGroups').hide();
+    if (resourceGroups.length === 0) {
       return;
     }
+
+    document.getElementById('showResourceGroups').classList.remove('d-none');
 
     // this is copied out of schedule.js, so this needs to be fixed
 
@@ -393,9 +374,12 @@ function Calendar(opts) {
     }
 
     var groupDiv = $('#resourceGroups');
+    var toggleIcons = treeToggleIcons();
     groupDiv.tree({
-      data: resourceGroups,
+      data: decodeNames(resourceGroups),
       saveState: 'resourceCalendar',
+      openedIcon: toggleIcons.openedIcon,
+      closedIcon: toggleIcons.closedIcon,
 
       onCreateLi: function (node, $li) {
         if (node.type == 'resource') {

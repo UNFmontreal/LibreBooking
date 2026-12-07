@@ -41,14 +41,12 @@ class he extends en_gb
         $strings['Delete'] = 'למחוק';
         $strings['Update'] = 'לעדכן';
         $strings['Cancel'] = 'לבטל שינויים';
-        $strings['Add'] = 'להוסיף';
         $strings['Name'] = 'שם';
         $strings['Yes'] = 'כן';
         $strings['No'] = 'לא';
         $strings['FirstNameRequired'] = 'שם פרטי חיוני.';
         $strings['LastNameRequired'] = 'שם משפחה חיוני.';
         $strings['PwMustMatch'] = 'אימות סיסמה חייבת להיות זהה לסיסמה.';
-        $strings['PwComplexity'] = 'סיסמה חייבת להיות לפחות 6 תווים, עם צירוף של אותיות, ספרות וסימנים מיוחדים.';
         $strings['ValidEmailRequired'] = 'כתובת דואר אלקטרוני תקינה - חובה.';
         $strings['UniqueEmailRequired'] = 'כתובת דואר אלקטרוני זו כבר רשומה.';
         $strings['UniqueUsernameRequired'] = 'שם משתמש זה כבר שרום.';
@@ -64,7 +62,6 @@ class he extends en_gb
         $strings['Password'] = 'סיסמה';
         $strings['PasswordConfirmation'] = 'אימות סיסמה';
         $strings['DefaultPage'] = 'דף בית - ברירת מחדל';
-        $strings['MyCalendar'] = 'לוח שלי';
         $strings['ScheduleCalendar'] = 'לוח שבועי';
         $strings['Registration'] = 'הרשמה';
         $strings['NoAnnouncements'] = 'אין הודעות';
@@ -86,8 +83,6 @@ class he extends en_gb
         $strings['Monthly'] = 'חדשי';
         $strings['Yearly'] = 'שנתי';
         $strings['RepeatPrompt'] = 'הישנות';
-        $strings['hours'] = 'שעות';
-        $strings['days'] = 'ימים';
         $strings['weeks'] = 'שבועות';
         $strings['months'] = 'חודשים';
         $strings['years'] = 'שנים';
@@ -152,22 +147,16 @@ class he extends en_gb
         $strings['ResourceCapacityNone'] = 'לחדר זה אין הגבלה במספר אנשים';
         $strings['AddNewResource'] = 'להוסיף חדר חדש';
         $strings['AddNewUser'] = 'להוסיף משתמש חדש';
-        $strings['AddUser'] = 'להוסיף משתמש';
-        $strings['Schedule'] = 'לוח שבועי';
         $strings['AddResource'] = 'להוסיף חדר';
         $strings['Capacity'] = 'קיבולת';
         $strings['Access'] = 'גישה';
         $strings['Duration'] = 'משך';
         $strings['Active'] = 'פעיל';
         $strings['Inactive'] = 'לא פעיל';
-        $strings['ResetPassword'] = 'איפוס סיסמה';
         $strings['LastLogin'] = 'התחברות אחרונה';
         $strings['Search'] = 'חיפוש';
         $strings['ResourcePermissions'] = 'הרשאות לחדר';
-        $strings['Reservations'] = 'הזמנות';
         $strings['Groups'] = 'קבוצות';
-        $strings['ResetPassword'] = 'איפוס סיסמה';
-        $strings['Users'] = 'משתמשים';
         $strings['AllUsers'] = 'כל משתמשים';
         $strings['AllGroups'] = 'כל קבוצות';
         $strings['AllSchedules'] = 'כל הלוחות';
@@ -202,7 +191,6 @@ class he extends en_gb
         $strings['ResourceList'] = 'חדרים זמינים';
         $strings['Accessories'] = 'אביזרים';
         $strings['Add'] = 'להוסיף';
-        $strings['ParticipantList'] = 'משתתפים';
         $strings['InvitationList'] = 'מוזמנים';
         $strings['AccessoryName'] = 'שם אביזר';
         $strings['QuantityAvailable'] = 'כמות זמינה';
@@ -257,7 +245,6 @@ class he extends en_gb
         $strings['ReservationRemoved'] = '!ההזמנה שלך בוטלה';
         $strings['ReservationRequiresApproval'] = 'אחד או יותר מהחדרים שהזמנת דורשים אישור לפני השימוש.  הזמנה זו תשאר בהמתנה עד לאישורה.';
         $strings['YourReferenceNumber'] = ' %s מספר האסמכתא שלך הוא:';
-        $strings['UpdatingReservation'] = 'מעדכן הזמנה';
         $strings['ChangeUser'] = 'שלשנות משתמש';
         $strings['MoreResources'] = 'חדרים נוספים';
         $strings['ReservationLength'] = 'אורך הזמנה';
@@ -293,7 +280,6 @@ class he extends en_gb
         $strings['WhatRolesApplyToThisGroup'] = 'איזה תפקידים יש לקובצה זו?';
         $strings['WhoCanManageThisGroup'] = 'מי יכול לנהל קבוצה זו?';
         $strings['WhoCanManageThisSchedule'] = 'מי יכול לנהל לוח זה?';
-        $strings['AddGroup'] = 'להוסיף קבוצה';
         $strings['AllQuotas'] = 'כל מכסים';
         $strings['QuotaReminder'] = 'לזכור: אכיפת מכסים היא לפי אזור הזמן של לוח-הזמן.';
         $strings['AllReservations'] = 'כל הזמנות';
@@ -332,7 +318,6 @@ class he extends en_gb
         $strings['Pending'] = 'בהמתנה';
         $strings['Past'] = 'זמן בעבר';
         $strings['Restricted'] = 'מוגבל';
-        $strings['Participant'] = 'משתתף';
         $strings['ViewAll'] = 'צפייה בכל';
         $strings['MoveResourcesAndReservations'] = 'להעביר חדרים והזמנות ל';
         $strings['TurnOffSubscription'] = 'בטל מינויים ללוחות זמנים';
@@ -592,7 +577,6 @@ class he extends en_gb
         $strings['ResourceMinLengthCsv'] = 'Reservation Minimum Length';
         $strings['ResourceMaxLengthCsv'] = 'Reservation Maximum Length';
         $strings['ResourceBufferTimeCsv'] = 'זמן חציצה';
-        $strings['ResourceMinNoticeCsv'] = 'Reservation Minimum Notice';
         $strings['ResourceMaxNoticeCsv'] = 'Reservation Maximum End';
         $strings['Export'] = 'Export';
         $strings['DeleteMultipleUserWarning'] = 'Deleting these users will remove all of their current, future, and historical reservations. No emails will be sent.';
@@ -754,7 +738,6 @@ class he extends en_gb
         $strings['PendingApprovalReservations'] = 'ההזמנות בהמתנה לאישור';
         $strings['LaterThisMonth'] = 'מאוחר יותר החודש';
         $strings['LaterThisYear'] = 'מאוחר יותר השנה';
-        $strings['Remaining'] = 'יתרה';
         //End Pending Approval Reservations in Dashboard
 
         //Missing Check In/Out Reservations in Dashboard

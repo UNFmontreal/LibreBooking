@@ -23,7 +23,6 @@ class ReservationEmailTemplateContext
     public function __construct(
         private ReservationSeries $reservationSeries,
         private User $reservationOwner,
-        private BookableResource $primaryResource,
         private IAttributeRepository $attributeRepository,
         private ?IScheduleRepository $scheduleRepository = null,
         private ?IGroupViewRepository $groupRepository = null
@@ -266,7 +265,8 @@ class ReservationEmailTemplateContext
         $schedules = $this->SchedulesById();
         $scheduleId = $resource->GetScheduleId();
 
-        return isset($schedules[$scheduleId]) ? $schedules[$scheduleId]->GetName() : '';
+        $key = $scheduleId ?? '';
+        return isset($schedules[$key]) ? $schedules[$key]->GetName() : '';
     }
 
     private function ResourceAdministrator(BookableResource $resource): string

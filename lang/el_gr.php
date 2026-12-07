@@ -27,13 +27,8 @@ class el_gr extends en_gb
         $dates['short_reservation_date'] = 'j/n/y g:i A';
         $dates['dashboard'] = 'D, d/n g:i A';
         $dates['period_time'] = 'g:i A';
-        $dates['mobile_reservation_date'] = 'j/n g:i A';
-        $dates['general_date_js'] = 'dd/mm/yy';
-        $dates['general_time_js'] = 'h:mm tt';
-        $dates['momentjs_datetime'] = 'D/M/YY h:mm A';
         $dates['calendar_time'] = 'h:mmt';
         $dates['calendar_dates'] = 'M d';
-        $dates['embedded_date'] = 'D d';
         $dates['embedded_time'] = 'g:i A';
         $dates['embedded_datetime'] = 'n/j g:i A';
         $dates['report_date'] = '%m/%d';
@@ -104,8 +99,6 @@ class el_gr extends en_gb
         $strings['Monthly'] = 'Μηνιαία';
         $strings['Yearly'] = 'Ετήσια';
         $strings['RepeatPrompt'] = 'Επανάληψη';
-        $strings['hours'] = 'ώρες';
-        $strings['days'] = 'ημέρες';
         $strings['weeks'] = 'εβδομάδες';
         $strings['months'] = 'μήνες';
         $strings['years'] = 'έτη';
@@ -188,7 +181,6 @@ class el_gr extends en_gb
         $strings['ResourcePermissions'] = 'Δικαιώματα Πόρων';
         $strings['Reservations'] = 'Κρατήσεις';
         $strings['Groups'] = 'Ομάδες';
-        $strings['Users'] = 'Χρήστες';
         $strings['AllUsers'] = 'Όλοι οι Χρήστες';
         $strings['AllGroups'] = 'Όλες οι Ομάδες';
         $strings['AllSchedules'] = 'Όλοι οι Προγραμματισμοί';
@@ -407,7 +399,6 @@ class el_gr extends en_gb
         $strings['AllTime'] = 'Όλος ο Χρόνος';
         $strings['FilterBy'] = 'Φίλτρο με';
         $strings['Select'] = 'Επιλογή';
-        $strings['List'] = 'Λίστα';
         $strings['TotalTime'] = 'Συνολικός Χρόνος';
         $strings['Count'] = 'Αριθμός';
         $strings['Usage'] = 'Χρήση';
@@ -1008,7 +999,6 @@ class el_gr extends en_gb
         $strings['ReservationSeriesEndingSubject'] = 'Η σειρά Κρατήσεων %s ολοκληρώνεται στις %s';
         $strings['ReservationParticipantAccept'] = 'Ο/Η %s αποδέχθηκε την πρόσκλησή σας για την Κράτησή σας %s για τις %s';
         $strings['ReservationParticipantDecline'] = 'Ο/Η %s απέρριψε την πρόσκληση για συμμετοχή για την Κράτησή σας %s για τις %s';
-        $strings['ReservationParticipantJoin'] = 'Ο/Η %s έχει δηλώσει συμμετοχή για την Κράτησή σας %s για τις %s';
         $strings['ReservationParticipantJoin'] = 'Ο/Η %s έκανε εγγραφή στην κράτησή σας για %s στις %s';
         $strings['ReservationAvailableSubject'] = 'Ο/Η %s είναι διαθέσιμος στις %s';
         $strings['ResourceStatusChangedSubject'] = 'Η διαθεσιμότητα του %s άλλαξε';
@@ -1039,7 +1029,6 @@ class el_gr extends en_gb
         $strings['PendingApprovalReservations'] = 'Κρατήσεις προς Έγκριση';
         $strings['LaterThisMonth'] = 'Αργότερα αυτόν το μήνα';
         $strings['LaterThisYear'] = 'Αργότερα φέτος';
-        $strings['Remaining'] = 'Υπολειπόμενο';
         //End Pending Approval Reservations in Dashboard
 
         //Missing Check In/Out Reservations in Dashboard

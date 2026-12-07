@@ -27,14 +27,12 @@ class bg_bg extends en_gb
         $strings['Delete'] = 'Изтриване';
         $strings['Update'] = 'Обновяване';
         $strings['Cancel'] = 'Отказване';
-        $strings['Add'] = 'Добавяне';
         $strings['Name'] = 'Име';
         $strings['Yes'] = 'Да';
         $strings['No'] = 'Не';
         $strings['FirstNameRequired'] = 'Името е задължително.';
         $strings['LastNameRequired'] = 'Фамилията е задължителна.';
         $strings['PwMustMatch'] = 'Повторението на паролата трябва да съвпада с нея.';
-        $strings['PwComplexity'] = 'Паролата трябва да бъде поне 6 знака с комбинация от букви, цифри и символи.';
         $strings['ValidEmailRequired'] = 'Необходим е валиден email адрес.';
         $strings['UniqueEmailRequired'] = 'Този email адрес вече е регистриран.';
         $strings['UniqueUsernameRequired'] = 'Това потребителско име вече е регистрирано.';
@@ -50,7 +48,6 @@ class bg_bg extends en_gb
         $strings['Password'] = 'Парола';
         $strings['PasswordConfirmation'] = 'Потвърди парола';
         $strings['DefaultPage'] = 'Начална страница по подразбиране';
-        $strings['MyCalendar'] = 'Моят календар';
         $strings['ScheduleCalendar'] = 'Календар на разписание';
         $strings['Registration'] = 'Регистрация';
         $strings['NoAnnouncements'] = 'Няма обяви';
@@ -136,21 +133,16 @@ class bg_bg extends en_gb
         $strings['ResourceCapacityNone'] = 'Този ресурс е с неограничен капацитет';
         $strings['AddNewResource'] = 'Добавяне на нов ресурс';
         $strings['AddNewUser'] = 'Добавяне на нов потребител';
-        $strings['AddUser'] = 'Добавяне на потребител';
-        $strings['Schedule'] = 'Разписание';
         $strings['AddResource'] = 'Добавяне на ресурс';
         $strings['Capacity'] = 'Капацитет';
         $strings['Access'] = 'Достъп';
         $strings['Duration'] = 'Продължителност';
         $strings['Active'] = 'Активен';
         $strings['Inactive'] = 'Неактивен';
-        $strings['ResetPassword'] = 'Смяна на парола';
         $strings['LastLogin'] = 'Последно влизане';
         $strings['Search'] = 'Търсене';
         $strings['ResourcePermissions'] = 'Достъпи до ресурс';
-        $strings['Reservations'] = 'Резервации';
         $strings['Groups'] = 'Групи';
-        $strings['ResetPassword'] = 'Смяна на парола';
         $strings['AllUsers'] = 'Всички потребители';
         $strings['AllGroups'] = 'Всички групи';
         $strings['AllSchedules'] = 'Всички разписания';
@@ -183,7 +175,6 @@ class bg_bg extends en_gb
         $strings['ResourceList'] = 'Ресурсит които ще бъдат резервирани';
         $strings['Accessories'] = 'Аксесоари';
         $strings['Add'] = 'Добавяне';
-        $strings['ParticipantList'] = 'Участници';
         $strings['InvitationList'] = 'Поканени';
         $strings['AccessoryName'] = 'Име на аксесоар';
         $strings['QuantityAvailable'] = 'Налично количество';
@@ -237,7 +228,6 @@ class bg_bg extends en_gb
         $strings['ReservationUpdated'] = 'Вашата резервация е успешно актуализирана!';
         $strings['ReservationRemoved'] = 'Вашата резервация е премахната';
         $strings['YourReferenceNumber'] = 'Вашият референтен номер е %s';
-        $strings['UpdatingReservation'] = 'Актуализиране на резервация';
         $strings['ChangeUser'] = 'Смяна на потребител';
         $strings['MoreResources'] = 'Още ресурси';
         $strings['ReservationLength'] = 'Времетраене на резервация';
@@ -520,7 +510,6 @@ class bg_bg extends en_gb
         $strings['PendingApprovalReservations'] = 'Резервации в очакване на одобрение';
         $strings['LaterThisMonth'] = 'По-късно този месец';
         $strings['LaterThisYear'] = 'По-късно тази година';
-        $strings['Remaining'] = 'Оставащи';
         //End Pending Approval Reservations in Dashboard
 
         //Missing Check In/Out Reservations in Dashboard

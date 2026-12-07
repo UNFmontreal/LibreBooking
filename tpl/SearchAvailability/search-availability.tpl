@@ -18,7 +18,7 @@
                         <select id="resourceGroups" class="form-select form-select-sm" multiple="multiple"
                             {formname key=RESOURCE_ID multi=true} disabled="disabled">
                             {foreach from=$Resources item=resource}
-                                <option value="{$resource->GetId()}">{$resource->GetName()}</option>
+                                <option value="{$resource->GetId()}">{$resource->GetName()|escape}</option>
                             {/foreach}
                         </select>
                     </div>
@@ -149,6 +149,8 @@
         </div>
     </div>
     <div class="clearfix"></div>
+    {* Must exist before a search: screen readers only announce changes made to a status region that is already there *}
+    <div id="availability-status" role="status"></div>
     <div id="availability-results"></div>
 
 
@@ -156,7 +158,6 @@
 
     {include file="javascript-includes.tpl" Select2=true}
     {vendor_js src="jqtree/1.8.11/js/tree.jquery.js"}
-    {vendor_js src="jquery-cookie/1.3.1/js/jquery.cookie.js"}
     {jsfile src="ajax-helpers.js"}
     {jsfile src="availability-search.js"}
     {jsfile src="resourcePopup.js"}

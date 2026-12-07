@@ -1,5 +1,5 @@
 <div class="form-group {if isset($class)}{$class}{/if}">
-	{$escapedValue = $attribute->Value()|default:''|escape}
+	{$escapedValue = $attribute->Value()|default:''|escape:'html':'UTF-8':false}
 	{$linkedValue = $escapedValue|url2link}
 	{$valueHasLink = ($linkedValue != $escapedValue)}
 	{if isset($readonly) && $readonly && isset($tooltip) && $tooltip}
@@ -20,7 +20,7 @@
 		<input type="hidden" id="{$attributeId}" name="{$attributeName}" value="{$escapedValue}" />
 	{else}
 		<div class="position-relative">
-			<input id="{$attributeId}" name="{$attributeName}" value="{$attribute->Value()}" class="customAttribute form-control form-control-sm
+			<input id="{$attributeId}" name="{$attributeName}" value="{$attribute->Value()|escape:'html':'UTF-8':false}" class="customAttribute form-control form-control-sm
 		{if !$searchmode && $attribute->Required()}has-feedback{/if}"
 				{if $attribute->Required() && !$searchmode}required="required" {/if} />
 			{if $searchmode}

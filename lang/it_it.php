@@ -68,8 +68,6 @@ class it_it extends en_gb
         $strings['Monthly'] = 'Mensile';
         $strings['Yearly'] = 'Annuale';
         $strings['RepeatPrompt'] = 'Ripeti';
-        $strings['hours'] = 'ore';
-        $strings['days'] = 'giorni';
         $strings['weeks'] = 'settimane';
         $strings['months'] = 'mesi';
         $strings['years'] = 'anni';
@@ -153,7 +151,6 @@ class it_it extends en_gb
         $strings['ResourcePermissions'] = 'Permessi risorsa';
         $strings['Reservations'] = 'Prenotazioni';
         $strings['Groups'] = 'Gruppi';
-        $strings['Users'] = 'Utenti';
         $strings['AllUsers'] = 'Tutti gli utenti';
         $strings['AllGroups'] = 'Tutti i gruppi';
         $strings['AllSchedules'] = 'Tutti i calendari';
@@ -304,6 +301,9 @@ class it_it extends en_gb
         $strings['AddUser'] = 'Aggiungi utente';
         $strings['UserPermissionInfo'] = 'L\'accesso attuale alla risorsa può essere diverso a seconda del ruolo, permessi di gruppo, o impostazioni di permessi esterni';
         $strings['DeleteUserWarning'] = 'Eliminando questo utente verranno rimosse tutte le sue prenotazioni passate, presenti e future.';
+        $strings['Impersonate'] = 'Visualizza come';
+        $strings['ImpersonationBannerText'] = 'Stai visualizzando l\'applicazione come %s.';
+        $strings['SwitchBackToMyAccount'] = 'Torna al tuo account';
         $strings['AddAnnouncement'] = 'Aggiungi avviso';
         $strings['Announcement'] = 'Avviso';
         $strings['Priority'] = 'Priorità';
@@ -320,6 +320,7 @@ class it_it extends en_gb
         $strings['TurnOnSubscription'] = 'Abilita la sottoscrizione';
         $strings['SubscribeToCalendar'] = 'Apri una sottoscrizione';
         $strings['UrlCopiedToClipboard'] = 'URL copiata negli appunti';
+        $strings['CopyUrlToClipboard'] = 'Copia URL negli appunti';
         $strings['SubscriptionsAreDisabled'] = 'L\'amministratore ha disabilitato le sottoscrizioni';
         $strings['NoResourceAdministratorLabel'] = '(Nessun amministratore della risorsa)';
         $strings['WhoCanManageThisResource'] = 'Chi può gestire questa risorsa?';
@@ -373,7 +374,6 @@ class it_it extends en_gb
         $strings['AllTime'] = 'Tutti gli orari';
         $strings['FilterBy'] = 'Filtra per';
         $strings['Select'] = 'Seleziona';
-        $strings['List'] = 'Lista';
         $strings['TotalTime'] = 'Tempo totale';
         $strings['Count'] = 'Conteggio';
         $strings['Usage'] = 'Uso';
@@ -466,6 +466,9 @@ class it_it extends en_gb
         $strings['AddReservationColorRule'] = 'Aggiungi un colore di ruolo per la prenotazione';
         $strings['LimitAttributeScope'] = 'Limitata l\'attributo a...';
         $strings['CollectFor'] = 'Limitato a';
+        $strings['AdminOnlyHelp'] = 'Solo gli amministratori possono vedere e modificare questo valore di attributo';
+        $strings['PrivateHelp'] = 'Questo valore di attributo è visibile solo all\'utente che possiede la prenotazione e agli amministratori';
+        $strings['LimitAttributeScopeHelp'] = 'Raccogliere questo attributo solo per gli utenti, le risorse o i tipi di risorsa selezionati';
         $strings['SignIn'] = 'Iscriviti';
         $strings['AllParticipants'] = 'Tutti i partecipanti';
         $strings['RegisterANewAccount'] = 'Crea un nuovo profilo';
@@ -582,9 +585,6 @@ class it_it extends en_gb
         $strings['DeleteMultipleUserWarning'] = 'Eliminando questi utenti eliminerai tutte le loro prenotazioni passate, presenti e future. Nessuna email verrà inviata.';
         $strings['DeleteMultipleReservationsWarning'] = 'Nessuna email verrà inviata.';
         $strings['ErrorMovingReservation'] = 'Errore spostando la prenotazione';
-        $strings['SelectUser'] = 'Seleziona utente';
-        $strings['InviteUsers'] = 'Invita utenti';
-        $strings['InviteUsersLabel'] = 'Inserisci gli indirizzi email delle persone da invitare';
         $strings['ApplyToCurrentUsers'] = 'Applica agli utenti correnti';
         $strings['ReasonText'] = 'Motivo';
         $strings['NoAvailableMatchingTimes'] = 'Non ci sono fasce orarie disponibili per la ricerca che hai effettuato';
@@ -822,6 +822,7 @@ class it_it extends en_gb
         $strings['CustomAttributeInvalid'] = 'Il valore fornito per %s non è valido';
         $strings['AttachmentLoadingError'] = 'Spiacente, c\'è stato un problema durante il caricamento del file richiesto.';
         $strings['InvalidAttachmentExtension'] = 'Puoi solo caricare file in %s';
+        $strings['AttachmentUploadFailed'] = 'Impossibile caricare il file %s. La dimensione massima di caricamento è %s MB.';
         $strings['InvalidStartSlot'] = 'La data/ora di inizio non è valida.';
         $strings['InvalidEndSlot'] = 'La data/ora di fine non è valida.';
         $strings['MaxParticipantsError'] = '%s può contenere al massimo %s partecipanti.';
@@ -1008,7 +1009,6 @@ class it_it extends en_gb
         $strings['PendingApprovalReservations'] = 'Prenotazioni in attesa di approvazione';
         $strings['LaterThisMonth'] = 'Più tardi questo mese';
         $strings['LaterThisYear'] = 'Più tardi quest\'anno';
-        $strings['Remaining'] = 'Rimanenti';
         //End Pending Approval Reservations in Dashboard
 
         //Missing Check In/Out Reservations in Dashboard

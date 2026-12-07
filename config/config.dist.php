@@ -28,6 +28,10 @@ return [
         # Display name used for outgoing admin emails
         'admin.email.name' => 'LB Administrator',
 
+        # Allow application administrators to temporarily view the application as
+        # another user (true/false)
+        'admin.impersonation.enabled' => false,
+
         # Company name to show in the page header
         'company.name' => '',
 
@@ -71,7 +75,13 @@ return [
         # Enable template caching. Recommended for production. (true/false)
         'cache.templates' => true,
 
-        # Enable use of bundled/self-hosted frontend assets (JavaScript, CSS, fonts) (true/false)
+        # Template engine used to render pages and emails.
+        # Twig is experimental and only used for templates that have been migrated;
+        # all other templates are rendered with Smarty.
+        # Options: smarty, twig
+        'template.engine' => 'smarty',
+
+        # Enable use of bundled/self-hosted frontend assets (JavaScript and CSS) (true/false)
         'use.local.js.libs' => true,
 
         # Session inactivity timeout in minutes
@@ -97,6 +107,10 @@ return [
         # Name of the CSS theme to use
         # Options: default, dimgray, dark_red, dark_green, french_blue, cake_blue, orange
         'css.theme' => 'default',
+
+        # Font used for the application interface (none uses the Bootstrap default)
+        # Options: inter, montserrat, nunito, merriweather, atkinson-hyperlegible, none
+        'css.font' => 'inter',
 
         # Display format when showing user names
         'name.format' => '{first} {last}',
@@ -719,7 +733,7 @@ return [
 
         'plugins' => [
             # Plugin class name to use for authentication
-            # Options: ActiveDirectory, Apache, CAS, Drupal, Krb5, Ldap, Mellon, Moodle, MoodleAdv, Saml, Shibboleth, WordPress
+            # Options: ActiveDirectory, Apache, CAS, Drupal, Krb5, Ldap, Mellon, MoodleAdv, Saml, Shibboleth, WordPress
             'authentication' => '',
 
             # Plugin class name to use for authorization

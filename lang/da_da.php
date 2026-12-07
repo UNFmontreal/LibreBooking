@@ -22,13 +22,8 @@ class da_da extends en_gb
         $dates['short_reservation_date'] = 'j/n-y G.i';
         $dates['dashboard'] = 'l, j/n G.i';
         $dates['period_time'] = 'G.i';
-        $dates['mobile_reservation_date'] = 'j/n G.i';
-        $dates['general_date_js'] = 'dd/mm-yy';
-        $dates['general_time_js'] = 'H.mm tt';
-        $dates['momentjs_datetime'] = 'D/M-YY H.mm';
         $dates['calendar_time'] = 'H:mmt';
         $dates['calendar_dates'] = 'j. M';
-        $dates['embedded_date'] = 'D j.';
         $dates['embedded_time'] = 'G.i';
         $dates['embedded_datetime'] = 'j/n G.i';
         $dates['report_date'] = '%d/%m';
@@ -99,8 +94,6 @@ class da_da extends en_gb
         $strings['Monthly'] = 'Månedligt';
         $strings['Yearly'] = 'Årligt';
         $strings['RepeatPrompt'] = 'Gentag ';
-        $strings['hours'] = 'timer';
-        $strings['days'] = 'dage';
         $strings['weeks'] = 'uger';
         $strings['months'] = 'måneder';
         $strings['years'] = 'år';
@@ -183,7 +176,6 @@ class da_da extends en_gb
         $strings['ResourcePermissions'] = 'Tilladelser til faciliteter';
         $strings['Reservations'] = 'Reservationer';
         $strings['Groups'] = 'Grupper';
-        $strings['Users'] = 'Brugere';
         $strings['AllUsers'] = 'Alle brugere';
         $strings['AllGroups'] = 'Alle grupper';
         $strings['AllSchedules'] = 'Alle tidsplaner';
@@ -402,7 +394,6 @@ class da_da extends en_gb
         $strings['AllTime'] = 'Alle tidspunkter';
         $strings['FilterBy'] = 'Sorter ud fra';
         $strings['Select'] = 'Vælg';
-        $strings['List'] = 'Liste';
         $strings['TotalTime'] = 'Tid';
         $strings['Count'] = 'Tæl';
         $strings['Usage'] = 'Brug';
@@ -1019,7 +1010,6 @@ class da_da extends en_gb
         $strings['PendingApprovalReservations'] = 'Reservationer afventer godkendelse';
         $strings['LaterThisMonth'] = 'Senere denne måned';
         $strings['LaterThisYear'] = 'Senere på året';
-        $strings['Remaining'] = 'Resterende';
         //End Pending Approval Reservations in Dashboard
 
         //Missing Check In/Out Reservations in Dashboard

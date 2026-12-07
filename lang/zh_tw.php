@@ -40,7 +40,6 @@ class zh_tw extends en_us
         $dates['res_popup'] = 'Y/m/d g:i A';
         $dates['dashboard'] = 'l, Y/m/d g:i A';
         $dates['period_time'] = 'g:i A';
-        $dates['general_date_js'] = 'yy/mm/dd';
         $dates['calendar_time'] = 'h:mmt';
         $dates['calendar_dates'] = 'M/d';
 
@@ -73,7 +72,6 @@ class zh_tw extends en_us
         $strings['FirstNameRequired'] = '名字是必需的.';
         $strings['LastNameRequired'] = '姓氏是必需的.';
         $strings['PwMustMatch'] = '密碼必須跟前面輸入的密碼一致.';
-        $strings['PwComplexity'] = '密碼必須最少6個字元，由字元、數位、符號組成.';
         $strings['ValidEmailRequired'] = '一個有效的電子郵寄地址是必需的.';
         $strings['UniqueEmailRequired'] = '這個電子郵寄地址已經被註冊過了.';
         $strings['UniqueUsernameRequired'] = '這個用戶名已經被註冊過了.';
@@ -89,7 +87,6 @@ class zh_tw extends en_us
         $strings['Password'] = '密碼';
         $strings['PasswordConfirmation'] = '確認密碼';
         $strings['DefaultPage'] = '默認主頁';
-        $strings['MyCalendar'] = '我的日曆';
         $strings['ScheduleCalendar'] = '計劃日曆';
         $strings['Registration'] = '註冊';
         $strings['NoAnnouncements'] = '沒有通告';
@@ -109,8 +106,6 @@ class zh_tw extends en_us
         $strings['Monthly'] = '每月';
         $strings['Yearly'] = '每年';
         $strings['RepeatPrompt'] = '重複';
-        $strings['hours'] = '小時';
-        $strings['days'] = '天';
         $strings['weeks'] = '週';
         $strings['months'] = '月';
         $strings['years'] = '年';
@@ -175,21 +170,16 @@ class zh_tw extends en_us
         $strings['ResourceCapacityNone'] = '這個資源有無限容納能力';
         $strings['AddNewResource'] = '添加新的資源';
         $strings['AddNewUser'] = '添加新的用戶';
-        $strings['AddUser'] = '添加用戶';
-        $strings['Schedule'] = '時間表';
         $strings['AddResource'] = '增加資源';
         $strings['Capacity'] = '容量';
         $strings['Access'] = '進入';
         $strings['Duration'] = '持續時間';
         $strings['Active'] = '啟動';
         $strings['Inactive'] = '未啟動';
-        $strings['ResetPassword'] = '重設密碼';
         $strings['LastLogin'] = '上次登入';
         $strings['Search'] = '搜尋';
         $strings['ResourcePermissions'] = '資源許可';
-        $strings['Reservations'] = '預約';
         $strings['Groups'] = '群組';
-        $strings['ResetPassword'] = '重設密碼';
         $strings['AllUsers'] = '所有用戶';
         $strings['AllGroups'] = '所有群組';
         $strings['AllSchedules'] = '所有時間表';
@@ -221,7 +211,6 @@ class zh_tw extends en_us
         $strings['ReservationDescription'] = '預約說明';
         $strings['ResourceList'] = '待預約資源';
         $strings['Accessories'] = '設備/附件';
-        $strings['ParticipantList'] = '參與者';
         $strings['InvitationList'] = '受邀請者';
         $strings['AccessoryName'] = '附件名稱';
         $strings['QuantityAvailable'] = '可用數量';
@@ -275,7 +264,6 @@ class zh_tw extends en_us
         $strings['ReservationUpdated'] = '您的預約已成功更新！';
         $strings['ReservationRemoved'] = '您的預約已刪除';
         $strings['YourReferenceNumber'] = '您的參考數字是 %s';
-        $strings['UpdatingReservation'] = '更新預約';
         $strings['ChangeUser'] = '更改用戶';
         $strings['MoreResources'] = '更多的資源';
         $strings['ReservationLength'] = '預約長度';
@@ -640,7 +628,6 @@ class zh_tw extends en_us
         $strings['PendingApprovalReservations'] = '等待審批的預訂';
         $strings['LaterThisMonth'] = '本月晚些時候';
         $strings['LaterThisYear'] = '本年晚些時候';
-        $strings['Remaining'] = '剩餘';
         //End Pending Approval Reservations in Dashboard
 
         //Missing Check In/Out Reservations in Dashboard

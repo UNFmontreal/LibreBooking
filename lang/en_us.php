@@ -26,13 +26,8 @@ class en_us extends Language
         $dates['short_reservation_date'] = 'n/j/y g:i A';
         $dates['dashboard'] = 'D, n/d Y g:i A';
         $dates['period_time'] = 'g:i A';
-        $dates['mobile_reservation_date'] = 'n/j g:i A';
-        $dates['general_date_js'] = 'mm/dd/yy';
-        $dates['general_time_js'] = 'h:mm tt';
-        $dates['momentjs_datetime'] = 'M/D/YY h:mm A';
         $dates['calendar_time'] = 'h:mmt';
         $dates['calendar_dates'] = 'M d';
-        $dates['embedded_date'] = 'D d';
         $dates['embedded_time'] = 'g:i A';
         $dates['embedded_datetime'] = 'n/j g:i A';
         $dates['report_date'] = '%m/%d';
@@ -105,8 +100,6 @@ class en_us extends Language
         $strings['Monthly'] = 'Monthly';
         $strings['Yearly'] = 'Yearly';
         $strings['RepeatPrompt'] = 'Repeat';
-        $strings['hours'] = 'hours';
-        $strings['days'] = 'days';
         $strings['weeks'] = 'weeks';
         $strings['months'] = 'months';
         $strings['years'] = 'years';
@@ -192,7 +185,6 @@ class en_us extends Language
         $strings['ResourcePermissions'] = 'Resource Permissions';
         $strings['Reservations'] = 'Reservations';
         $strings['Groups'] = 'Groups';
-        $strings['Users'] = 'Users';
         $strings['AllUsers'] = 'All Users';
         $strings['AllGroups'] = 'All Groups';
         $strings['AllSchedules'] = 'All Schedules';
@@ -343,6 +335,9 @@ class en_us extends Language
         $strings['AddUser'] = 'Add User';
         $strings['UserPermissionInfo'] = 'Actual access to resource may be different depending on user role, group permissions, or external permission settings';
         $strings['DeleteUserWarning'] = 'Deleting this user will remove all of their current, future, and historical reservations.';
+        $strings['Impersonate'] = 'View as';
+        $strings['ImpersonationBannerText'] = 'You are viewing the application as %s.';
+        $strings['SwitchBackToMyAccount'] = 'Switch back to yourself';
         $strings['AddAnnouncement'] = 'Add Announcement';
         $strings['Announcement'] = 'Announcement';
         $strings['Priority'] = 'Priority';
@@ -359,6 +354,7 @@ class en_us extends Language
         $strings['TurnOnSubscription'] = 'Show to public (RSS, iCalendar, Tablet, Monitor)';
         $strings['SubscribeToCalendar'] = 'Subscribe to this Calendar';
         $strings['UrlCopiedToClipboard'] = 'URL copied to clipboard';
+        $strings['CopyUrlToClipboard'] = 'Copy URL to clipboard';
         $strings['SubscriptionsAreDisabled'] = 'The administrator has disabled calendar subscriptions';
         $strings['NoResourceAdministratorLabel'] = '(No Resource Administrator)';
         $strings['WhoCanManageThisResource'] = 'Who Can Manage This Resource?';
@@ -412,7 +408,6 @@ class en_us extends Language
         $strings['AllTime'] = 'All Time';
         $strings['FilterBy'] = 'Filter By';
         $strings['Select'] = 'Select';
-        $strings['List'] = 'List';
         $strings['TotalTime'] = 'Time';
         $strings['Count'] = 'Count';
         $strings['Usage'] = 'Usage';
@@ -462,6 +457,16 @@ class en_us extends Language
         $strings['FlipSchedule'] = 'Flip the schedule layout';
         $strings['Next'] = 'Next';
         $strings['Success'] = 'Success';
+        $strings['PopoverRequiredError'] = 'This field is required';
+        $strings['PopoverInvalidIntegerError'] = 'Enter a valid whole number';
+        $strings['PopoverInvalidNumberError'] = 'Enter a valid number';
+        $strings['PopoverSaved'] = 'Change saved';
+        $strings['PopoverSaveError'] = 'Error while saving';
+        $strings['PopoverConnectionError'] = 'Connection error';
+        $strings['PopoverClear'] = 'Clear';
+        $strings['PopoverRichTextUnavailable'] = 'The text editor could not be loaded. Reload the page and try again.';
+        $strings['PopoverSuggestionRequired'] = 'Choose a user from the list';
+        $strings['PopoverSuggestionsHint'] = 'Search, or press ↓ for all users';
         $strings['Participant'] = 'Participant';
         $strings['ResourceFilter'] = 'Resource Filter';
         $strings['ResourceGroups'] = 'Resource Groups';
@@ -506,6 +511,9 @@ class en_us extends Language
         $strings['AddReservationColorRule'] = 'Add Reservation Color Rule';
         $strings['LimitAttributeScope'] = 'Collect In Specific Cases';
         $strings['CollectFor'] = 'Collect For';
+        $strings['AdminOnlyHelp'] = 'Only administrators can see and edit this attribute value';
+        $strings['PrivateHelp'] = 'This attribute value is only visible to the user who owns the reservation and administrators';
+        $strings['LimitAttributeScopeHelp'] = 'Only collect this attribute for the selected users, resources or resource types';
         $strings['SignIn'] = 'Sign In';
         $strings['SignInWith'] = 'Sign in with';
         $strings['AllParticipants'] = 'All Participants';
@@ -629,6 +637,7 @@ class en_us extends Language
         $strings['ApplyToCurrentUsers'] = 'Apply to current users';
         $strings['ReasonText'] = 'Reason text';
         $strings['NoAvailableMatchingTimes'] = 'There are no available times that match your search';
+        $strings['AvailableTimesFound'] = 'Available times found: %s';
         $strings['Schedules'] = 'Schedules';
         $strings['NotifyUser'] = 'Notify User';
         $strings['UpdateUsersOnImport'] = 'Update existing user if email already exists';
@@ -649,7 +658,9 @@ class en_us extends Language
         $strings['StripePublishableKey'] = 'Publishable key';
         $strings['StripeSecretKey'] = 'Secret key';
         $strings['CreditsUpdated'] = 'Credit cost has been updated';
+        $strings['CreditsNotUpdated'] = 'Credit cost was not updated. Check the values and try again.';
         $strings['GatewaysUpdated'] = 'Payment gateways have been updated';
+        $strings['GatewaysNotUpdated'] = 'Payment gateways were not updated. Check the values and try again.';
         $strings['PurchaseSummary'] = 'Purchase Summary';
         $strings['EachCreditCosts'] = 'Each credit costs';
         $strings['Checkout'] = 'Checkout';
@@ -871,6 +882,7 @@ class en_us extends Language
         $strings['CustomAttributeInvalid'] = 'The value provided for %s is invalid.';
         $strings['AttachmentLoadingError'] = 'Sorry, there was a problem loading the requested file.';
         $strings['InvalidAttachmentExtension'] = 'You can only upload files of type: %s';
+        $strings['AttachmentUploadFailed'] = 'The file %s could not be uploaded. The maximum upload size is %s MB.';
         $strings['InvalidStartSlot'] = 'The start date and time requested is not valid.';
         $strings['InvalidEndSlot'] = 'The end date and time requested is not valid.';
         $strings['MaxParticipantsError'] = '%s can only support %s participants.';
@@ -888,6 +900,7 @@ class en_us extends Language
         $strings['AccessoryMinQuantityErrorMessage'] = 'You must book at least %s of accessory %s';
         $strings['AccessoryMaxQuantityErrorMessage'] = 'You cannot book more than %s of accessory %s';
         $strings['AccessoryResourceAssociationErrorMessage'] = 'Accessory \'%s\' cannot be booked with the requested resources';
+        $strings['AccessoryNotFoundErrorMessage'] = 'One or more of the selected accessories no longer exist. Please update the accessories and try again.';
         $strings['NoResources'] = 'You have not added any resources.';
         $strings['ParticipationNotAllowed'] = 'You are not allowed to join this reservation.';
         $strings['ReservationCannotBeCheckedInTo'] = 'This reservation cannot be checked in to.';
@@ -906,6 +919,7 @@ class en_us extends Language
         $strings['InvalidNumberOfResourcesError'] = 'The maximum number of resources that can be reserved in a single reservation is %s';
         $strings['ScheduleTotalReservationsError'] = 'This schedule only allows %s resources to be reserved concurrently. This reservation would violate that limit on the following dates:';
         $strings['SelfRegistrationDisabled'] = 'Unregistered user and self-registration is disabled. Please contact an administrator to create your account.';
+        $strings['ExternalLoginNotStarted'] = 'The login could not be completed because it was not started in this browser or has expired. Please try again.';
         // End Errors
 
         // Page Titles

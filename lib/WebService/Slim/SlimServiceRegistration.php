@@ -121,7 +121,7 @@ class SlimServiceMetadata
 
         $this->name = isset($doc['name']) ? $doc['name'] : null;
         $this->description = isset($doc['description']) ? $doc['description'] : null;
-        $this->return = $doc['response'];
+        $this->return = isset($doc['response']) ? $doc['response'] : null;
         $this->request = isset($doc['request']) ? $doc['request'] : null;
     }
 
@@ -237,6 +237,11 @@ class SlimServiceMetadata
                 }
 
                 $parsedDocComment = str_replace($matches[1] . $matches[2], '', $parsedDocComment);
+            } else {
+                // Not a tag, e.g. a summary line or a blank line between
+                // tags. Skip it so that every pass shortens the comment;
+                // without this the loop never ends.
+                $parsedDocComment = substr($parsedDocComment, $newlinePos + 1);
             }
         }
         return $phpDoc;

@@ -22,14 +22,13 @@ class sr_sr extends en_gb
     {
         $dates = parent::_LoadDates();
 
-        $dates['general_date'] = 'm/d/G';
-        $dates['general_datetime'] = 'm/d/G H:i:s';
-        $dates['schedule_daily'] = 'l, m/d/G';
-        $dates['reservation_email'] = 'm/d/G @ g:i A (e)';
-        $dates['res_popup'] = 'm/d/G g:i A';
-        $dates['dashboard'] = 'l, m/d/G g:i A';
+        $dates['general_date'] = 'm/d/Y';
+        $dates['general_datetime'] = 'm/d/Y H:i:s';
+        $dates['schedule_daily'] = 'l, m/d/Y';
+        $dates['reservation_email'] = 'm/d/Y @ g:i A (e)';
+        $dates['res_popup'] = 'm/d/Y g:i A';
+        $dates['dashboard'] = 'l, m/d/Y g:i A';
         $dates['period_time'] = 'g:i A';
-        $dates['general_date_js'] = 'mm/dd/gg';
         $dates['calendar_time'] = 'h:mmt';
         $dates['calendar_dates'] = 'M/d';
 
@@ -77,7 +76,6 @@ class sr_sr extends en_gb
         $strings['Password'] = 'Lozinka';
         $strings['PasswordConfirmation'] = 'Potvrdi lozinku';
         $strings['DefaultPage'] = 'Početna stranica';
-        $strings['MyCalendar'] = 'Moj kalendar';
         $strings['ScheduleCalendar'] = 'Kalendar rasporeda';
         $strings['Registration'] = 'Registracija';
         $strings['NoAnnouncements'] = 'Nema obaveštenja';
@@ -97,8 +95,6 @@ class sr_sr extends en_gb
         $strings['Monthly'] = 'Mesečno';
         $strings['Yearly'] = 'Godišnje';
         $strings['RepeatPrompt'] = 'Ponovi';
-        $strings['hours'] = 'sati';
-        $strings['days'] = 'dana';
         $strings['weeks'] = 'sedmica';
         $strings['months'] = 'meseci';
         $strings['years'] = 'godina';
@@ -165,21 +161,16 @@ class sr_sr extends en_gb
         $strings['ResourceCapacityNone'] = 'Ovaj resurs ima neograničen kapacitet';
         $strings['AddNewResource'] = 'Dodaj novi resurs';
         $strings['AddNewUser'] = 'Dodaj novog korisnika';
-        $strings['AddUser'] = 'Dodaj korisnika';
-        $strings['Schedule'] = 'Raspored';
         $strings['AddResource'] = 'Dodaj resurs';
         $strings['Capacity'] = 'Kapacitet';
         $strings['Access'] = 'Pristup';
         $strings['Duration'] = 'Trajanje';
         $strings['Active'] = 'Aktivan';
         $strings['Inactive'] = 'Neaktivan';
-        $strings['ResetPassword'] = 'Resetuj lozinku';
         $strings['LastLogin'] = 'Poslednja prijava';
         $strings['Search'] = 'Traži';
         $strings['ResourcePermissions'] = 'Dozvole resursa';
-        $strings['Reservations'] = 'Rezervacije';
         $strings['Groups'] = 'Grupe';
-        $strings['ResetPassword'] = 'Resetuj lozinku';
         $strings['AllUsers'] = 'Svi korisnici';
         $strings['AllGroups'] = 'Sve grupe';
         $strings['AllSchedules'] = 'Svi rasporedi';
@@ -212,7 +203,6 @@ class sr_sr extends en_gb
         $strings['ReservationDescription'] = 'Opis rezervacije';
         $strings['ResourceList'] = 'Resursi za rezervaciju';
         $strings['Accessories'] = 'Dodaci';
-        $strings['ParticipantList'] = 'Učestvuju';
         $strings['InvitationList'] = 'Pozvani';
         $strings['AccessoryName'] = 'Ime dodatka';
         $strings['QuantityAvailable'] = 'Dostupna količina';
@@ -266,7 +256,6 @@ class sr_sr extends en_gb
         $strings['ReservationUpdated'] = 'Vaša rezervacija je ažurirana!';
         $strings['ReservationRemoved'] = 'Vaša rezervacija je obrisana';
         $strings['YourReferenceNumber'] = 'Vaš referentni broj je %s';
-        $strings['UpdatingReservation'] = 'Ažuriraj rezervacije';
         $strings['ChangeUser'] = 'Promeni korisnika';
         $strings['MoreResources'] = 'Više resursa';
         $strings['ReservationLength'] = 'Trajanje rezervacije';
@@ -302,7 +291,6 @@ class sr_sr extends en_gb
         $strings['WhatRolesApplyToThisGroup'] = 'Koju ulogu dodajete ovoj grupi?';
         $strings['WhoCanManageThisGroup'] = 'Ko može da uređuje grupu?';
         $strings['WhoCanManageThisSchedule'] = 'Ko može da uređuje raspored?';
-        $strings['AddGroup'] = 'Dodaj grupu';
         $strings['AllQuotas'] = 'Sve kvote';
         $strings['QuotaReminder'] = 'Zapamtite: kvote se sprovode na osnovu vremenske zone rasporeda.';
         $strings['AllReservations'] = 'Sve rezervacije';
@@ -671,7 +659,6 @@ class sr_sr extends en_gb
         $strings['PendingApprovalReservations'] = 'Rezervacije koje čekaju odobrenje';
         $strings['LaterThisMonth'] = 'Kasnije ovog meseca';
         $strings['LaterThisYear'] = 'Kasnije ove godine';
-        $strings['Remaining'] = 'Preostalo';
         //End Pending Approval Reservations in Dashboard
 
         //Missing Check In/Out Reservations in Dashboard

@@ -63,7 +63,7 @@ class FakeUserRepository implements IUserRepository
      */
     public function LoadById($userId)
     {
-        if (array_key_exists($userId, $this->_UserById)) {
+        if ($userId !== null && array_key_exists($userId, $this->_UserById)) {
             return $this->_UserById[$userId];
         }
         return $this->_User;
@@ -85,6 +85,16 @@ class FakeUserRepository implements IUserRepository
     public function LoadByUsername($userName)
     {
         return $this->_User;
+    }
+
+    /**
+     * @var array<string, User> users found by e-mail address
+     */
+    public $_UserByEmail = [];
+
+    public function FindByEmail($emailAddress): ?User
+    {
+        return $this->_UserByEmail[$emailAddress] ?? null;
     }
 
     /**

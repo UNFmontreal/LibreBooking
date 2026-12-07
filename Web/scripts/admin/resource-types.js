@@ -6,8 +6,8 @@ function ResourceTypeManagement(opts) {
 
     resourceTypes: $('#resourceTypes'),
 
-    editDialog: $('#editDialog'),
-    deleteDialog: $('#deleteDialog'),
+    editDialog: document.getElementById('editDialog'),
+    deleteDialog: document.getElementById('deleteDialog'),
 
     editForm: $('#editForm'),
     addForm: $('#addForm'),
@@ -18,11 +18,6 @@ function ResourceTypeManagement(opts) {
   var types = {};
 
   ResourceTypeManagement.prototype.init = function () {
-    $('.changeAttribute').click(function (e) {
-      e.stopPropagation();
-      $(e.target).closest('.updateCustomAttribute').find('.inlineAttribute').editable('toggle');
-    });
-
     elements.resourceTypes.on('click', 'a.update', function (e) {
       var id = $(this).siblings(':hidden.id').val();
       setActiveId(id);
@@ -57,10 +52,6 @@ function ResourceTypeManagement(opts) {
 
     $('.save').click(function () {
       $(this).closest('form').submit();
-    });
-
-    $('.cancel').click(function () {
-      $(this).closest('.dialog').dialog('close');
     });
 
     var attributesHandler = function (responseText, form) {
@@ -108,10 +99,10 @@ function ResourceTypeManagement(opts) {
     $('#editName').val(type.name);
     $('#editDescription').val(type.description);
 
-    elements.editDialog.modal('show');
+    setDialogVisible(elements.editDialog, true);
   };
 
   var showDeletePrompt = function (e) {
-    elements.deleteDialog.modal('show');
+    setDialogVisible(elements.deleteDialog, true);
   };
 }

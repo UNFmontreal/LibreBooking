@@ -40,7 +40,6 @@ class ManageResourcesActions
     public const ActionChangeResourceGroups = 'changeResourceGroups';
     public const ActionChangeColor = 'changeColor';
     public const ActionChangeCredits = 'changeCredits';
-    public const ActionPrintQR = 'printQR';
     public const ActionCopyResource = 'actionCopyResource';
     public const ImportResources = 'importResources';
     public const ActionChangeGroupPermission = 'changeGroupPermission';
@@ -80,11 +79,6 @@ class ManageResourcesPresenter extends ActionPresenter
     private $attributeService;
 
     /**
-     * @var IUserPreferenceRepository
-     */
-    private $userPreferenceRepository;
-
-    /**
      * @var IReservationViewRepository
      */
     private $reservationViewRepository;
@@ -96,7 +90,6 @@ class ManageResourcesPresenter extends ActionPresenter
         IImageFactory $imageFactory,
         IGroupViewRepository $groupRepository,
         IAttributeService $attributeService,
-        IUserPreferenceRepository $userPreferenceRepository,
         IReservationViewRepository $reservationViewRepository
     ) {
         parent::__construct($page);
@@ -107,7 +100,6 @@ class ManageResourcesPresenter extends ActionPresenter
         $this->imageFactory = $imageFactory;
         $this->groupRepository = $groupRepository;
         $this->attributeService = $attributeService;
-        $this->userPreferenceRepository = $userPreferenceRepository;
         $this->reservationViewRepository = $reservationViewRepository;
 
         $this->AddAction(ManageResourcesActions::ActionAdd, 'Add');
@@ -135,7 +127,6 @@ class ManageResourcesPresenter extends ActionPresenter
         $this->AddAction(ManageResourcesActions::ActionChangeResourceGroups, 'ChangeResourceGroups');
         $this->AddAction(ManageResourcesActions::ActionChangeColor, 'ChangeColor');
         $this->AddAction(ManageResourcesActions::ActionChangeCredits, 'ChangeCredits');
-        $this->AddAction(ManageResourcesActions::ActionPrintQR, 'PrintQRCode');
         $this->AddAction(ManageResourcesActions::ActionCopyResource, 'ActionCopyResource');
         $this->AddAction(ManageResourcesActions::ImportResources, 'ImportResource');
         $this->AddAction(ManageResourcesActions::ActionChangeGroupPermission, 'ChangeGroupPermission');
@@ -145,7 +136,7 @@ class ManageResourcesPresenter extends ActionPresenter
 
     public function PageLoad()
     {
-        $this->LoadResources(pageNumber: $this->page->GetPageNumber(), pageSize: null);
+        $this->LoadResources(pageNumber: $this->page->GetPageNumber(), pageSize: $this->page->GetPageSize());
     }
 
     /**
@@ -369,6 +360,10 @@ class ManageResourcesPresenter extends ActionPresenter
     {
         $resource = $this->resourceRepository->LoadById($this->page->GetResourceId());
 
+        // TODO: with resource.contact.is.user enabled, reject a contact that is
+        // not a registered user. Only the editor enforces it so far. The contact
+        // arrives as the text "Name <email>", not as a user ID, so the check has
+        // to look the user up by that email address.
         $resource->SetContact($this->page->GetValue());
 
         $this->resourceRepository->Update($resource);
@@ -422,7 +417,7 @@ class ManageResourcesPresenter extends ActionPresenter
         $fileName = "resource{$resourceId}{$time}.$fileType";
         $path = $this->GetResourceImageDirectory($fileName);
 
-        Log::Debug("Saving resource image $path");
+        Log::Debug('Saving resource image %s', $path);
 
         $image->Save($path);
 
@@ -506,7 +501,7 @@ class ManageResourcesPresenter extends ActionPresenter
 
     public function ChangeSchedule()
     {
-        $scheduleId = $this->page->GetValue();
+        $scheduleId = $this->page->GetIntValue();
         if (!empty($scheduleId)) {
             $resourceId = $this->page->GetResourceId();
             Log::Debug('Changing schedule for resource %s', $resourceId);
@@ -523,7 +518,7 @@ class ManageResourcesPresenter extends ActionPresenter
         Log::Debug('Changing resource admin for resource %s', $resourceId);
 
         $resource = $this->resourceRepository->LoadById($resourceId);
-        $adminGroupId = $this->page->GetValue();
+        $adminGroupId = $this->page->GetIntValue();
         $resource->SetAdminGroupId($adminGroupId);
         $this->resourceRepository->Update($resource);
     }
@@ -557,30 +552,36 @@ class ManageResourcesPresenter extends ActionPresenter
     {
         $resourceId = $this->page->GetResourceId();
 
+        $attributeValue = $this->GetInlineAttributeValue();
+        if ($attributeValue === null) {
+            Log::Debug('Not changing attributes, the submitted attribute name or value is not usable. ResourceId=%s', $resourceId);
+
+            return;
+        }
+
         $resource = $this->resourceRepository->LoadById($resourceId);
 
-        $attributeValue = $this->GetInlineAttributeValue();
         Log::Debug('Changing attributes. ResourceId=%s, AttributeId=%s, Value=%s', $resourceId, $attributeValue->AttributeId, $attributeValue->Value);
 
         $resource->ChangeAttribute($attributeValue);
         $this->resourceRepository->Update($resource);
     }
 
-    private function GetInlineAttributeValue()
+    /**
+     * @return AttributeValue|null null when the submitted attribute name or value is not usable
+     */
+    private function GetInlineAttributeValue(): ?AttributeValue
     {
-        $value = $this->page->GetValue();
-        if (is_array($value)) {
-            $value = $value[0];
-        }
-        $id = str_replace(FormKeys::ATTRIBUTE_PREFIX, '', $this->page->GetName());
-
-        return new AttributeValue($id, $value);
+        return AttributeFormParser::GetInlineAttributeValue(
+            name: $this->page->GetName(),
+            value: $this->page->GetValue(),
+        );
     }
 
     public function ChangeSortOrder()
     {
         $resourceId = $this->page->GetResourceId();
-        $sortOrder = $this->page->GetValue();
+        $sortOrder = $this->page->GetIntValue();
         Log::Debug('Changing sort order for resource %s', $resourceId);
 
         $resource = $this->resourceRepository->LoadById($resourceId);
@@ -590,7 +591,7 @@ class ManageResourcesPresenter extends ActionPresenter
 
     public function ChangeResourceType()
     {
-        $resourceTypeId = $this->page->GetValue();
+        $resourceTypeId = $this->page->GetIntValue();
         $resourceId = $this->page->GetResourceId();
         Log::Debug('Changing resource type for resource %s', $resourceId);
         $resource = $this->resourceRepository->LoadById($resourceId);
@@ -763,16 +764,19 @@ class ManageResourcesPresenter extends ActionPresenter
                     $resource->SetMaxNotice(null);
                 }
                 if ($this->ChangingDropDown($allowMultiDay)) {
-                    $resource->SetAllowMultiday($allowMultiDay);
+                    $resource->SetAllowMultiday(value: $allowMultiDay === 1);
                 }
                 if ($this->ChangingDropDown($requiresApproval)) {
-                    $resource->SetRequiresApproval($requiresApproval);
+                    $resource->SetRequiresApproval(value: $requiresApproval === 1);
                 }
                 if ($this->ChangingDropDown($autoAssign)) {
-                    $resource->SetAutoAssign($autoAssign);
+                    $resource->SetAutoAssign(value: $autoAssign === 1);
                 }
                 if ($this->ChangingDropDown($enableCheckin)) {
-                    $resource->SetCheckin($enableCheckin, $this->page->GetAutoReleaseMinutes());
+                    $resource->SetCheckin(
+                        enabled: $enableCheckin === 1,
+                        autoReleaseMinutes: $this->page->GetAutoReleaseMinutes()
+                    );
                 }
                 if ($this->ChangingDropDown($allowSubscription)) {
                     if ($allowSubscription) {
@@ -781,17 +785,18 @@ class ManageResourcesPresenter extends ActionPresenter
                         $resource->DisableSubscription();
                     }
                 }
-                if (!empty($credits)) {
+                // A blank field (null) leaves credits unchanged; an explicit 0 applies.
+                if ($credits !== null) {
                     $resource->SetCreditsPerSlot($credits);
                 }
-                if (!empty($peakCredits)) {
+                if ($peakCredits !== null) {
                     $resource->SetPeakCreditsPerSlot($peakCredits);
                 }
 
                 if ($unlimitedCapacity) {
                     $resource->SetMaxParticipants(null);
                 }
-                if (!$unlimitedCapacity && $maxCapacity != '') {
+                if (!$unlimitedCapacity && $maxCapacity !== null) {
                     $resource->SetMaxParticipants($maxCapacity);
                 }
 
@@ -1131,6 +1136,10 @@ class ManageResourcesPresenter extends ActionPresenter
     public function ProcessDataRequest($dataRequest)
     {
         switch ($dataRequest) {
+            case 'printQR': {
+                $this->PrintQRCode();
+                break;
+            }
             case 'all': {
                 $this->page->SetResourcesJson(array_map(['AdminResourceJson', 'FromBookable'], $this->resourceRepository->GetResourceList()));
                 break;
@@ -1258,54 +1267,6 @@ class AdminResourceJson
     {
         return new AdminResourceJson($resource->GetId(), $resource->GetName());
     }
-}
-
-class UserResults
-{
-    /**
-     * @param UserItemView[] $users
-     * @param int $totalUsers
-     */
-    public function __construct($users, $totalUsers)
-    {
-        foreach ($users as $user) {
-            $this->Users[] = new AutocompleteUser($user->Id, $user->First, $user->Last, $user->Email, $user->Username);
-        }
-        $this->Total = $totalUsers;
-    }
-
-    /**
-     * @var int
-     */
-    public $Total;
-
-    /**
-     * @var AutocompleteUser[]
-     */
-    public $Users;
-}
-
-class GroupResults
-{
-    /**
-     * @param GroupItemView[] $groups
-     * @param int $totalGroups
-     */
-    public function __construct($groups, $totalGroups)
-    {
-        $this->Groups = $groups;
-        $this->Total = $totalGroups;
-    }
-
-    /**
-     * @var int
-     */
-    public $Total;
-
-    /**
-     * @var GroupItemView[]
-     */
-    public $Groups;
 }
 
 class ResourceFilterNone implements IResourceFilter

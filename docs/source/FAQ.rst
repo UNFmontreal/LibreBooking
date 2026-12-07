@@ -227,8 +227,9 @@ If your hosting control panel or DBA already created the database and database
 user, you can skip ``create-db.sql`` and ``create-user.sql`` and start with
 ``create-schema.sql``.
 
-For upgrades, run only the pending scripts from ``database_schema/upgrades/``
-or use the supported upgrade tooling described in the installation guide.
+For upgrades, use the web installer (``Web/install/``), which runs only the
+pending scripts from ``database_schema/upgrades/``, or run those pending
+scripts manually as described in the installation guide.
 
 See :doc:`INSTALLATION`.
 
@@ -243,7 +244,7 @@ How should I approach a shared-hosting or cPanel deployment?
 Shared hosting can work, but it is less forgiving than Docker or a managed
 Linux host. At minimum, verify the following:
 
-- PHP 8.2 or newer is available.
+- PHP 8.4 or newer is available.
 - Required PHP extensions are enabled.
 - ``composer install`` has been run.
 - ``config/config.php`` points at the correct database host, database name,

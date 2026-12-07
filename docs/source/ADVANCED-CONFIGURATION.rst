@@ -176,6 +176,19 @@ Application Advanced Settings
 
      'admin.email.name' => 'LB Administrator',
 
+**admin.impersonation.enabled**
+  Allow application administrators to temporarily view the application as
+  another user. Adds a "View as" action to the Manage Users page for active,
+  non-administrator users. While impersonating, the administrator can do
+  anything the user can, including making reservations in their name. Start
+  and stop, by switching back or by logging out, are written to the
+  application log, prefixed with ``AUDIT:``, unless ``logging.level`` is
+  ``none``.
+
+  .. code-block:: php
+
+     'admin.impersonation.enabled' => false,
+
 Frontend Advanced Settings
 --------------------------
 
@@ -188,7 +201,8 @@ Frontend Advanced Settings
 
 **use.local.js.libs**
   Prefer bundled or self-hosted frontend assets instead of CDN-hosted ones,
-  including supported fonts and JavaScript libraries.
+  including JavaScript libraries and CSS. The font selected by ``css.font``
+  is always served locally.
 
   .. code-block:: php
 
@@ -885,7 +899,7 @@ Plugin System
    ],
 
 Available authentication plugins: ActiveDirectory, Apache, CAS, Drupal, Krb5,
-Ldap, Mellon, Moodle, MoodleAdv, Saml, Shibboleth, WordPress.
+Ldap, Mellon, MoodleAdv, Saml, Shibboleth, WordPress.
 
 For authentication plugin configuration, see:
 

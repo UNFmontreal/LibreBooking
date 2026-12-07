@@ -6,11 +6,11 @@ function ResourceManagement(opts) {
     resourcesList: $('#resourceList'),
 
     imageDialog: $('#imageDialog'),
-    deleteDialog: $('#deletePrompt'),
-    statusDialog: $('#statusDialog'),
-    durationDialog: $('#durationDialog'),
-    capacityDialog: $('#capacityDialog'),
-    accessDialog: $('#accessDialog'),
+    deleteDialog: document.getElementById('deletePrompt'),
+    statusDialog: document.getElementById('statusDialog'),
+    durationDialog: document.getElementById('durationDialog'),
+    capacityDialog: document.getElementById('capacityDialog'),
+    accessDialog: document.getElementById('accessDialog'),
 
     imageForm: $('#imageForm'),
     removeImageForm: $('#removeImageForm'),
@@ -47,35 +47,35 @@ function ResourceManagement(opts) {
     addResourceDialog: $('#add-resource-dialog'),
 
     userSearch: $('#userSearch'),
-    userDialog: $('#userDialog'),
+    userDialog: document.getElementById('userDialog'),
     changeUserForm: $('#changeUserForm'),
-    browseUserDialog: $('#allUsers'),
+    browseUserDialog: document.getElementById('allUsers'),
     browseUsersButton: $('#browseUsers'),
     resourceUserList: $('#resourceUserList'),
     allUsersList: $('#allUsersList'),
 
     groupSearch: $('#groupSearch'),
-    groupDialog: $('#groupDialog'),
-    browseGroupDialog: $('#allGroups'),
+    groupDialog: document.getElementById('groupDialog'),
+    browseGroupDialog: document.getElementById('allGroups'),
     browseGroupsButton: $('#browseGroups'),
     resourceGroupList: $('#resourceGroupList'),
     allGroupsList: $('#allGroupsList'),
 
-    resourceGroupDialog: $('#resourceGroupDialog'),
+    resourceGroupDialog: document.getElementById('resourceGroupDialog'),
     resourceGroupForm: $('#resourceGroupForm'),
     changeGroupForm: $('#changeGroupForm'),
     groupDiv: $('#resourceGroups'),
     autoAssign: $('#autoAssign'),
-    removeAllPermissions: $('#autoAssignRemoveAllPermissions'),
+    removeAllPermissions: document.getElementById('autoAssignRemoveAllPermissions'),
 
     enableCheckIn: $('#enableCheckIn'),
     autoReleaseMinutes: $('#autoReleaseMinutes'),
-    autoReleaseMinutesDiv: $('#autoReleaseMinutesDiv'),
+    autoReleaseMinutesDiv: document.getElementById('autoReleaseMinutesDiv'),
 
     colorForm: $('#colorForm'),
     reservationColor: $('#reservationColor'),
 
-    creditsDialog: $('#creditsDialog'),
+    creditsDialog: document.getElementById('creditsDialog'),
     creditsForm: $('#creditsForm'),
     creditsPerSlot: $('#creditsPerSlot'),
     peakCreditsPerSlot: $('#peakCreditsPerSlot'),
@@ -83,11 +83,11 @@ function ResourceManagement(opts) {
     checkAllResources: $('#checkAllResources'),
     checkNoResources: $('#checkNoResources'),
 
-    copyDialog: $('#copyDialog'),
+    copyDialog: document.getElementById('copyDialog'),
     copyName: $('#copyResourceName'),
     copyForm: $('#copyForm'),
 
-    importDialog: $('#importDialog'),
+    importDialog: document.getElementById('importDialog'),
     importForm: $('#importForm'),
     importTrigger: $('#import-resources'),
     removeImageName: $('#removeImageName'),
@@ -102,7 +102,7 @@ function ResourceManagement(opts) {
 
     checkAllowConcurrent: $('#allowConcurrentChk'),
     maxConcurrent: $('#maxConcurrentReservations'),
-    allowConcurrentDiv: $('#allowConcurrentDiv'),
+    allowConcurrentDiv: document.getElementById('allowConcurrentDiv'),
 
     toggleStatusChangeMessage: $('#toggleStatusChangeMessage'),
     sendStatusChangeMessageContent: $('#sendStatusChangeMessageContent'),
@@ -127,7 +127,7 @@ function ResourceManagement(opts) {
     elements.resourcesList.on('click', '.copyButton', function (e) {
       e.stopPropagation();
       elements.copyName.val(getActiveResource().name + ' ' + options.copyText);
-      elements.copyDialog.modal('show');
+      setDialogVisible(elements.copyDialog, true);
       elements.copyName.select().focus();
     });
 
@@ -150,7 +150,7 @@ function ResourceManagement(opts) {
       elements.removeImageForm.submit();
     });
 
-    elements.imageDialog.on('hidden.bs.modal', function () {
+    elements.imageDialog[0].addEventListener('hidden.bs.modal', function () {
       window.location.reload();
     });
 
@@ -167,8 +167,6 @@ function ResourceManagement(opts) {
       elements.reservationColor.val('');
       elements.colorForm.submit();
     });
-
-    this.BindXEditableListeners();
 
     //modals
     elements.resourcesList.on('click', '.adminButton', function (e) {
@@ -197,24 +195,24 @@ function ResourceManagement(opts) {
 
     elements.resourcesList.on('click', '.changeUserPermission', function (e) {
       changeUserPermissions();
-      elements.userDialog.modal('show');
+      setDialogVisible(elements.userDialog, true);
     });
 
     elements.resourcesList.on('click', '.changeGroupPermissions', function (e) {
       changeGroupPermissions();
-      elements.groupDialog.modal('show');
+      setDialogVisible(elements.groupDialog, true);
     });
 
     elements.resourcesList.on('click', '.changeResourceGroups', function (e) {
       changeResourceGroups();
-      elements.resourceGroupDialog.modal('show');
+      setDialogVisible(elements.resourceGroupDialog, true);
     });
 
     elements.resourcesList.on('click', '.changeCredits', function (e) {
       var resource = getActiveResource();
       elements.creditsPerSlot.val(resource.credits);
       elements.peakCreditsPerSlot.val(resource.peakCredits);
-      elements.creditsDialog.modal('show');
+      setDialogVisible(elements.creditsDialog, true);
     });
 
     elements.resourcesList.on('click', '.enableSubscription, .disableSubscription', function (e) {
@@ -253,13 +251,9 @@ function ResourceManagement(opts) {
       $(this).closest('form').submit();
     });
 
-    $('.cancel').click(function () {
-      $(this).closest('.modal').modal('hide');
-    });
-
     elements.addResourceButtons.click(function (e) {
       e.preventDefault();
-      elements.addResourceDialog.modal('show');
+      setDialogVisible(elements.addResourceDialog, true);
       $('#resourceName').focus();
     });
 
@@ -324,7 +318,7 @@ function ResourceManagement(opts) {
       });
       $('<div/>', { html: items.join('') }).appendTo(elements.bulkUpdateList);
 
-      $('#bulkUpdateDialog').modal('show');
+      setDialogVisible(elements.bulkUpdateDialog, true);
     });
 
     elements.bulkDeletePromptButton.click(function (e) {
@@ -351,7 +345,7 @@ function ResourceManagement(opts) {
       });
       $('<div/>', { html: items.join('') }).appendTo(elements.bulkDeleteList);
 
-      $('#bulkDeleteDialog').modal('show');
+      setDialogVisible(elements.bulkDeleteDialog, true);
     });
 
     elements.userSearch.userAutoComplete(options.userAutocompleteUrl, function (ui) {
@@ -402,20 +396,19 @@ function ResourceManagement(opts) {
       changeGroupPermission(groupId, type);
     });
 
-    elements.autoAssign.on('click', function () {
-      elements.removeAllPermissions.find('input').prop('checked', false);
-      if (!elements.autoAssign.is(':checked')) {
-        elements.removeAllPermissions.collapse('show');
-      } else {
-        elements.removeAllPermissions.collapse('hide');
-      }
+    elements.autoAssign.on('change', function () {
+      elements.removeAllPermissions.querySelectorAll('input').forEach((input) => {
+        input.checked = false;
+      });
+
+      syncCollapse(elements.removeAllPermissions, () => !elements.autoAssign.is(':checked'));
     });
 
-    elements.enableCheckIn.on('click', function () {
+    elements.enableCheckIn.on('change', function () {
       showHideAutoRelease();
     });
 
-    elements.checkAllowConcurrent.on('click', function () {
+    elements.checkAllowConcurrent.on('change', function () {
       showHideConcurrent();
     });
 
@@ -428,7 +421,7 @@ function ResourceManagement(opts) {
       e.preventDefault();
       $('#importErrors').empty().addClass('d-none');
       $('#importResults').addClass('d-none');
-      elements.importDialog.modal('show');
+      setDialogVisible(elements.importDialog, true);
     });
 
     elements.toggleStatusChangeMessage.on('change', function (e) {
@@ -437,58 +430,6 @@ function ResourceManagement(opts) {
       } else {
         elements.sendStatusChangeMessageContent.addClass('d-none');
       }
-    });
-  };
-
-  ResourceManagement.prototype.BindXEditableListeners = function () {
-    elements.resourcesList.on('click', '.renameButton', function (e) {
-      e.stopPropagation();
-      $(this).closest('.resourceDetails').find('.resourceNameField').editable('toggle');
-    });
-
-    elements.resourcesList.on('click', '.changeScheduleButton', function (e) {
-      e.stopPropagation();
-      $(this).closest('.resourceDetails').find('.scheduleName').editable('toggle');
-    });
-
-    elements.resourcesList.on('click', '.changeResourceType', function (e) {
-      e.stopPropagation();
-      $(this).closest('.resourceDetails').find('.resourceTypeName').editable('toggle');
-    });
-
-    elements.resourcesList.on('click', '.changeSortOrder', function (e) {
-      e.stopPropagation();
-      $(this).closest('.resourceDetails').find('.sortOrderValue').editable('toggle');
-    });
-
-    elements.resourcesList.on('click', '.changeLocation', function (e) {
-      e.stopPropagation();
-      $(this).closest('.resourceDetails').find('.locationValue').editable('toggle');
-    });
-
-    elements.resourcesList.on('click', '.changeContact', function (e) {
-      e.stopPropagation();
-      $(this).closest('.resourceDetails').find('.contactValue').editable('toggle');
-    });
-
-    elements.resourcesList.on('click', '.changeDescription', function (e) {
-      e.stopPropagation();
-      $(this).closest('.resourceDetails').find('.descriptionValue').editable('toggle');
-    });
-
-    elements.resourcesList.on('click', '.changeNotes', function (e) {
-      e.stopPropagation();
-      $(this).closest('.resourceDetails').find('.notesValue').editable('toggle');
-    });
-
-    elements.resourcesList.on('click', '.changeResourceAdmin', function (e) {
-      e.stopPropagation();
-      $(this).closest('.resourceDetails').find('.resourceAdminValue').editable('toggle');
-    });
-
-    elements.resourcesList.on('click', '.changeAttribute', function (e) {
-      e.stopPropagation();
-      $(e.target).closest('.updateCustomAttribute').find('.inlineAttribute').editable('toggle');
     });
   };
 
@@ -559,7 +500,7 @@ function ResourceManagement(opts) {
         .find('[data-resourceid="' + id + '"]')
         .closest('tr')
         .remove();
-      elements.deleteDialog.modal('hide');
+      setDialogVisible(elements.deleteDialog, false);
     });
     ConfigureAsyncForm(elements.durationForm, defaultSubmitCallback(elements.durationForm), onDurationSaved, null, {
       onBeforeSerialize: combineIntervals,
@@ -625,33 +566,29 @@ function ResourceManagement(opts) {
   };
 
   ResourceManagement.prototype.addResourceGroups = function (resourceGroups) {
+    var toggleIcons = treeToggleIcons();
     elements.groupDiv.tree({
-      data: resourceGroups,
+      data: decodeNames(resourceGroups),
       saveState: false,
       dragAndDrop: false,
       selectable: false,
       autoOpen: true,
+      openedIcon: toggleIcons.openedIcon,
+      closedIcon: toggleIcons.closedIcon,
 
       onCreateLi: function (node, $li) {
-        var span = $li.find('span');
-        var itemName = span.text();
         var id = 'group_id' + node.id;
 
-        var label = $(
-          '<div class="form-check"><input group-id="' +
-            node.id +
-            '" name="group_id[]" class="form-check-input" type="checkbox" id="' +
-            id +
-            '" value="' +
-            node.id +
-            '"/><label class="form-check-label" for="' +
-            id +
-            '">' +
-            itemName +
-            '</label></div>'
-        );
+        // Built as elements, not HTML: the group name is text and must never be parsed as markup.
+        var checkbox = $('<input type="checkbox" name="group_id[]" class="form-check-input"/>').attr({
+          'group-id': node.id,
+          id: id,
+          value: node.id,
+        });
+        var label = $('<label class="form-check-label"/>').attr('for', id).text(node.name);
+        var check = $('<div class="form-check"/>').append(checkbox, label);
 
-        $li.find('span').html(label);
+        $li.children('.jqtree-element').find('.jqtree-title').empty().append(check);
       },
     });
   };
@@ -713,7 +650,7 @@ function ResourceManagement(opts) {
     e.preventDefault();
     var resource = getActiveResource();
     refreshResourceImages(resource);
-    elements.imageDialog.modal('show');
+    setDialogVisible(elements.imageDialog, true);
   };
 
   var onImagesUpdated = function (resource) {
@@ -724,12 +661,12 @@ function ResourceManagement(opts) {
 
   var showResourceAdmin = function (e) {
     $('#adminGroupId').val(getActiveResource().adminGroupId);
-    elements.groupAdminDialog.modal('show');
+    setDialogVisible(elements.groupAdminDialog, true);
   };
 
   var showDeletePrompt = function (e) {
     e.preventDefault();
-    elements.deleteDialog.modal('show');
+    setDialogVisible(elements.deleteDialog, true);
   };
 
   var showDurationPrompt = function (e) {
@@ -740,14 +677,14 @@ function ResourceManagement(opts) {
     setDaysHoursMinutes('#bufferTime', resource.bufferTime, $('#noBufferTime'));
     $('#allowMultiDay').prop('checked', resource.allowMultiday && resource.allowMultiday == '1');
 
-    elements.durationDialog.modal('show');
+    setDialogVisible(elements.durationDialog, true);
   };
 
   var showCapacityPrompt = function (e) {
     var resource = getActiveResource();
 
     showHideConfiguration(resource.maxParticipants, $('#maxCapacity'), $('#unlimitedCapacity'));
-    elements.capacityDialog.modal('show');
+    setDialogVisible(elements.capacityDialog, true);
   };
 
   var showAccessPrompt = function (e) {
@@ -762,7 +699,7 @@ function ResourceManagement(opts) {
 
     elements.autoAssign.prop('checked', resource.autoAssign && resource.autoAssign == '1');
 
-    elements.removeAllPermissions.addClass('collapse');
+    elements.removeAllPermissions.classList.add('collapse');
 
     elements.enableCheckIn.prop('checked', resource.enableCheckin && resource.enableCheckin == '1');
     elements.autoReleaseMinutes.val(resource.autoReleaseMinutes);
@@ -772,23 +709,15 @@ function ResourceManagement(opts) {
     elements.maxConcurrent.val(Math.max(2, Number.parseInt(resource.maxConcurrent)));
     showHideConcurrent();
 
-    elements.accessDialog.modal('show');
+    setDialogVisible(elements.accessDialog, true);
   };
 
   var showHideAutoRelease = function () {
-    if (!elements.enableCheckIn.is(':checked')) {
-      elements.autoReleaseMinutesDiv.collapse('hide');
-    } else {
-      elements.autoReleaseMinutesDiv.collapse('show');
-    }
+    syncCollapse(elements.autoReleaseMinutesDiv, () => elements.enableCheckIn.is(':checked'));
   };
 
   var showHideConcurrent = function () {
-    if (elements.checkAllowConcurrent.is(':checked')) {
-      elements.allowConcurrentDiv.collapse('show');
-    } else {
-      elements.allowConcurrentDiv.collapse('hide');
-    }
+    syncCollapse(elements.allowConcurrentDiv, () => elements.checkAllowConcurrent.is(':checked'));
   };
 
   var setDuration = function (container, resourceDuration) {
@@ -820,7 +749,7 @@ function ResourceManagement(opts) {
     setDuration(bufferTime, resource.bufferTime);
     resource.allowMultiday = allowMultiDay.attr('data-value');
 
-    elements.durationDialog.modal('hide');
+    setDialogVisible(elements.durationDialog, false);
   };
 
   var onCapacitySaved = function (resultHtml) {
@@ -832,7 +761,7 @@ function ResourceManagement(opts) {
     var maxParticipants = result.find('.maxParticipants');
     resource.maxParticipants = maxParticipants.attr('data-value');
 
-    elements.capacityDialog.modal('hide');
+    setDialogVisible(elements.capacityDialog, false);
   };
 
   var onAccessSaved = function (resultHtml) {
@@ -864,7 +793,7 @@ function ResourceManagement(opts) {
     resource.maxConcurrent = maxConcurrent.data('max-concurrent');
     resource.allowConcurrent = maxConcurrent.data('allow-concurrent');
 
-    elements.accessDialog.modal('hide');
+    setDialogVisible(elements.accessDialog, false);
   };
 
   var onResourceGroupsSaved = function (resultHtml) {
@@ -881,7 +810,7 @@ function ResourceManagement(opts) {
     });
     resource.resourceGroupIds = groupIds;
 
-    elements.resourceGroupDialog.modal('hide');
+    setDialogVisible(elements.resourceGroupDialog, false);
   };
 
   var onCreditsSaved = function (resultHtml) {
@@ -895,7 +824,7 @@ function ResourceManagement(opts) {
     resource.credits = credits.attr('data-value');
     resource.peakCredits = peak.attr('data-value');
 
-    elements.creditsDialog.modal('hide');
+    setDialogVisible(elements.creditsDialog, false);
   };
 
   var showStatusPrompt = function (e) {
@@ -905,7 +834,6 @@ function ResourceManagement(opts) {
     var statusOptions = statusForm.find(elements.statusOptions);
     var statusReasons = statusForm.find(elements.statusReasons);
     var addStatusReason = statusForm.find(elements.addStatusReason);
-    // var saveButton = statusForm.find('.save');
 
     statusOptions.val(resource.statusId);
     statusReasons.val(resource.reasonId);
@@ -933,20 +861,11 @@ function ResourceManagement(opts) {
       }
     });
 
-    // saveButton.unbind();
-    //
-    //
-    //
-    // saveButton.click(function () {
-    // 	statusForm.submit();
-    // });
-    //
-
     elements.toggleStatusChangeMessage.prop('checked', false);
     elements.sendStatusChangeMessageContent.addClass('d-none');
     elements.statusMessageContent.val('');
 
-    elements.statusDialog.modal('show');
+    setDialogVisible(elements.statusDialog, true);
     statusOptions.focus();
   };
 
@@ -978,30 +897,37 @@ function ResourceManagement(opts) {
 
   function showHideConfiguration(attributeValue, attributeDisplayElement, attributeCheckbox) {
     attributeDisplayElement.val(attributeValue);
-    var selector = attributeCheckbox.attr('data-related-inputs');
-    var container = attributeCheckbox.closest('form');
-    var span = container.find(selector);
 
-    if (attributeValue == '' || attributeValue == undefined) {
-      attributeCheckbox.prop('checked', true);
-      span.collapse('hide');
-    } else {
-      attributeCheckbox.prop('checked', false);
-      span.collapse('show');
-    }
+    const selector = attributeCheckbox.attr('data-related-inputs');
+    const container = attributeCheckbox.closest('form');
+    const isEmpty = attributeValue === '' || attributeValue === null || attributeValue === undefined;
+    const collapseElement = container.find(selector)[0];
+
+    attributeCheckbox.prop('checked', isEmpty);
+
+    syncCollapse(collapseElement, () => !attributeCheckbox.is(':checked'));
   }
 
   function wireUpCheckboxToggle(container) {
     container.find(':checkbox').change(function () {
-      var selector = $(this).attr('data-related-inputs');
-      var span = container.find(selector);
+      const checkbox = this;
+      const selector = checkbox.getAttribute('data-related-inputs');
 
-      if ($(this).is(':checked')) {
-        span.find('input[type=text],input[type=number]').val('');
-        span.collapse('hide');
-      } else {
-        span.collapse('show');
+      if (!selector) {
+        return;
       }
+
+      const collapseElement = container.find(selector)[0];
+      if (!collapseElement) {
+        return;
+      }
+
+      if (checkbox.checked) {
+        collapseElement.querySelectorAll('input[type="text"], input[type="number"]').forEach(function (input) {
+          input.value = '';
+        });
+      }
+      syncCollapse(collapseElement, () => !checkbox.checked);
     });
   }
 
@@ -1025,7 +951,7 @@ function ResourceManagement(opts) {
   };
 
   var showAllUsersToAdd = function () {
-    elements.userDialog.modal('hide');
+    setDialogVisible(elements.userDialog, false);
     elements.allUsersList.empty();
 
     var resourceId = getActiveResourceId();
@@ -1033,7 +959,7 @@ function ResourceManagement(opts) {
       elements.allUsersList.html(data);
     });
 
-    elements.browseUserDialog.modal('show');
+    setDialogVisible(elements.browseUserDialog, true);
   };
 
   var changeGroupPermissions = function () {
@@ -1052,7 +978,7 @@ function ResourceManagement(opts) {
   };
 
   var showAllGroupsToAdd = function () {
-    elements.groupDialog.modal('hide');
+    setDialogVisible(elements.groupDialog, false);
     elements.allGroupsList.empty();
 
     var resourceId = getActiveResourceId();
@@ -1060,7 +986,7 @@ function ResourceManagement(opts) {
       elements.allGroupsList.html(data);
     });
 
-    elements.browseGroupDialog.modal('show');
+    setDialogVisible(elements.browseGroupDialog, true);
   };
 
   function changeResourceGroups() {

@@ -16,22 +16,16 @@ class pt_pt extends en_gb
         // change defaults here
         $dates['general_date'] = 'd/m/Y';
         $dates['general_datetime'] = 'd/m/Y H:i:s';
-        $dates['schedule_daily'] = 'l, d/m/Y';
         $dates['reservation_email'] = 'd/m/Y @ H:i (e)';
         $dates['res_popup'] = 'd/m/Y H:i';
         $dates['dashboard'] = 'l, d/m/Y H:i';
         $dates['period_time'] = 'H:i';
-        $dates['general_date_js'] = 'dd/mm/yy';
         $dates['short_datetime'] = 'j/n/y H:i';
         $dates['schedule_daily'] = 'l, d/m/Y';
         $dates['res_popup_time'] = 'D, d/n H:i';
         $dates['short_reservation_date'] = 'j/n/y H:i';
-        $dates['mobile_reservation_date'] = 'j/n H:i';
-        $dates['general_time_js'] = 'H:mm';
-        $dates['momentjs_datetime'] = 'D/M/YY H:mm';
         $dates['calendar_time'] = 'H:mm';
         $dates['calendar_dates'] = 'd M';
-        $dates['embedded_date'] = 'D d';
         $dates['embedded_time'] = 'H:i';
         $dates['embedded_datetime'] = 'd/m/Y H:i';
         $dates['report_date'] = '%m/%d';
@@ -410,6 +404,7 @@ class pt_pt extends en_gb
         $strings['InstalledVersion'] = 'Esta agora a correr a versão %s do LibreBooking';
         $strings['InsufficientPermissionsError'] = 'Não tem permissão para aceder a este recurso';
         $strings['InvalidAttachmentExtension'] = 'Só pode fazer upload de arquivos do tipo: %s';
+        $strings['AttachmentUploadFailed'] = 'Não foi possível carregar o ficheiro %s. O tamanho máximo de carregamento é %s MB.';
         $strings['InvalidEmailDomain'] = 'O endereço de email não é de um domínio permitido';
         $strings['InvalidEndReminderTime'] = 'O horário final do lembrete não é válido.';
         $strings['InvalidEndSlot'] = 'A data e hora final solicitadas não são válidas.';
@@ -943,7 +938,6 @@ class pt_pt extends en_gb
         $strings['YourSettingsWereUpdated'] = 'As suas configurações foram atualizadas';
         $strings['day'] = 'dia';
         $strings['days'] = 'dias';
-        $strings['firsttimeuser'] = 'Está a usar pela primeira vez?';
         $strings['hours'] = 'horas';
         $strings['minutes'] = 'minutos';
         $strings['month'] = 'mês';
@@ -978,7 +972,6 @@ class pt_pt extends en_gb
         $strings['InvalidNumberOfResourcesError'] = 'O número máximo de recursos que pode ser reservado numa única reserva é de %s';
         $strings['ScheduleTotalReservationsError'] = 'Esta agenda apenas permite que %s recursos sejam reservados em simultâneo. Esta reserva iria violar este limite nas seguintes datas:';
         $strings['GroupMembership'] = 'Membros do grupo';
-        $strings['AvailableGroups'] = 'Grupos disponiveis';
         //--30092020
         $strings['NotifyUsers'] = 'Notificar utilizadores';
         $strings['Message'] = 'Mensagem';
@@ -1017,7 +1010,6 @@ class pt_pt extends en_gb
         $strings['PendingApprovalReservations'] = 'Reservas Aguardando Aprovação';
         $strings['LaterThisMonth'] = 'Ainda este mês';
         $strings['LaterThisYear'] = 'Ainda este ano';
-        $strings['Remaining'] = 'Restantes';
         //End Pending Approval Reservations in Dashboard
 
         //Missing Check In/Out Reservations in Dashboard

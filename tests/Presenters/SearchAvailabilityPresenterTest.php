@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use LibreBooking\Application\SearchAvailability\ResourceOpenings;
+
 require_once(ROOT_DIR . 'Presenters/SearchAvailabilityPresenter.php');
 
 class SearchAvailabilityPresenterTest extends TestBase
@@ -109,6 +111,7 @@ class SearchAvailabilityPresenterTest extends TestBase
 
         $this->assertEquals(count($expectedOpenings), count($this->page->_Openings));
         $this->assertEquals($expectedOpenings, $this->page->_Openings);
+        $this->assertSame(count($expectedOpenings), $this->page->_OpeningCount);
         $this->assertEquals($expectedSearchRange, $this->reservationService->_LastDateRange);
     }
 
@@ -398,40 +401,6 @@ class SearchAvailabilityPresenterTest extends TestBase
             true
         );
     }
-
-    /**
-     * @param Date $date
-     * @param string $start
-     * @param string $end
-     * @return ReservationSlot
-     */
-    private function GetReservation(Date $date, $start, $end)
-    {
-        return new ReservationSlot(
-            new SchedulePeriod($date->SetTimeString($start), $date->SetTimeString($end, true)),
-            new SchedulePeriod($date->SetTimeString($start), $date->SetTimeString($end, true)),
-            $date,
-            6,
-            new TestReservationItemView(1, Date::Now(), Date::Now())
-        );
-    }
-
-    /**
-     * @param Date $date
-     * @param string $start
-     * @param string $end
-     * @return ReservationSlot|BlackoutSlot
-     */
-    private function GetBlackout(Date $date, $start, $end)
-    {
-        return new BlackoutSlot(
-            new SchedulePeriod($date->SetTimeString($start), $date->SetTimeString($end, true)),
-            new SchedulePeriod($date->SetTimeString($start), $date->SetTimeString($end, true)),
-            $date,
-            6,
-            new TestBlackoutItemView(1, Date::Now(), Date::Now(), 1)
-        );
-    }
 }
 
 class FakeSearchAvailabilityPage extends SearchAvailabilityPage
@@ -445,6 +414,8 @@ class FakeSearchAvailabilityPage extends SearchAvailabilityPage
      * @var AvailableOpeningView[]
      */
     public $_Openings;
+
+    public int $_OpeningCount = 0;
 
     /**
      * @var int
@@ -499,9 +470,22 @@ class FakeSearchAvailabilityPage extends SearchAvailabilityPage
     {
     }
 
-    public function ShowOpenings($openings)
+    /**
+     * Flattens what the presenter sent back into _Openings in resource, day
+     * and search order, so assertions on the found openings stay as they were
+     * and also check that grouping keeps that order.
+     *
+     * @param ResourceOpenings[] $openingsByResource
+     */
+    public function ShowOpenings(array $openingsByResource, int $openingCount)
     {
-        $this->_Openings = $openings;
+        $this->_OpeningCount = $openingCount;
+        $this->_Openings = [];
+        foreach ($openingsByResource as $resourceOpenings) {
+            foreach ($resourceOpenings->days() as $day) {
+                array_push($this->_Openings, ...$day->openings());
+            }
+        }
     }
 
     public function GetRequestedHours()

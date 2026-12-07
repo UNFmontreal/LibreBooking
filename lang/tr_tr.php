@@ -70,8 +70,6 @@ class tr_tr extends en_gb
         $strings['Monthly'] = 'Aylık';
         $strings['Yearly'] = 'Yıllık';
         $strings['RepeatPrompt'] = 'Tekrar';
-        $strings['hours'] = 'saat';
-        $strings['days'] = 'gün';
         $strings['weeks'] = 'hafta';
         $strings['months'] = 'ay';
         $strings['years'] = 'yıl';
@@ -150,7 +148,6 @@ class tr_tr extends en_gb
         $strings['ResourcePermissions'] = 'Kaynak İzinleri';
         $strings['Reservations'] = 'Rezervasyonlar';
         $strings['Groups'] = 'Gruplar';
-        $strings['Users'] = 'Üyeler';
         $strings['AllUsers'] = 'Tüm Üyeler';
         $strings['AllGroups'] = 'Tüm Gruplar';
         $strings['AllSchedules'] = 'Tüm Planlar';
@@ -548,7 +545,6 @@ class tr_tr extends en_gb
         $strings['IcsWarning'] = 'Reservation rules will not be enforced - conflicts, duplicates, etc are possible.';
         $strings['BlackoutAroundConflicts'] = 'Blackout around conflicting reservations';
         $strings['DuplicateReservation'] = 'Duplicate';
-        $strings['DuplicateReservation'] = 'Duplicate';
         $strings['UnavailableNow'] = 'Unavailable Now';
         $strings['ReserveLater'] = 'Reserve Later';
         $strings['CollectedFor'] = 'Collected For';
@@ -571,7 +567,6 @@ class tr_tr extends en_gb
         $strings['ResourceMinLengthCsv'] = 'Reservation Minimum Length';
         $strings['ResourceMaxLengthCsv'] = 'Reservation Maximum Length';
         $strings['ResourceBufferTimeCsv'] = 'Buffer Time';
-        $strings['ResourceMinNoticeCsv'] = 'Reservation Minimum Notice';
         $strings['ResourceMaxNoticeCsv'] = 'Reservation Maximum End';
         $strings['Export'] = 'Export';
         $strings['DeleteMultipleUserWarning'] = 'Deleting these users will remove all of their current, future, and historical reservations. No emails will be sent.';
@@ -802,7 +797,6 @@ class tr_tr extends en_gb
         $strings['PendingApprovalReservations'] = 'Onay bekleyen rezervasyonlar';
         $strings['LaterThisMonth'] = 'Bu ayın ilerisinde';
         $strings['LaterThisYear'] = 'Bu yılın ilerisinde';
-        $strings['Remaining'] = 'Kalan';
         //End Pending Approval Reservations in Dashboard
 
         //Missing Check In/Out Reservations in Dashboard

@@ -41,7 +41,6 @@ class zh_cn extends en_us
         $dates['res_popup'] = 'Y/m/d g:i A';
         $dates['dashboard'] = 'l, Y/m/d g:i A';
         $dates['period_time'] = 'g:i A';
-        $dates['general_date_js'] = 'yy/mm/dd';
         $dates['calendar_time'] = 'h:mmt';
         $dates['calendar_dates'] = 'M/d';
 
@@ -67,14 +66,12 @@ class zh_cn extends en_us
         $strings['Delete'] = '删除';
         $strings['Update'] = '更新';
         $strings['Cancel'] = '退出';
-        $strings['Add'] = '增加';
         $strings['Name'] = '名称';
         $strings['Yes'] = '是';
         $strings['No'] = '否';
         $strings['FirstNameRequired'] = '名字是必需的.';
         $strings['LastNameRequired'] = '姓氏是必需的.';
         $strings['PwMustMatch'] = '密码必须跟前面输入的密码一致.';
-        $strings['PwComplexity'] = '密码必须最少6个字符，由字符、数字、符号组成.';
         $strings['ValidEmailRequired'] = '一个有效的电子邮件地址是必需的.';
         $strings['UniqueEmailRequired'] = '这个电子邮件地址已经被注册过了.';
         $strings['UniqueUsernameRequired'] = '这个用户名已经被注册过了.';
@@ -90,7 +87,6 @@ class zh_cn extends en_us
         $strings['Password'] = '密码';
         $strings['PasswordConfirmation'] = '确认密码';
         $strings['DefaultPage'] = '默认主页';
-        $strings['MyCalendar'] = '我的日历';
         $strings['ScheduleCalendar'] = '计划日历';
         $strings['Registration'] = '注册';
         $strings['NoAnnouncements'] = '没有通告';
@@ -176,21 +172,16 @@ class zh_cn extends en_us
         $strings['ResourceCapacityNone'] = '这个资源有无限容纳能力';
         $strings['AddNewResource'] = '添加新的资源';
         $strings['AddNewUser'] = '添加新的用户';
-        $strings['AddUser'] = '添加用户';
-        $strings['Schedule'] = '时间表';
         $strings['AddResource'] = '增加资源';
         $strings['Capacity'] = '容量';
         $strings['Access'] = '进入';
         $strings['Duration'] = '持续时间';
         $strings['Active'] = '启动';
         $strings['Inactive'] = '未启动';
-        $strings['ResetPassword'] = '重设密码';
         $strings['LastLogin'] = '上次登入';
         $strings['Search'] = '搜寻';
         $strings['ResourcePermissions'] = '资源许可';
-        $strings['Reservations'] = '预约';
         $strings['Groups'] = '群组';
-        $strings['ResetPassword'] = '重设密码';
         $strings['AllUsers'] = '所有用户';
         $strings['AllGroups'] = '所有群组';
         $strings['AllSchedules'] = '所有时间表';
@@ -223,7 +214,6 @@ class zh_cn extends en_us
         $strings['ResourceList'] = '待预约资源';
         $strings['Accessories'] = '设备/附件';
         $strings['Add'] = '增加';
-        $strings['ParticipantList'] = '参与者';
         $strings['InvitationList'] = '受邀请者';
         $strings['AccessoryName'] = '附件名称';
         $strings['QuantityAvailable'] = '可用数量';
@@ -277,7 +267,6 @@ class zh_cn extends en_us
         $strings['ReservationUpdated'] = '您的预约已成功更新！';
         $strings['ReservationRemoved'] = '您的预约已删除';
         $strings['YourReferenceNumber'] = '您的参考数字是 %s';
-        $strings['UpdatingReservation'] = '更新预约';
         $strings['ChangeUser'] = '更改用户';
         $strings['MoreResources'] = '更多的资源';
         $strings['ReservationLength'] = '预约长度';
@@ -557,7 +546,6 @@ class zh_cn extends en_us
         $strings['PendingApprovalReservations'] = '等待批准的预订';
         $strings['LaterThisMonth'] = '本月晚些时候';
         $strings['LaterThisYear'] = '本年晚些时候';
-        $strings['Remaining'] = '剩余';
         //End Pending Approval Reservations in Dashboard
 
         //Missing Check In/Out Reservations in Dashboard

@@ -36,9 +36,6 @@ class th_th extends en_gb
         $dates['dashboard'] = 'd/m/'.(date('Y') + 543).' H:i';
         //$dates['dashboard'] = $this->_LoadDayThai(date('D')).', d/m/'.(date('Y')+543).' H:i'; // Test Display Thai Day in Dashboard
         $dates['period_time'] = 'H:i';
-        $dates['mobile_reservation_date'] = 'd/m/'.(date('Y') + 543).' H:i';
-        $dates['general_date_js'] = 'dd/mm/'.(date('Y') + 543);
-        $dates['momentjs_datetime'] = 'D/M/'.(date('Y') + 543).' h:mm A';
         $dates['calendar_time'] = 'h:mmt';
         $dates['calendar_dates'] = 'd/M/'.(date('Y') + 543);
 
@@ -123,8 +120,6 @@ class th_th extends en_gb
         $strings['Monthly'] = 'ทุกเดือน';
         $strings['Yearly'] = 'ทุกปี';
         $strings['RepeatPrompt'] = 'การซ้ำ';
-        $strings['hours'] = 'ชั่วโมง';
-        $strings['days'] = 'วัน';
         $strings['weeks'] = 'สัปดาห์';
         $strings['months'] = 'เดือน';
         $strings['years'] = 'ปี';
@@ -203,7 +198,6 @@ class th_th extends en_gb
         $strings['ResourcePermissions'] = 'การเข้าถึงทรัพยากร';
         $strings['Reservations'] = 'การจอง';
         $strings['Groups'] = 'กลุ่มผู้ใช้';
-        $strings['Users'] = 'ผู้ใช้';
         $strings['AllUsers'] = 'ผู้ใช้ทั้งหมด';
         $strings['AllGroups'] = 'กลุ่มผู้ใช้ทั้งหมด';
         $strings['AllSchedules'] = 'ตารางการจองทั้งหมด';
@@ -622,15 +616,11 @@ class th_th extends en_gb
         $strings['ResourceMinLengthCsv'] = 'เวลาสั้นที่สุดที่สามารถจองได้';
         $strings['ResourceMaxLengthCsv'] = 'เวลาในการจองสูงสุด';
         $strings['ResourceBufferTimeCsv'] = 'ช่วงกั้นเวลาระหว่างการจอง';
-        $strings['ResourceMinNoticeCsv'] = 'ประกาศขั้นต่ำสำหรับการจอง';
         $strings['ResourceMaxNoticeCsv'] = 'การจองสูงสุด';
         $strings['Export'] = 'ส่งออก';
         $strings['DeleteMultipleUserWarning'] = 'การลบผู้ใช้เหล่านี้จะเป็นการลบการจองปัจจุบันในอนาคตและประวัติทั้งหมดของพวกเขา โดยไม่มีการส่งอีเมล';
         $strings['DeleteMultipleReservationsWarning'] = 'ไม่มีอีเมลที่จะถูกส่ง';
         $strings['ErrorMovingReservation'] = 'ผิดพลาดในการย้ายการจอง';
-        $strings['SelectUser'] = 'เลือกผุ้ใช้';
-        $strings['InviteUsers'] = 'เชิญผู้ใช้';
-        $strings['InviteUsersLabel'] = 'ป้อนที่อยู่อีเมลคนที่คุณต้องการเชิญ';
         $strings['ApplyToCurrentUsers'] = 'นำไปใช้กับผู้ใช้ปัจจุบัน';
         $strings['ReasonText'] = 'ข้อความเหตุผล';
         $strings['NoAvailableMatchingTimes'] = 'ไม่มีช่วงเวลาว่างที่ตรงกับคุณค้นหา';
@@ -862,7 +852,6 @@ class th_th extends en_gb
         $strings['PendingApprovalReservations'] = 'การจองรอการอนุมัติ';
         $strings['LaterThisMonth'] = 'ในภายหลังเดือนนี้';
         $strings['LaterThisYear'] = 'ในภายหลังปีนี้';
-        $strings['Remaining'] = 'ที่เหลือ';
         //End Pending Approval Reservations in Dashboard
 
         //Missing Check In/Out Reservations in Dashboard

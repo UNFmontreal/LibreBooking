@@ -24,14 +24,12 @@ class du_be extends en_gb
         $strings['Delete'] = 'Delete';
         $strings['Update'] = 'Pas aan';
         $strings['Cancel'] = 'Annuleer';
-        $strings['Add'] = 'Voeg toe';
         $strings['Name'] = 'Naam';
         $strings['Yes'] = 'Ja';
         $strings['No'] = 'Nee';
         $strings['FirstNameRequired'] = 'Voornaam is vereist.';
         $strings['LastNameRequired'] = 'Familienaam is vereist.';
         $strings['PwMustMatch'] = 'Paswoord bevestiging moet overeenstemmen met het paswoord.';
-        $strings['PwComplexity'] = 'Paswoord moet minstens 6 karakters lang zijn en bestaan uit een combinatie van alfanumerische tekens en symbolen';
         $strings['ValidEmailRequired'] = 'Een geldig email adres moet opgegeven worden.';
         $strings['UniqueEmailRequired'] = 'Dit email adres werd al geregistreerd.';
         $strings['UniqueUsernameRequired'] = 'Deze gebruikerslogin werd al geregistreerd.';
@@ -47,7 +45,6 @@ class du_be extends en_gb
         $strings['Password'] = 'Paswoord';
         $strings['PasswordConfirmation'] = 'Bevestig paswoord';
         $strings['DefaultPage'] = 'Standaard hoofdpagina';
-        $strings['MyCalendar'] = 'Mijn kalendar';
         $strings['ScheduleCalendar'] = 'Planning kalender';
         $strings['Registration'] = 'Registratie';
         $strings['NoAnnouncements'] = 'Er zijn geen aankondigingen';
@@ -133,21 +130,16 @@ class du_be extends en_gb
         $strings['ResourceCapacityNone'] = 'Deze bron heeft ongelimiteerde capaciteit';
         $strings['AddNewResource'] = 'Nieuw bron toevoegen';
         $strings['AddNewUser'] = 'Nieuwe gebruiker toevoegen';
-        $strings['AddUser'] = 'Gebruiker toevoegen';
-        $strings['Schedule'] = 'Planning';
         $strings['AddResource'] = 'Bron toevoegen';
         $strings['Capacity'] = 'Capaciteit';
         $strings['Access'] = 'Toegang';
         $strings['Duration'] = 'Duur';
         $strings['Active'] = 'Actief';
         $strings['Inactive'] = 'Inactief';
-        $strings['ResetPassword'] = 'Reset paswoord';
         $strings['LastLogin'] = 'Laatste login';
         $strings['Search'] = 'Zoek';
         $strings['ResourcePermissions'] = 'Toegangsrechten bron';
-        $strings['Reservations'] = 'Reserveringen';
         $strings['Groups'] = 'Groepen';
-        $strings['ResetPassword'] = 'Reset paswoord';
         $strings['AllUsers'] = 'Alle gebruikers';
         $strings['AllGroups'] = 'Alle groepen';
         $strings['AllSchedules'] = 'Alle planningen';
@@ -180,7 +172,6 @@ class du_be extends en_gb
         $strings['ResourceList'] = 'Te reserveren bronnen';
         $strings['Accessories'] = 'Hulpmiddelen';
         $strings['Add'] = 'Voeg toe';
-        $strings['ParticipantList'] = 'Deelnemers';
         $strings['InvitationList'] = 'Uitgenodigden';
         $strings['AccessoryName'] = 'Naam hulpmiddel';
         $strings['QuantityAvailable'] = 'Beschikbare hoeveelheid';
@@ -233,7 +224,6 @@ class du_be extends en_gb
         $strings['ReservationUpdated'] = 'Uw reservering werd succesvol gewijzigd!';
         $strings['ReservationRemoved'] = 'Uw reservering werd verwijderd';
         $strings['YourReferenceNumber'] = 'Uw referentie nummer is %s';
-        $strings['UpdatingReservation'] = 'Wijzigen reservering bezig';
         $strings['ChangeUser'] = 'Wijzig gebruiker';
         $strings['MoreResources'] = 'Extra bronnen';
         $strings['ReservationLength'] = 'Duur reservering';
@@ -281,7 +271,6 @@ class du_be extends en_gb
         $strings['ReservableTimeSlots'] = 'Reserveerbare tijdsslots';
         $strings['BlockedTimeSlots'] = 'Geblokkeerde tijdsslots';
         $strings['ThisIsTheDefaultSchedule'] = 'Dit is de standaard planning';
-        $strings['DefaultScheduleCannotBeBroughtDown'] = 'De standaard planning kan niet omlaag gebracht worden';
         $strings['MakeDefault'] = 'Maak standaard';
         $strings['BringDown'] = 'Omlaag';
         $strings['ChangeLayout'] = 'Wijzig layout';
@@ -416,7 +405,6 @@ class du_be extends en_gb
         $strings['PendingApprovalReservations'] = 'Reserveringen in afwachting van goedkeuring';
         $strings['LaterThisMonth'] = 'Later deze maand';
         $strings['LaterThisYear'] = 'Later dit jaar';
-        $strings['Remaining'] = 'Resterend';
         //End Pending Approval Reservations in Dashboard
 
         //Missing Check In/Out Reservations in Dashboard

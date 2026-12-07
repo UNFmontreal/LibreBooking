@@ -308,6 +308,9 @@ class pt_br extends en_gb
         $strings['AddUser'] = 'Adicionar Usuário';
         $strings['UserPermissionInfo'] = 'O acesso efetivo ao recurso pode ser diferente dependendo da função do usuário, permissões de grupo, ou definições de permissões externas';
         $strings['DeleteUserWarning'] = 'A exclusão desse usuário removerá todas as suas reservas atuais, futuras e históricas.';
+        $strings['Impersonate'] = 'Ver como';
+        $strings['ImpersonationBannerText'] = 'Você está vendo o aplicativo como %s.';
+        $strings['SwitchBackToMyAccount'] = 'Voltar para a minha conta';
         $strings['AddAnnouncement'] = 'Adicionar Anúncio';
         $strings['Announcement'] = 'Anúncio';
         $strings['Priority'] = 'Prioridade';
@@ -466,6 +469,9 @@ class pt_br extends en_gb
         $strings['AddReservationColorRule'] = 'Adicionar regra de cor de reserva';
         $strings['LimitAttributeScope'] = 'Coletar em casos específicos';
         $strings['CollectFor'] = 'Recolher para';
+        $strings['AdminOnlyHelp'] = 'Apenas administradores podem ver e editar este valor de atributo';
+        $strings['PrivateHelp'] = 'Este valor de atributo é visível apenas para o usuário que possui a reserva e administradores';
+        $strings['LimitAttributeScopeHelp'] = 'Coletar este atributo apenas para os usuários, recursos ou tipos de recurso selecionados';
         $strings['SignIn'] = 'Entrar';
         $strings['AllParticipants'] = 'Todos os participantes';
         $strings['RegisterANewAccount'] = 'Registrar Nova Conta';
@@ -846,6 +852,7 @@ class pt_br extends en_gb
         $strings['CustomAttributeInvalid'] = 'O valor fornecido para %s é inválido.';
         $strings['AttachmentLoadingError'] = 'Desculpe, houve um problema ao carregar o arquivo solicitado.';
         $strings['InvalidAttachmentExtension'] = 'Você pode carregar apenas arquivos do tipo: %s';
+        $strings['AttachmentUploadFailed'] = 'Não foi possível carregar o arquivo %s. O tamanho máximo de upload é %s MB.';
         $strings['InvalidStartSlot'] = 'A data e horário de início solicitados são inválidos.';
         $strings['InvalidEndSlot'] = 'A data e horário de término solicitados são inválidos.';
         $strings['MaxParticipantsError'] = '%s pode suportar apenas %s participantes.';
@@ -1031,7 +1038,6 @@ class pt_br extends en_gb
         $strings['PendingApprovalReservations'] = 'Reservas aguardando aprovação';
         $strings['LaterThisMonth'] = 'Mais tarde neste mês';
         $strings['LaterThisYear'] = 'Mais tarde neste ano';
-        $strings['Remaining'] = 'Restante';
         //End Pending Approval Reservations in Dashboard
 
         //Missing Check In/Out Reservations in Dashboard
@@ -1043,17 +1049,6 @@ class pt_br extends en_gb
         $strings['NoResourcePermissions'] = 'Não é possível ver os detalhes da reserva porque você não tem permissões para nenhum dos recursos nesta reserva';
         //End Schedule Resource Permissions
         //END NEEDS CHECKING
-
-        // Currently unused strings
-        $strings['of'] = 'de';
-        $strings['ViewWeek'] = 'Ver Semana';
-        $strings['ViewMonth'] = 'Ver Mês';
-        $strings['CurrentTime'] = 'Hora Atual';
-        $strings['ImageUploadDirectory'] = 'Diretório para enviar imagem física';
-        $strings['ChangePermissions'] = 'Tente aplicar as permissões corretas';
-        $strings['PwComplexity'] = 'A senha deve ter pelo menos 6 caracteres com uma combinação de letras, números e símbolos.';
-        // End of Currently unused strings
-
 
         $this->Strings = $strings;
 

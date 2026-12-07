@@ -7,6 +7,8 @@ require_once(ROOT_DIR . 'lib/Application/User/namespace.php');
 require_once(ROOT_DIR . 'lib/Application/Admin/UserImportCsv.php');
 require_once(ROOT_DIR . 'lib/Application/Admin/CsvImportResult.php');
 require_once(ROOT_DIR . 'lib/Application/Admin/ResourcePermissionService.php');
+require_once(ROOT_DIR . 'lib/Application/Admin/ImpersonationService.php');
+require_once(ROOT_DIR . 'lib/Application/Authorization/namespace.php');
 require_once(ROOT_DIR . 'lib/Email/Messages/InviteUserEmail.php');
 require_once(ROOT_DIR . 'lib/Email/Messages/AccountCreationForUserEmail.php');
 
@@ -25,6 +27,7 @@ class ManageUsersActions
     public const ChangeCredits = 'changeCredits';
     public const InviteUsers = 'inviteUsers';
     public const DeleteMultipleUsers = 'deleteMultipleUsers';
+    public const Impersonate = 'impersonate';
 }
 
 interface IManageUsersPresenter
@@ -46,10 +49,7 @@ class ManageUsersPresenter extends ActionPresenter implements IManageUsersPresen
      */
     private $userRepository;
 
-    /**
-     * @var ResourceRepository
-     */
-    private $resourceRepository;
+    private IResourceRepository $resourceRepository;
 
     /**
      * @var PasswordEncryption
@@ -80,6 +80,8 @@ class ManageUsersPresenter extends ActionPresenter implements IManageUsersPresen
      * @var IResourcePermissionService
      */
     private $resourcePermissionService;
+
+    private IImpersonationService $impersonationService;
 
     /**
      * @param IGroupRepository $groupRepository
@@ -113,16 +115,13 @@ class ManageUsersPresenter extends ActionPresenter implements IManageUsersPresen
         $this->manageUsersService = $manageUsersService;
     }
 
-    /**
-     * @param ResourceRepository $resourceRepository
-     */
-    public function SetResourceRepository($resourceRepository)
+    public function SetResourceRepository(IResourceRepository $resourceRepository): void
     {
         $this->resourceRepository = $resourceRepository;
     }
 
     /**
-     * @param UserRepository $userRepository
+     * @param IUserRepository $userRepository
      */
     public function SetUserRepository($userRepository)
     {
@@ -131,7 +130,7 @@ class ManageUsersPresenter extends ActionPresenter implements IManageUsersPresen
 
     /**
      * @param IManageUsersPage $page
-     * @param UserRepository $userRepository
+     * @param IUserRepository $userRepository
      * @param IResourceRepository $resourceRepository
      * @param PasswordEncryption $passwordEncryption
      * @param IManageUsersService $manageUsersService
@@ -139,6 +138,7 @@ class ManageUsersPresenter extends ActionPresenter implements IManageUsersPresen
      * @param IGroupRepository $groupRepository
      * @param IGroupViewRepository $groupViewRepository
      * @param IResourcePermissionService|null $resourcePermissionService
+     * @param IImpersonationService|null $impersonationService
      */
     public function __construct(
         IManageUsersPage $page,
@@ -150,6 +150,7 @@ class ManageUsersPresenter extends ActionPresenter implements IManageUsersPresen
         IGroupRepository $groupRepository,
         IGroupViewRepository $groupViewRepository,
         ?IResourcePermissionService $resourcePermissionService = null,
+        ?IImpersonationService $impersonationService = null,
     ) {
         parent::__construct($page);
 
@@ -162,6 +163,10 @@ class ManageUsersPresenter extends ActionPresenter implements IManageUsersPresen
         $this->groupRepository = $groupRepository;
         $this->groupViewRepository = $groupViewRepository;
         $this->resourcePermissionService = $resourcePermissionService ?? new ResourcePermissionService($resourceRepository);
+        $this->impersonationService = $impersonationService ?? new ImpersonationService(
+            roleService: PluginManager::Instance()->LoadAuthorization(),
+            userRepository: $userRepository
+        );
 
         $this->AddAction(ManageUsersActions::Activate, 'Activate');
         $this->AddAction(ManageUsersActions::AddUser, 'AddUser');
@@ -176,11 +181,12 @@ class ManageUsersPresenter extends ActionPresenter implements IManageUsersPresen
         $this->AddAction(ManageUsersActions::ChangeCredits, 'ChangeCredits');
         $this->AddAction(ManageUsersActions::InviteUsers, 'InviteUsers');
         $this->AddAction(ManageUsersActions::DeleteMultipleUsers, 'DeleteMultipleUsers');
+        $this->AddAction(actionName: ManageUsersActions::Impersonate, actionMethod: 'Impersonate');
     }
 
     public function PageLoad()
     {
-        $this->LoadUsers(pageNumber: $this->page->GetPageNumber(), pageSize: null);
+        $this->LoadUsers(pageNumber: $this->page->GetPageNumber(), pageSize: $this->page->GetPageSize());
     }
 
     /**
@@ -205,11 +211,25 @@ class ManageUsersPresenter extends ActionPresenter implements IManageUsersPresen
             );
         }
 
-        $this->page->BindUsers($userList->Results());
-        $this->page->BindPageInfo($userList->PageInfo());
-
         $groups = $this->groupViewRepository->GetList();
-        $this->page->BindGroups($groups->Results());
+        $groupResults = $groups->Results();
+        $this->page->BindGroups(groups: $groupResults);
+
+        $adminGroupIds = [];
+        foreach ($groupResults as $group) {
+            if ($group->IsAdmin()) {
+                $adminGroupIds[] = $group->Id();
+            }
+        }
+
+        $users = $userList->Results();
+        foreach ($users as $user) {
+            $user->IsApplicationAdmin = Configuration::Instance()->IsAdminEmail(emailAddress: $user->Email)
+                || !empty(array_intersect($user->GroupIds, $adminGroupIds));
+        }
+
+        $this->page->BindUsers(users: $users);
+        $this->page->BindPageInfo(pageInfo: $userList->PageInfo());
 
         $user = $this->userRepository->LoadById(ServiceLocator::GetServer()->GetUserSession()->UserId);
 
@@ -262,7 +282,8 @@ class ManageUsersPresenter extends ActionPresenter implements IManageUsersPresen
         $extraAttributes = [
             UserAttribute::Organization => $this->page->GetOrganization(),
             UserAttribute::Phone => $this->page->GetPhone(),
-            UserAttribute::Position => $this->page->GetPosition()];
+            UserAttribute::Position => $this->page->GetPosition()
+        ];
 
         $user = $this->manageUsersService->AddUser(
             $this->page->GetUserName(),
@@ -306,7 +327,8 @@ class ManageUsersPresenter extends ActionPresenter implements IManageUsersPresen
         $extraAttributes = [
             UserAttribute::Organization => $this->page->GetOrganization(),
             UserAttribute::Phone => $this->page->GetPhone(),
-            UserAttribute::Position => $this->page->GetPosition()];
+            UserAttribute::Position => $this->page->GetPosition()
+        ];
 
         $this->manageUsersService->UpdateUser(
             $this->page->GetUserId(),
@@ -372,7 +394,16 @@ class ManageUsersPresenter extends ActionPresenter implements IManageUsersPresen
 
     public function ChangeAttribute()
     {
-        $this->manageUsersService->ChangeAttribute($this->page->GetUserId(), $this->GetInlineAttributeValue());
+        $userId = $this->page->GetUserId();
+
+        $attributeValue = $this->GetInlineAttributeValue();
+        if ($attributeValue === null) {
+            Log::Debug('Not changing attributes, the submitted attribute name or value is not usable. UserId=%s', $userId);
+
+            return;
+        }
+
+        $this->manageUsersService->ChangeAttribute($userId, $attributeValue);
     }
 
     public function ExportUsers()
@@ -427,15 +458,15 @@ class ManageUsersPresenter extends ActionPresenter implements IManageUsersPresen
         return $attributes;
     }
 
-    private function GetInlineAttributeValue()
+    /**
+     * @return AttributeValue|null null when the submitted attribute name or value is not usable
+     */
+    private function GetInlineAttributeValue(): ?AttributeValue
     {
-        $value = $this->page->GetValue();
-        if (is_array($value)) {
-            $value = $value[0];
-        }
-        $id = str_replace(FormKeys::ATTRIBUTE_PREFIX, '', $this->page->GetName());
-
-        return new AttributeValue($id, $value);
+        return AttributeFormParser::GetInlineAttributeValue(
+            name: $this->page->GetName(),
+            value: $this->page->GetValue(),
+        );
     }
 
     protected function LoadValidators($action)
@@ -758,7 +789,17 @@ class ManageUsersPresenter extends ActionPresenter implements IManageUsersPresen
         }
 
         $emailList = $this->page->GetInvitedEmails();
-        $emails = preg_split('/[,;\s\n]+/', $emailList);
+        if (!is_string($emailList)) {
+            Log::Debug('Not inviting users, no email list was submitted');
+
+            return;
+        }
+
+        $emails = preg_split(
+            pattern: '/[,;\s\n]+/',
+            subject: $emailList,
+            flags: PREG_SPLIT_NO_EMPTY,
+        );
         foreach ($emails as $email) {
             ServiceLocator::GetEmailService()->Send(new InviteUserEmail(trim($email), ServiceLocator::GetServer()->GetUserSession()));
         }
@@ -770,6 +811,20 @@ class ManageUsersPresenter extends ActionPresenter implements IManageUsersPresen
         Log::Debug('User multiple delete. Ids=%s', implode(',', $ids));
         foreach ($ids as $id) {
             $this->manageUsersService->DeleteUser($id);
+        }
+    }
+
+    public function Impersonate(): void
+    {
+        // Starting an impersonation changes state, so only a POST may do it.
+        if (!$this->page->IsPostBack()) {
+            Log::Error('Impersonate denied. Request is not a POST.');
+            return;
+        }
+
+        $targetUser = $this->userRepository->LoadById(userId: (int) $this->page->GetUserId());
+        if ($this->impersonationService->StartImpersonation(targetUser: $targetUser)) {
+            $this->page->SetJsonResponse(objectToSerialize: ['success' => true]);
         }
     }
 

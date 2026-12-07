@@ -32,13 +32,8 @@ class pl extends en_gb
         $dates['short_reservation_date'] = 'j.m.Y H:i';
         $dates['dashboard'] = 'j.m. H:i';
         $dates['period_time'] = 'H:i';
-        $dates['mobile_reservation_date'] = 'j.m. H:i';
-        $dates['general_date_js'] = 'd.m.yy';
-        $dates['general_time_js'] = 'h:mm tt';
-        $dates['momentjs_datetime'] = 'D.M.YY hh:mm';
         $dates['calendar_time'] = 'h:mmt';
         $dates['calendar_dates'] = 'j.m.';
-        $dates['embedded_date'] = 'j.m.';
         $dates['embedded_time'] = 'H:i';
         $dates['embedded_datetime'] = 'j.m. H:i';
         $dates['report_date'] = '%d.%m.';
@@ -109,8 +104,6 @@ class pl extends en_gb
         $strings['Monthly'] = 'Co miesiąc';
         $strings['Yearly'] = 'Co rok';
         $strings['RepeatPrompt'] = 'Powtarzanie';
-        $strings['hours'] = 'godziny';
-        $strings['days'] = 'dni';
         $strings['weeks'] = 'tygodnie';
         $strings['months'] = 'miesiące';
         $strings['years'] = 'lata';
@@ -193,7 +186,6 @@ class pl extends en_gb
         $strings['ResourcePermissions'] = 'Uprawnienia do zasobów';
         $strings['Reservations'] = 'rezerwacje';
         $strings['Groups'] = 'Grupy';
-        $strings['Users'] = 'Użytkownicy';
         $strings['AllUsers'] = 'Wszyscy użytkownicy';
         $strings['AllGroups'] = 'Wszystkie grupy';
         $strings['AllSchedules'] = 'Wszystkie harmonogramy';
@@ -412,7 +404,6 @@ class pl extends en_gb
         $strings['AllTime'] = 'Od początku';
         $strings['FilterBy'] = 'Filtruj po';
         $strings['Select'] = 'Zaznacz';
-        $strings['List'] = 'Lista';
         $strings['TotalTime'] = 'Łączny czas';
         $strings['Count'] = 'Liczba';
         $strings['Usage'] = 'Użycie';
@@ -1046,7 +1037,6 @@ class pl extends en_gb
         $strings['PendingApprovalReservations'] = 'Rezerwacje oczekujące na zatwierdzenie';
         $strings['LaterThisMonth'] = 'Później w tym miesiącu';
         $strings['LaterThisYear'] = 'Później w tym roku';
-        $strings['Remaining'] = 'Pozostałe';
         //End Pending Approval Reservations in Dashboard
 
         //Missing Check In/Out Reservations in Dashboard

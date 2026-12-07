@@ -24,14 +24,12 @@ class ca extends en_gb
         $strings['Delete'] = 'Esborrar';
         $strings['Update'] = 'Actualitzar';
         $strings['Cancel'] = 'Cancel&middot;lar';
-        $strings['Add'] = 'Afegir';
         $strings['Name'] = 'Nom';
         $strings['Yes'] = 'S&iacute;';
         $strings['No'] = 'No';
         $strings['FirstNameRequired'] = 'Cal un Nom.';
         $strings['LastNameRequired'] = 'Cal un Cognom.';
         $strings['PwMustMatch'] = 'La contrasenya de confirmaci&oacute; ha de coincidir.';
-        $strings['PwComplexity'] = 'La contrasenya ha de tenir com a m&iacute;nim 6 car&agrave;cters amb una convinaci&oacute; de lletres, n&uacute;meros i s&iacute;mbols.';
         $strings['ValidEmailRequired'] = 'Cal una direcci&oacute; v&agrave;lida de correu.';
         $strings['UniqueEmailRequired'] = 'Aquesta direcci&oacute;de correu ja est&agrave; registrada.';
         $strings['UniqueUsernameRequired'] = 'Aquest nom d\'usuari ja est&agrave; registrat.';
@@ -47,7 +45,6 @@ class ca extends en_gb
         $strings['Password'] = 'Contrasenya';
         $strings['PasswordConfirmation'] = 'Confirmar Contrasenya';
         $strings['DefaultPage'] = 'P&agrave;gina d\'Inici per defecte';
-        $strings['MyCalendar'] = 'El meu calendari';
         $strings['ScheduleCalendar'] = 'Calendari de Reserves';
         $strings['Registration'] = 'Registre';
         $strings['NoAnnouncements'] = 'No hi ha Anuncis';
@@ -133,21 +130,16 @@ class ca extends en_gb
         $strings['ResourceCapacityNone'] = 'Aquest recurs t&eacute; capacitat il&middot;limitada';
         $strings['AddNewResource'] = 'Afegir Nou Recurs';
         $strings['AddNewUser'] = 'Afegir Nou Usuari';
-        $strings['AddUser'] = 'Afegir Usuari';
-        $strings['Schedule'] = 'Planificaci&oacute;';
         $strings['AddResource'] = 'Afegir Recurs';
         $strings['Capacity'] = 'Capacitat';
         $strings['Access'] = 'Acc&eacute;s';
         $strings['Duration'] = 'Duraci&oacute;';
         $strings['Active'] = 'Actiu';
         $strings['Inactive'] = 'Inactiu';
-        $strings['ResetPassword'] = 'Reiniciar Contrasenya';
         $strings['LastLogin'] = '&Uacute;ltim Inici de Sessi&oacute;';
         $strings['Search'] = 'Buscar';
         $strings['ResourcePermissions'] = 'Permisos del Recurs';
-        $strings['Reservations'] = 'Reserves';
         $strings['Groups'] = 'Grups';
-        $strings['ResetPassword'] = 'Reiniciar Contrasenya';
         $strings['AllUsers'] = 'Tots Els Usuaris';
         $strings['AllGroups'] = 'Tots Els Grups';
         $strings['AllSchedules'] = 'Totes Les Planificacions';
@@ -180,7 +172,6 @@ class ca extends en_gb
         $strings['ResourceList'] = 'Recursos a reservar';
         $strings['Accessories'] = 'Accesoris';
         $strings['Add'] = 'Afegir';
-        $strings['ParticipantList'] = 'Participants';
         $strings['InvitationList'] = 'Convidats';
         $strings['AccessoryName'] = 'Nom d\'Accesori';
         $strings['QuantityAvailable'] = 'Quantitat Disponible';
@@ -233,7 +224,6 @@ class ca extends en_gb
         $strings['ReservationUpdated'] = 'La teva reserva ha sigut actualizada amb &egrave;xit!';
         $strings['ReservationRemoved'] = 'La teva reserva ha sigut eliminada';
         $strings['YourReferenceNumber'] = 'El teu n&uacute;mero de referencia es %s';
-        $strings['UpdatingReservation'] = 'Actualizant reserva';
         $strings['ChangeUser'] = 'Canviar Usuari';
         $strings['MoreResources'] = 'M&eacute;s Recursos';
         $strings['ReservationLength'] = 'Duraci&oacute; de la Reserva';
@@ -281,7 +271,6 @@ class ca extends en_gb
         $strings['ReservableTimeSlots'] = 'Slots de Temps Reservables';
         $strings['BlockedTimeSlots'] = 'Slots de Temps Bloquejats';
         $strings['ThisIsTheDefaultSchedule'] = 'Aquesta &eacute;s la planificaci&oacute; per defecte';
-        $strings['DefaultScheduleCannotBeBroughtDown'] = 'La planificaci&oacute; per defecte no es pot eliminar';
         $strings['MakeDefault'] = 'Posar per defecte';
         $strings['BringDown'] = 'Deshabilitar';
         $strings['ChangeLayout'] = 'Canviar Distribuci&oacute;';
@@ -416,7 +405,6 @@ class ca extends en_gb
         $strings['PendingApprovalReservations'] = 'Reserves pendents d\'aprovació';
         $strings['LaterThisMonth'] = 'Més endavant aquest mes';
         $strings['LaterThisYear'] = 'Més endavant aquest any';
-        $strings['Remaining'] = 'Restant';
         //End Pending Approval Reservations in Dashboard
 
         //Missing Check In/Out Reservations in Dashboard

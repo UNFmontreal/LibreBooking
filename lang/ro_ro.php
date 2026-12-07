@@ -24,14 +24,12 @@ class ro_ro extends en_gb
         $strings['Delete'] = 'Sterge';
         $strings['Update'] = 'Actualizeaza';
         $strings['Cancel'] = 'Renunta';
-        $strings['Add'] = 'Adauga';
         $strings['Name'] = 'Nume';
         $strings['Yes'] = 'da';
         $strings['No'] = 'nu';
         $strings['FirstNameRequired'] = 'Nume � obbligatoriu.';
         $strings['LastNameRequired'] = 'Prenume &obligatoriu.';
         $strings['PwMustMatch'] = 'Confirmati Parola trebuie sa se potriveasca parola.';
-        $strings['PwComplexity'] = 'Parola trebuie să fie de cel puțin 6 caractere cu o combinatie de litere, cifre si simboluri.';
         $strings['ValidEmailRequired'] = 'E\' necesară o adresă de e-mail validă.';
         $strings['UniqueEmailRequired'] = 'Aceasta adresa e-mail este deja înregistrata.';
         $strings['UniqueUsernameRequired'] = 'Acest usernameme este deja înregistrat.';
@@ -47,7 +45,6 @@ class ro_ro extends en_gb
         $strings['Password'] = 'Password';
         $strings['PasswordConfirmation'] = 'Confirma Password';
         $strings['DefaultPage'] = 'Pagina de start implicita';
-        $strings['MyCalendar'] = 'Calendarul meu';
         $strings['ScheduleCalendar'] = 'Calendar programari';
         $strings['Registration'] = 'Inregistrare';
         $strings['NoAnnouncements'] = 'Nu sunt anunturi';
@@ -133,21 +130,16 @@ class ro_ro extends en_gb
         $strings['ResourceCapacityNone'] = 'Aceasta sala are o capacitate\' nelimitata';
         $strings['AddNewResource'] = 'Adauga resursa noua';
         $strings['AddNewUser'] = 'Adauga un nou utilizator';
-        $strings['AddUser'] = 'Adauga user';
-        $strings['Schedule'] = 'Orar';
         $strings['AddResource'] = 'Adauga sala';
         $strings['Capacity'] = 'Capacitate\'';
         $strings['Access'] = 'Acces';
         $strings['Duration'] = 'Durata';
         $strings['Active'] = 'Activa';
         $strings['Inactive'] = 'Inactiva';
-        $strings['ResetPassword'] = 'Reseteaza Parola';
         $strings['LastLogin'] = 'Ultima Logare';
         $strings['Search'] = 'Cauta';
         $strings['ResourcePermissions'] = 'Permesiuni sala';
-        $strings['Reservations'] = 'Rezervari';
         $strings['Groups'] = 'Grupuri';
-        $strings['ResetPassword'] = 'Reseteaza Parola';
         $strings['AllUsers'] = 'Toti utilizatorii';
         $strings['AllGroups'] = 'Toate grupurile';
         $strings['AllSchedules'] = 'Toate programarile';
@@ -180,7 +172,6 @@ class ro_ro extends en_gb
         $strings['ResourceList'] = 'Lista salilor';
         $strings['Accessories'] = 'Accesorii';
         $strings['Add'] = 'Adauga';
-        $strings['ParticipantList'] = 'Participanti';
         $strings['InvitationList'] = 'Invitati';
         $strings['AccessoryName'] = 'Nume Accesoriu';
         $strings['QuantityAvailable'] = 'Cantitate disponibila';
@@ -234,7 +225,6 @@ class ro_ro extends en_gb
         $strings['ReservationUpdated'] = 'Rezervarea ta a fost actualizata!';
         $strings['ReservationRemoved'] = 'Rezervarea ta a fost stearsa';
         $strings['YourReferenceNumber'] = 'Numarul tau de referinta este %s';
-        $strings['UpdatingReservation'] = 'Actualizeaza rezervarea';
         $strings['ChangeUser'] = 'Schimba utilizator';
         $strings['MoreResources'] = 'Mai multe resurse';
         $strings['ReservationLength'] = 'Lungimea rezervarii';
@@ -340,7 +330,6 @@ class ro_ro extends en_gb
         $strings['AdditionalAttributes'] = 'Atribute suplimentare';
         $strings['True'] = 'Adevarat';
         $strings['False'] = 'Fals';
-        $strings['ForgotPasswordEmailSent'] = 'Una email e\' stata inviata all\'indirizzo fornito con le istruzioni per resettare la password';
         $strings['ActivationEmailSent'] = 'Veti primi in cel mai scurt timp un e-mail de activare.';
         $strings['AccountActivationError'] = 'Scuze, nu pot activa contul tau';
         $strings['Attachments'] = 'Anexe';
@@ -516,7 +505,6 @@ class ro_ro extends en_gb
         $strings['PendingApprovalReservations'] = 'Rezervări în așteptare de aprobare';
         $strings['LaterThisMonth'] = 'Mai târziu în acest lună';
         $strings['LaterThisYear'] = 'Mai târziu în acest an';
-        $strings['Remaining'] = 'Rămase';
         //End Pending Approval Reservations in Dashboard
 
         //Missing Check In/Out Reservations in Dashboard

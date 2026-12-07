@@ -21,13 +21,8 @@ class hu_hu extends en_us
         $dates['short_reservation_date'] = 'Y. m. d. H:i';
         $dates['dashboard'] = 'Y. m. d. H:i';
         $dates['period_time'] = 'H:i';
-        $dates['mobile_reservation_date'] = 'm. d. H:i';
-        $dates['general_date_js'] = 'yy. mm. dd.';
-        $dates['general_time_js'] = 'HH:mm';
-        $dates['momentjs_datetime'] = 'YYYY. MM. DD. HH:mm';
         $dates['calendar_time'] = 'H:mm';
         $dates['calendar_dates'] = 'm. d.';
-        $dates['embedded_date'] = 'm. d.';
         $dates['embedded_time'] = 'H:i';
         $dates['embedded_datetime'] = 'm. d. H:i';
         $dates['report_date'] = '%m.%d.';
@@ -100,8 +95,6 @@ class hu_hu extends en_us
         $strings['Monthly'] = 'Havonta';
         $strings['Yearly'] = 'Évente';
         $strings['RepeatPrompt'] = 'Ismétlés';
-        $strings['hours'] = 'óra';
-        $strings['days'] = 'nap';
         $strings['weeks'] = 'hét';
         $strings['months'] = 'hónap';
         $strings['years'] = 'év';
@@ -184,7 +177,6 @@ class hu_hu extends en_us
         $strings['ResourcePermissions'] = 'Erőforrás-jogosultságok';
         $strings['Reservations'] = 'Foglalások';
         $strings['Groups'] = 'Csoportok';
-        $strings['Users'] = 'Felhasználók';
         $strings['AllUsers'] = 'Minden felhasználó';
         $strings['AllGroups'] = 'Minden csoport';
         $strings['AllSchedules'] = 'Minden naptár';
@@ -403,7 +395,6 @@ class hu_hu extends en_us
         $strings['AllTime'] = 'Teljes időszak';
         $strings['FilterBy'] = 'Szűrés alapja';
         $strings['Select'] = 'Kiválasztás';
-        $strings['List'] = 'Lista';
         $strings['TotalTime'] = 'Idő';
         $strings['Count'] = 'Mennyiség';
         $strings['Usage'] = 'Használat';
@@ -999,7 +990,6 @@ class hu_hu extends en_us
         $strings['PendingApprovalReservations'] = 'Jóváhagyásra váró foglalások';
         $strings['LaterThisMonth'] = 'Később ebben a hónapban';
         $strings['LaterThisYear'] = 'Később idén';
-        $strings['Remaining'] = 'Megmaradt';
         //End Pending Approval Reservations in Dashboard
 
         //Missing Check In/Out Reservations in Dashboard

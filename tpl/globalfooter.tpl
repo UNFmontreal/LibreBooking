@@ -31,10 +31,49 @@
 					aria-label="{translate key=Close}"></button>
 			</div>
 		</div>
+		{* Messages shared by every PopoverEditControl editor of the page (popover-edit.js) *}
+		<div id="popoverEditMessages" hidden
+			{foreach ['required' => 'PopoverRequiredError', 'invalid-integer' => 'PopoverInvalidIntegerError',
+				'invalid-number' => 'PopoverInvalidNumberError', 'save-error' => 'PopoverSaveError',
+				'connection-error' => 'PopoverConnectionError', 'clear' => 'PopoverClear',
+				'rich-text-unavailable' => 'PopoverRichTextUnavailable',
+				'suggestion-required' => 'PopoverSuggestionRequired',
+				'suggestions-hint' => 'PopoverSuggestionsHint',
+				'accept' => 'Accept', 'cancel' => 'Cancel'] as $name => $key}
+				{capture assign=popoverMessage}{translate key=$key}{/capture}
+				data-{$name}="{$popoverMessage|escape:'html'}"
+			{/foreach}></div>
+		<div id="inlineEditSavedToast" class="toast align-items-center bg-primary text-white border-0 d-none" role="alert"
+			aria-live="assertive" aria-atomic="true">
+			<div class="d-flex">
+				<div class="toast-body">
+					<i class="bi bi-check-circle-fill me-2"></i>{translate key=PopoverSaved}
+				</div>
+				<button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+					aria-label="{translate key=Close}"></button>
+			</div>
+		</div>
 	</div>
 
 	<script type="text/javascript">
 		init();
+
+		{if !empty($IsImpersonating)}
+			$('#switch-back-link').on('click', function(e) {
+				e.preventDefault();
+				$.post('{$Path|escape:'javascript'}switch_back.php', {
+					'{FormKeys::CSRF_TOKEN}': '{$CSRFToken|escape:'javascript'}'
+				}, null, 'json').done(function(data) {
+					if (data && data.success) {
+						window.location.href = '{$Path|escape:'javascript'}' + data.redirect;
+					} else {
+						console.error('Switch back failed', data);
+					}
+				}).fail(function(jqXHR, textStatus, errorThrown) {
+					console.error('Switch back request failed', textStatus, errorThrown);
+				});
+			});
+		{/if}
 
 		{if isset($LoggedIn) && $LoggedIn && count($AvailableLanguages) > 1}
 			$('#languageDropdownMenu').on('click', 'a[data-lang-code]', function(e) {

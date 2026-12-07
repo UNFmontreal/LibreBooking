@@ -1,6 +1,5 @@
 {if isset($UseLocalJquery) && $UseLocalJquery}
     {vendor_js src="lodash/4.6.13/js/lodash.4.6.13.min.js"}
-    {vendor_js src="moment/2.13.0/js/moment.min.js"}
     {vendor_js src="jquery-form/3.09/jquery.form-3.09.min.js"}
     {vendor_js src="flatpickr/4.6.13/js/flatpickr.min.js"}
     {if isset($Validator) && $Validator}
@@ -24,8 +23,7 @@
     {/if}
 {else}
     <script type="text/javascript" src="https://cdn.jsdelivr.net/lodash/4.16.3/lodash.min.js"></script>
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.13.0/moment.min.js"></script>
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery.form/3.50/jquery.form.min.js">
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery.form/3.09/jquery.form.min.js">
     </script>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"
         integrity="sha384-5JqMv4L/Xa0hfvtF06qboNdhvuYXUku9ZrhZh3bSk8VXF0A/RuSLHpLsSV9Zqhl6" crossorigin="anonymous">
@@ -51,10 +49,6 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js" integrity="sha384-VFQrHzqBh5qiJIU0uGU5CIW3+OWpdGGJM9LBnGbuIH2mkICcFZ7lPd/AAtI7SNf7" crossorigin="anonymous"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js" integrity="sha384-/RlQG9uf0M2vcTw3CX7fbqgbj/h8wKxw7C3zu9/GxcBPRKOEcESxaxufwRXqzq6n" crossorigin="anonymous"></script>
     {/if}
-{/if}
-{if isset($InlineEdit) && $InlineEdit}
-    {*The version of X-editable that supports Bootstrap 5 does not have a CDN link*}
-    {vendor_js src="x-editable/1.5.1/js/bootstrap-editable.js"}
 {/if}
 {if isset($Select2) && $Select2}
     {if isset($UseLocalJquery) && $UseLocalJquery}

@@ -8,13 +8,6 @@ require_once(ROOT_DIR . 'lib/Application/Reservation/namespace.php');
 
 class ReservationEmailPresenterTest extends TestBase
 {
-    private $userId;
-
-    /**
-     * @var UserSession
-     */
-    private $user;
-
     /**
      * @var FakeReservationEmailPage
      */
@@ -49,8 +42,6 @@ class ReservationEmailPresenterTest extends TestBase
     {
         parent::setup();
 
-        $this->user = $this->fakeServer->UserSession;
-        $this->userId = $this->user->UserId;
 
         $this->reservationRepository = new FakeReservationRepository();
         $this->userRepository = new FakeUserRepository();
@@ -94,8 +85,7 @@ class ReservationEmailPresenterTest extends TestBase
         $reservation->WithOwner(999);
         $reservation->WithCurrentInstance(new TestReservation());
 
-        $this->permissionService->_CanViewResource[2] = true;
-        $this->permissionService->_CanViewResource[3] = true;
+        $this->permissionService->_CanViewResource = [2 => true, 3 => true];
 
         $this->page->_EmailAddresses = ['email1', 'email2'];
         $this->reservationRepository->_Series = $reservation;
@@ -116,8 +106,7 @@ class ReservationEmailPresenterTest extends TestBase
         $reservation->WithOwner(999);
         $reservation->WithCurrentInstance(new TestReservation());
 
-        $this->permissionService->_CanViewResource[2] = false;
-        $this->permissionService->_CanViewResource[3] = false;
+        $this->permissionService->_CanViewResource = [2 => false, 3 => false];
 
         $this->page->_EmailAddresses = ['email1', 'email2'];
         $this->reservationRepository->_Series = $reservation;

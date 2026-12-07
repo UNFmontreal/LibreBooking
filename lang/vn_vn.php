@@ -70,8 +70,6 @@ class vn_vn extends en_gb
         $strings['Monthly'] = 'Hàng Tháng';
         $strings['Yearly'] = 'Hàng Năm';
         $strings['RepeatPrompt'] = 'Lặp lại';
-        $strings['hours'] = 'Giờ';
-        $strings['days'] = 'Ngày';
         $strings['weeks'] = 'Tuần';
         $strings['months'] = 'Tháng';
         $strings['years'] = 'Năm';
@@ -151,7 +149,6 @@ class vn_vn extends en_gb
         $strings['ResourcePermissions'] = 'Resource Permissions';
         $strings['Reservations'] = 'Reservations';
         $strings['Groups'] = 'Nhóm';
-        $strings['Users'] = 'Người sử dụng';
         $strings['AllUsers'] = 'Tất cả người sử dụng';
         $strings['AllGroups'] = 'Tất cả các nhóm';
         $strings['AllSchedules'] = 'Tất cả các lịch họp';
@@ -760,7 +757,6 @@ class vn_vn extends en_gb
         $strings['PendingApprovalReservations'] = 'Đặt phòng đang chờ duyệt';
         $strings['LaterThisMonth'] = 'Sau này trong tháng này';
         $strings['LaterThisYear'] = 'Sau này trong năm nay';
-        $strings['Remaining'] = 'Còn lại';
         //End Pending Approval Reservations in Dashboard
 
         //Missing Check In/Out Reservations in Dashboard

@@ -14,7 +14,6 @@ export default [
         jQuery: 'readonly',
         $: 'readonly',
         _: 'readonly',
-        moment: 'readonly',
         FullCalendar: 'readonly',
         flatpickr: 'readonly',
         DOMPurify: 'readonly',
@@ -34,6 +33,11 @@ export default [
         validateEmail: 'readonly',
         initializeAccordions: 'readonly',
         cookies: 'readonly',
+        decodeNames: 'readonly',
+        treeToggleIcons: 'readonly',
+        getCollapseInstance: 'readonly',
+        syncCollapse: 'readonly',
+        setDialogVisible: 'readonly',
 
         // AJAX helpers (ajax-helpers.js)
         ajaxPost: 'readonly',
@@ -76,12 +80,6 @@ export default [
         ReportChart: 'readonly',
         reportsCleanText: 'readonly',
 
-        // Menu functions (menubar.js)
-        mopen: 'readonly',
-        mclose: 'readonly',
-        mclosetimer: 'readonly',
-        mcancelclosetimer: 'readonly',
-
         // Schedule globals (schedule.js)
         renderEvents: 'readonly',
         addNumericalIdsToRows: 'readonly',
@@ -100,11 +98,6 @@ export default [
         bookedLoadCalendar: 'readonly',
         translateTooltips: 'readonly',
         reportId: 'readonly',
-
-        // Menu state variables (menubar.js)
-        timeout: 'writable',
-        closetimer: 'writable',
-        submenuitem: 'writable',
       },
     },
     rules: {

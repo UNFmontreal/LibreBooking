@@ -173,7 +173,7 @@ class UserImportCsv
 
         Log::Debug('%s rows in user import file', count($csvRows));
 
-        $headers = UserImportCsvRow::GetHeaders(str_getcsv($csvRows[0]), $this->attributes);
+        $headers = UserImportCsvRow::GetHeaders(str_getcsv(string: $csvRows[0], escape: '\\'), $this->attributes);
 
         if (!$headers) {
             Log::Debug('No headers in user import file');
@@ -181,14 +181,15 @@ class UserImportCsv
         }
 
         for ($i = 1; $i < count($csvRows); $i++) {
-            $values = str_getcsv($csvRows[$i]);
+            $values = str_getcsv(string: $csvRows[$i], escape: '\\');
 
             $row = new UserImportCsvRow($values, $headers, $this->attributes);
 
             if ($row->IsValid()) {
                 $rows[] = $row;
             } else {
-                Log::Error('Skipped import of user row %s. Values %s', $i, print_r($values, true));
+                // no values: they include the plaintext password
+                Log::Error('Skipped import of user row %s: %s missing', $i, empty($row->username) ? 'username' : 'email');
                 $this->skippedRowNumbers[] = $i;
             }
         }

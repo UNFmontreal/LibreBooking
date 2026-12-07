@@ -27,13 +27,8 @@ class ja_jp extends en_gb
         $dates['short_reservation_date'] = 'Y-m-d G:i';
         $dates['dashboard'] = 'Y-m-d (l) G:i';
         $dates['period_time'] = 'G:i';
-        $dates['mobile_reservation_date'] = 'M/d G:i';
-        $dates['general_date_js'] = 'yy-mm-dd';
-        $dates['general_time_js'] = 'h:mm tt';
-        $dates['momentjs_datetime'] = 'YY-m-d h:mm A';
         $dates['calendar_time'] = 'h:mmt';
         $dates['calendar_dates'] = 'm/d';
-        $dates['embedded_date'] = 'D d';
         $dates['embedded_time'] = 'G:i';
         $dates['embedded_datetime'] = 'm/d G:i';
         $dates['report_date'] = '%m/%d';
@@ -106,8 +101,6 @@ class ja_jp extends en_gb
         $strings['Monthly'] = '月ごと';
         $strings['Yearly'] = '年ごと';
         $strings['RepeatPrompt'] = '繰り返し単位';
-        $strings['hours'] = '時間';
-        $strings['days'] = '日ごと';
         $strings['weeks'] = '週ごと';
         $strings['months'] = 'か月ごと';
         $strings['years'] = '年ごと';
@@ -185,13 +178,11 @@ class ja_jp extends en_gb
         $strings['Duration'] = '期間';
         $strings['Active'] = '有効';
         $strings['Inactive'] = '無効';
-        $strings['ResetPassword'] = 'パスワードをリセット';
         $strings['LastLogin'] = '直近のログイン';
         $strings['Search'] = '検索';
         $strings['ResourcePermissions'] = 'リソース利用権限';
         $strings['Reservations'] = '予約';
         $strings['Groups'] = 'グループ';
-        $strings['Users'] = 'ユーザー';
         $strings['AllUsers'] = '全ユーザー';
         $strings['AllGroups'] = '全グループ';
         $strings['AllSchedules'] = '全スケジュール';
@@ -410,7 +401,6 @@ class ja_jp extends en_gb
         $strings['AllTime'] = '全期間';
         $strings['FilterBy'] = '以下の条件で';
         $strings['Select'] = '選択';
-        $strings['List'] = 'リスト';
         $strings['TotalTime'] = '合計時間';
         $strings['Count'] = '回数';
         $strings['Usage'] = '使用量';
@@ -503,11 +493,13 @@ class ja_jp extends en_gb
         $strings['AddReservationColorRule'] = '予約の背景色を変更';
         $strings['LimitAttributeScope'] = '特定の場合のみ取得';
         $strings['CollectFor'] = '次の予約時：';
+        $strings['AdminOnlyHelp'] = '管理者のみがこの属性値を表示および編集できます';
+        $strings['PrivateHelp'] = 'この属性値は、予約の所有者と管理者のみに表示されます';
+        $strings['LimitAttributeScopeHelp'] = '選択したユーザー、リソース、またはリソースタイプに対してのみこの属性を収集します';
         $strings['SignIn'] = 'サインイン';
         $strings['AllParticipants'] = '全ての参加者';
         $strings['RegisterANewAccount'] = '新しいアカウントを登録する';
         $strings['Dates'] = '日付';
-        $strings['More'] = 'さらに表示';
         $strings['ResourceAvailability'] = '使用可能なリソース';
         $strings['UnavailableAllDay'] = '使用できません';
         $strings['AvailableUntil'] = '次の時間まで利用可能 … ';
@@ -1021,7 +1013,6 @@ class ja_jp extends en_gb
         $strings['PendingApprovalReservations'] = '承認待ちの予約';
         $strings['LaterThisMonth'] = '今月の後で';
         $strings['LaterThisYear'] = '今年の後で';
-        $strings['Remaining'] = '残り';
         //End Pending Approval Reservations in Dashboard
 
         //Missing Check In/Out Reservations in Dashboard

@@ -1,4 +1,4 @@
-{include file='globalheader.tpl' InlineEdit=true DataTable=true}
+{include file='globalheader.tpl' DataTable=true}
 
 <div id="page-manage-users" class="admin-page">
 
@@ -116,11 +116,11 @@
                             <tr data-userId="{$id}">
                                 <td>{fullname first=$user->First|default:''|unescape:'html' last=$user->Last|default:''|unescape:'html' ignorePrivacy="true"}
                                 </td>
-                                <td>{$user->Username}</td>
-                                <td><a href="mailto:{$user->Email}" class="link-primary">{$user->Email}</a></td>
-                                <td>{$user->Phone}</td>
-                                <td>{$user->Organization}</td>
-                                <td>{$user->Position}</td>
+                                <td>{$user->Username|escape:'html':'UTF-8':false}</td>
+                                <td><a href="mailto:{$user->Email|escape:'html':'UTF-8':false}" class="link-primary">{$user->Email|escape:'html':'UTF-8':false}</a></td>
+                                <td>{$user->Phone|escape:'html':'UTF-8':false}</td>
+                                <td>{$user->Organization|escape:'html':'UTF-8':false}</td>
+                                <td>{$user->Position|escape:'html':'UTF-8':false}</td>
                                 <td
                                     data-order="{format_date date=$user->DateCreated format='Y-m-d H:i' timezone=$Timezone}">
                                     {format_date date=$user->DateCreated key=short_datetime timezone=$Timezone}</td>
@@ -138,9 +138,23 @@
                                 {if $CreditsEnabled}
                                     <td class="text-end">
                                         {if $CanChangeCredits}
-                                            <span class="propertyValue inlineUpdate changeCredits fw-bold text-decoration-underline"
-                                                data-type="number" data-pk="{$id}" data-value="{$user->CurrentCreditCount}"
-                                                data-name="{FormKeys::CREDITS}">{$user->CurrentCreditCount}</span>
+                                            {* Step, Min and Max are the limits of the credit_count column,
+                                               DECIMAL(7,2). Required, because an empty value is saved as 0. *}
+                                            {control type="PopoverEditControl"
+                                                FieldId="userCredits_{$id}"
+                                                Label={translate key='Credits'}
+                                                FieldType='number'
+                                                Step='0.01'
+                                                Min=-99999.99
+                                                Max=99999.99
+                                                Required=true
+                                                FieldValue=$user->CurrentCreditCount
+                                                EmptyText='-'
+                                                PrimaryKey=$id
+                                                ParameterName=FormKeys::CREDITS
+                                                SubmitUrl=$smarty.server.SCRIPT_NAME|cat:'?action='|cat:ManageUsersActions::ChangeCredits
+                                                CssClass='fw-bold'
+                                                }
                                         {else}
                                             <span class="fw-bold">{$user->CurrentCreditCount}</span>
                                         {/if}
@@ -205,6 +219,11 @@
                                                         class="dropdown-item update resetPassword">{translate key="ChangePassword"}</a>
                                                 </li>
                                             {/if}
+                                            {if $CanImpersonateUsers && $ImpersonateEnabled && !$user->IsApplicationAdmin && $user->IsActive()}
+                                                <li role="presentation"><a role="menuitem" href="#"
+                                                        class="dropdown-item update impersonate">{translate key="Impersonate"}</a>
+                                                </li>
+                                            {/if}
 
                                         </ul>
                                     </div>
@@ -238,7 +257,7 @@
                                             {elseif $attribute->AppliesToEntity($id)}
                                                 <div class="mb-0 d-inline-block">
                                                     <label class="inline fw-bold">{$attribute->Label()}</label>
-                                                    {$user->GetAttributeValue($attribute->Id())|escape}
+                                                    {$user->GetAttributeValue($attribute->Id())|escape:'html':'UTF-8':false}
                                                 </div>
                                             {/if}
                                         {/foreach}
@@ -248,6 +267,7 @@
                         </tr>
                     </tbody>
                 </table>
+                {pagination pageInfo=$PageInfo}
             </div>
         </div>
     </div>
@@ -709,37 +729,19 @@
     </div>
 
     {csrf_token}
-    {include file="javascript-includes.tpl" InlineEdit=true DataTable=true}
+    {include file="javascript-includes.tpl" DataTable=true}
     {datatable tableId=$tableId}
     {datatablefilter tableId=$tableIdFilter}
     {jsfile src="ajax-helpers.js"}
     {jsfile src="autocomplete.js"}
     {jsfile src="admin/user.js"}
-    {vendor_js src="jquery-form/3.09/jquery.form-3.09.min.js"}
+    {jsfile src="popover-edit.js"}
 
     <script type="text/javascript">
-        function setUpEditables() {
-            $.fn.editable.defaults.mode = 'popup';
-            $.fn.editable.defaults.toggle = 'manual';
-            $.fn.editable.defaults.emptyclass = '';
-            $.fn.editable.defaults.params = function(params) {
-                params.CSRF_TOKEN = $('#csrf_token').val();
-                return params;
-            };
-
-            var updateUrl = '{$smarty.server.SCRIPT_NAME}?action=';
-            $('.inlineAttribute').editable({
-                url: updateUrl + '{ManageUsersActions::ChangeAttribute}', emptytext: '-'
-            });
-
-            $('.changeCredits').editable({
-                url: updateUrl + '{ManageUsersActions::ChangeCredits}', emptytext: '-'
-            });
-        }
-
         $(document).ready(function() {
             var actions = {
-                activate: '{ManageUsersActions::Activate}', deactivate: '{ManageUsersActions::Deactivate}'
+                activate: '{ManageUsersActions::Activate}', deactivate: '{ManageUsersActions::Deactivate}',
+                impersonate: '{ManageUsersActions::Impersonate}'
             };
 
             var userOptions = {
@@ -754,6 +756,7 @@
                 filterUrl: '{$smarty.server.SCRIPT_NAME}?{QueryStringKeys::ACCOUNT_STATUS}=',
                 actions: actions,
                 manageReservationsUrl: '{$ManageReservationsUrl}',
+                dashboardUrl: '{$DashboardUrl}',
             };
 
             var userManagement = new UserManagement(userOptions);
@@ -762,22 +765,21 @@
             {foreach from=$users item=user}
                 var user = {
                     id: {$user->Id},
-                    first: '{$user->First|escape:"javascript"}',
-                    last: '{$user->Last|escape:"javascript"}',
+                    first: '{$user->First|default:''|unescape:'html'|escape:'javascript'}',
+                    last: '{$user->Last|default:''|unescape:'html'|escape:'javascript'}',
                     isActive: '{$user->IsActive()}',
-                    username: '{$user->Username|escape:"javascript"}',
-                    email: '{$user->Email|escape:"javascript"}',
+                    username: '{$user->Username|default:''|unescape:'html'|escape:'javascript'}',
+                    email: '{$user->Email|unescape:'html'|escape:'javascript'}',
                     timezone: '{$user->Timezone}',
-                    phone: '{$user->Phone|escape:"javascript"}',
-                    organization: '{$user->Organization|escape:"javascript"}',
-                    position: '{$user->Position|escape:"javascript"}',
+                    phone: '{$user->Phone|default:''|unescape:'html'|escape:'javascript'}',
+                    organization: '{$user->Organization|default:''|unescape:'html'|escape:'javascript'}',
+                    position: '{$user->Position|default:''|unescape:'html'|escape:'javascript'}',
                     reservationColor: '{$user->ReservationColor|escape:"javascript"}'
                 };
                 userManagement.addUser(user);
             {/foreach}
 
 
-            setUpEditables();
         });
     </script>
 </div>
