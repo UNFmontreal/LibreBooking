@@ -73,7 +73,8 @@ final class ValidScreeningJob
             $this->attributes->remove($reservation->seriesId, $this->settings->screeningLinkAttributeId);
         } else {
             if ($responseIds[0] === 0) {
-                \Log::Error('MRI valid screening: token %s is completed, but no complete response was found', $state->participantToken);
+                // the token gives access to the participant's screening, so the reservation is named instead
+                \Log::Error('MRI valid screening: reservation %s is completed, but no complete response was found', $reservation->referenceNumber);
             }
             // the PDF of the response, or the survey of the token when its response cannot be found
             $this->attributes->replaceIfPresent(

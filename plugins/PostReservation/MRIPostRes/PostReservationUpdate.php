@@ -190,10 +190,19 @@ class PostReservationUpdate extends MRIPostResNotifier
         $token = $this->participantToken($context, $instance);
         $this->ensureLogbookParticipant($lsClient, $sessionKey, $token);
         $phantom = $this->isPhantom($reservationSeries);
-        Log::Debug('MRI: completed screening of %s, token %s, phantom %s', $instance->ReferenceNumber(), $token, $phantom ? 'yes' : 'no');
+        $reference = $instance->ReferenceNumber();
+        $participant = $token === $reference ? 'own' : 'shared with its study';
+        Log::Debug('MRI: completed screening of %s, participant %s, phantom %s', $reference, $participant, $phantom ? 'yes' : 'no');
         $responseIds = $phantom
             ? [0, 0]
-            : $this->screeningResponseIds($lsClient, $sessionKey, $token, $surveyId, true);
+            : $this->screeningResponseIds(
+                lsClient: $lsClient,
+                sessionKey: $sessionKey,
+                token: $token,
+                surveyId: $surveyId,
+                reference: $reference,
+                removeIncomplete: true
+            );
 
         MriAttributeValues::set(
             $seriesId,

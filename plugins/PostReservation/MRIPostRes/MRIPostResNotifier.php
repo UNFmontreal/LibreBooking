@@ -176,7 +176,7 @@ abstract class MRIPostResNotifier implements IReservationNotificationService
         $response = $lsClient->addParticipants($sessionKey, $surveyId, $participants);
 
         if (MriLimesurvey::isDuplicateTokenError($response, $token)) {
-            Log::Debug(MriMessages::text(MriMessages::DUPLICATED_TOKEN));
+            Log::Debug('%s', MriMessages::text(MriMessages::DUPLICATED_TOKEN));
         }
     }
 
@@ -220,19 +220,27 @@ abstract class MRIPostResNotifier implements IReservationNotificationService
      *
      * @param RemoteControl $lsClient LimeSurvey remote control client
      * @param string $token the participant's token, see participantToken()
+     * @param string $reference the reservation's reference number, which identifies it in the log: the token gives
+     *        access to the participant's screening, so it is never logged
      * @param bool $removeIncomplete delete the incomplete responses when the participant has more than two groups
      * @return int[] [first, second], 0 when a response does not exist
      */
-    protected function screeningResponseIds($lsClient, string $sessionKey, string $token, int $surveyId, bool $removeIncomplete = false): array
+    protected function screeningResponseIds($lsClient, string $sessionKey, string $token, int $surveyId, string $reference, bool $removeIncomplete = false): array
     {
         $ids = [0, 0];
+        $participant = $token === $reference ? 'its own participant' : 'the participant of its study';
 
         $responses = $lsClient->responseIds($sessionKey, $surveyId, $token);
         if (count($responses) === 1) {
             return [$responses[0], 0];
         }
         if (empty($responses)) {
-            Log::Error('MRI: the screening of token %s is completed, but survey %d has no response for that token', $token, $surveyId);
+            Log::Error(
+                'MRI: the screening of reservation %s is completed, but survey %d has no response for %s',
+                $reference,
+                $surveyId,
+                $participant
+            );
             return $ids;
         }
 
@@ -240,10 +248,11 @@ abstract class MRIPostResNotifier implements IReservationNotificationService
         $ids = [RemoteControl::firstResponseId($complete[0] ?? []) ?? 0, RemoteControl::firstResponseId($complete[1] ?? []) ?? 0];
         if ($ids[0] === 0) {
             Log::Error(
-                'MRI: survey %d has the responses %s for token %s, but none could be read as complete (%d exported groups)',
+                'MRI: survey %d has the responses %s for %s of reservation %s, but none could be read as complete (%d exported groups)',
                 $surveyId,
                 implode(',', $responses),
-                $token,
+                $participant,
+                $reference,
                 count($complete)
             );
         }

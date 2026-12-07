@@ -62,7 +62,13 @@ class PostReservationCreated extends MRIPostResNotifier
             MriAttributeValues::set($seriesId, MriPostResSettings::screeningValidAttributeId(), '1');
             $responseIds = [0, 0];
         } else {
-            $responseIds = $this->screeningResponseIds($lsClient, $sessionKey, $token, $surveyId);
+            $responseIds = $this->screeningResponseIds(
+                lsClient: $lsClient,
+                sessionKey: $sessionKey,
+                token: $token,
+                surveyId: $surveyId,
+                reference: $instance->ReferenceNumber()
+            );
         }
 
         MriAttributeValues::set(
