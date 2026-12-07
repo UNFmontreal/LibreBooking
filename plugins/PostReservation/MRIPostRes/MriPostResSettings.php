@@ -27,6 +27,14 @@ final class MriPostResSettings
         return self::text(LimesurveyScreeningPreConfigKeys::LS_BASE_URL);
     }
 
+    /**
+     * Template of the link to a completed screening response, see ScreeningLinks::responseUrl().
+     */
+    public static function screeningResponseLinkTemplate(): string
+    {
+        return self::text(LimesurveyScreeningPreConfigKeys::LINK_TO_SCREENING_RESPONSE);
+    }
+
     public static function lsUser(): string
     {
         return self::text(LimesurveyScreeningPreConfigKeys::LS_USER);

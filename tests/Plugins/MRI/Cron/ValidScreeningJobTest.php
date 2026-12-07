@@ -38,7 +38,7 @@ class ValidScreeningJobTest extends TestBase
         $this->assertSame(1, $completed);
         $this->assertSame(\ReservationStatus::Created, $reservations->statusWrites[100]);
         $this->assertSame('https://ls/logbook?token=REF-A&id=5', $attributes->values['100:9']);
-        $this->assertSame('https://ls/index.php/admin/dataentry/sa/editdata/subaction/edit/surveyid/' . TestSupport::SCREENING_SURVEY . '/id/5', $attributes->values['100:8']);
+        $this->assertSame('https://ls/index.php/responses/viewquexmlpdf?surveyId=' . TestSupport::SCREENING_SURVEY . '&id=5', $attributes->values['100:8']);
         $this->assertContains('add_participants', $fake->methods());
         $this->assertContains('release_session_key', $fake->methods());
     }
@@ -67,6 +67,21 @@ class ValidScreeningJobTest extends TestBase
 
         $this->assertSame(0, $completed);
         $this->assertSame([], $reservations->statusWrites);
+    }
+
+    public function testCompletedScreeningWithoutResponseLinksToTheSurveyOfItsToken()
+    {
+        $fake = FakeLimesurvey::withDefaults([
+            'get_participant_properties' => fn (array $params) => ['token' => 'REF-1', 'tid' => '4', 'completed' => 'Y'],
+            'get_response_ids' => fn (array $params) => [],
+        ]);
+        $reservations = new FixedReservationSource([TestSupport::reservation('ANT_001', 'REF-1', \ReservationStatus::Pending)]);
+        $attributes = new RecordingAttributeStore();
+        $attributes->values['100:8'] = 'old link';
+
+        $this->job($fake, $reservations, $attributes)->run(new DateTimeImmutable(self::NOW));
+
+        $this->assertSame('https://ls/' . TestSupport::SCREENING_SURVEY . '/token/REF-1', $attributes->values['100:8']);
     }
 
     public function testPhantomIsNotCompletedByTheScreeningCron()

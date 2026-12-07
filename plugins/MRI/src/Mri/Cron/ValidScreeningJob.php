@@ -68,14 +68,22 @@ final class ValidScreeningJob
 
         $responseIds = $reservation->isPhantom ? [0, 0] : $this->responseIds($sessionKey, $state->participantToken);
 
-        // the screening link leads to the answers; a phantom has none, so it only says that the screening is completed
-        $this->attributes->replaceIfPresent(
-            $reservation->seriesId,
-            $this->settings->screeningLinkAttributeId,
-            $responseIds[0] > 0
-                ? ScreeningLinks::responseUrl($this->settings->lsBaseUrl, $this->settings->screeningSurveyId, $responseIds[0])
-                : ScreeningLinks::completedText($this->settings->screeningLinkText, $this->settings->completedText)
-        );
+        if ($reservation->isPhantom) {
+            // a phantom has no screening, so it shows no screening link at all
+            $this->attributes->remove($reservation->seriesId, $this->settings->screeningLinkAttributeId);
+        } else {
+            if ($responseIds[0] === 0) {
+                \Log::Error('MRI valid screening: token %s is completed, but no complete response was found', $state->participantToken);
+            }
+            // the PDF of the response, or the survey of the token when its response cannot be found
+            $this->attributes->replaceIfPresent(
+                $reservation->seriesId,
+                $this->settings->screeningLinkAttributeId,
+                $responseIds[0] > 0
+                    ? ScreeningLinks::responseUrl($this->settings->screeningResponseLink, $this->settings->lsBaseUrl, $this->settings->screeningSurveyId, $responseIds[0])
+                    : ScreeningLinks::surveyTokenUrl($this->settings->lsBaseUrl, $this->settings->screeningSurveyId, $state->participantToken)
+            );
+        }
 
         $this->remote->addParticipants($sessionKey, $this->settings->logbookSurveyId, [['token' => $state->participantToken]]);
         $this->reservations->setStatus($reservation->seriesId, \ReservationStatus::Created);

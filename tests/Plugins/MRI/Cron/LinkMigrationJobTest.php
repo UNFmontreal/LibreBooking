@@ -32,7 +32,7 @@ class LinkMigrationJobTest extends TestBase
         $report = $this->job($fake, [TestSupport::reservation('ANT_001', 'REF-1', \ReservationStatus::Created)], $attributes, true);
 
         $this->assertSame(LinkMigrationJob::UPDATED, $report[0]['outcome']);
-        $this->assertSame('https://ls/index.php/admin/dataentry/sa/editdata/subaction/edit/surveyid/12/id/5', $attributes->values['100:8']);
+        $this->assertSame('https://ls/index.php/responses/viewquexmlpdf?surveyId=12&id=5', $attributes->values['100:8']);
         $this->assertSame('https://ls/logbook?token=REF-1&id=5', $attributes->values['100:9']);
     }
 
@@ -49,17 +49,57 @@ class LinkMigrationJobTest extends TestBase
         $this->assertArrayNotHasKey('100:9', $attributes->values);
     }
 
-    public function testPhantomNeedsNoParticipant()
+    public function testLaterVisitToScreenGetsTheTokenPageOfTheStudyParticipant()
+    {
+        $fake = FakeLimesurvey::withDefaults([
+            'get_participant_properties' => fn (array $params) => ($params[2]['token'] ?? null) === 'REF-3'
+                ? self::NOT_FOUND
+                : ['token' => 'SHARED', 'tid' => '7', 'completed' => 'N'],
+        ]);
+        $attributes = new RecordingAttributeStore();
+
+        $this->job($fake, [TestSupport::reservation('HOF_001_pre2', 'REF-3', \ReservationStatus::Pending)], $attributes, true);
+
+        $this->assertSame('https://ls/12/token/SHARED', $attributes->values['100:8']);
+    }
+
+    public function testPhantomLosesItsScreeningLinkAndNeedsNoParticipant()
     {
         $fake = FakeLimesurvey::withDefaults();
         $attributes = new RecordingAttributeStore();
+        $attributes->values['100:8'] = 'UNF - Screening/Dépistage complété / completed';
 
         $report = $this->job($fake, [TestSupport::reservation('ANT_001', 'REF-1', \ReservationStatus::Created, true)], $attributes, true);
 
         $this->assertSame(LinkMigrationJob::UPDATED, $report[0]['outcome']);
-        $this->assertSame('Screening Complete', $attributes->values['100:8']);
+        $this->assertArrayNotHasKey('100:8', $attributes->values);
         $this->assertSame('https://ls/logbook?token=REF-1&id=0', $attributes->values['100:9']);
         $this->assertNotContains('get_participant_properties', $fake->methods());
+    }
+
+    public function testPhantomWithoutScreeningLinkIsUnchanged()
+    {
+        $fake = FakeLimesurvey::withDefaults();
+        $attributes = new RecordingAttributeStore();
+        $attributes->values['100:9'] = 'https://ls/logbook?token=REF-1&id=0';
+
+        $report = $this->job($fake, [TestSupport::reservation('ANT_001', 'REF-1', \ReservationStatus::Created, true)], $attributes, true);
+
+        $this->assertSame(LinkMigrationJob::UNCHANGED, $report[0]['outcome']);
+    }
+
+    public function testCompletedScreeningWithoutResponseLinksToTheSurveyOfItsToken()
+    {
+        $fake = FakeLimesurvey::withDefaults([
+            'get_participant_properties' => fn (array $params) => ['token' => 'REF-1', 'tid' => '4', 'completed' => 'Y'],
+            'get_response_ids' => fn (array $params) => [],
+        ]);
+        $attributes = new RecordingAttributeStore();
+        $attributes->values['100:8'] = 'UNF - Screening/Dépistage complété / completed';
+
+        $this->job($fake, [TestSupport::reservation('ANT_001', 'REF-1', \ReservationStatus::Created)], $attributes, true);
+
+        $this->assertSame('https://ls/12/token/REF-1', $attributes->values['100:8']);
     }
 
     public function testMissingParticipantIsReportedAndLeftUnchanged()

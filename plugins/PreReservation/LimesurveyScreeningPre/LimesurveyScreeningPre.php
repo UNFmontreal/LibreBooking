@@ -117,7 +117,8 @@ class LimesurveyScreeningPre implements IPreReservationFactory
             $studies,
             $rules,
             new ReservationRepository(),
-            $this->planner($gateway, $settings, $studies)
+            $this->planner($gateway, $settings, $studies),
+            fn () => $gateway->checkLogbook()
         );
     }
 
@@ -136,11 +137,14 @@ class LimesurveyScreeningPre implements IPreReservationFactory
 
         $studies = $this->studies($configFile);
 
+        $gateway = $this->gateway($configFile);
+
         return new LimesurveyScreeningDeletion(
             $base,
             $settings,
             $studies,
-            $this->planner($this->gateway($configFile), $settings, $studies)
+            $this->planner($gateway, $settings, $studies),
+            fn () => $gateway->checkLogbook()
         );
     }
 
@@ -213,7 +217,8 @@ class LimesurveyScreeningPre implements IPreReservationFactory
             (string) $configFile->GetKey(LimesurveyScreeningPreConfigKeys::LS_BASE_URL),
             (string) $configFile->GetKey(LimesurveyScreeningPreConfigKeys::LS_USER),
             (string) $configFile->GetKey(LimesurveyScreeningPreConfigKeys::LS_PASSWORD),
-            (int) $configFile->GetKey(LimesurveyScreeningPreConfigKeys::SCREENING_SURVEY_ID)
+            (int) $configFile->GetKey(LimesurveyScreeningPreConfigKeys::SCREENING_SURVEY_ID),
+            (int) $configFile->GetKey(LimesurveyScreeningPreConfigKeys::LOGBOOK_SURVEY_ID)
         );
     }
 }

@@ -15,8 +15,6 @@ final class MriMessages
     public const REGEX_FILE_ERROR = 'message.regex_file_error';
     public const SCREENING_LINK_PRE_TEXT = 'text.screening_link_pre';
     public const SCREENING_LINK_TEXT = 'text.screening_link';
-    public const COMPLETED_SURVEY_TEXT = 'text.completed_survey';
-    public const NOT_COMPLETED_SURVEY_TEXT = 'text.not_completed_survey';
     public const NO_SCREENING_LINK_TEXT = 'text.no_screening_link';
     public const REQUISITION_LINK_TEXT = 'text.requisition_link';
     public const ADMIN_LINK_TEXT = 'text.admin_link';

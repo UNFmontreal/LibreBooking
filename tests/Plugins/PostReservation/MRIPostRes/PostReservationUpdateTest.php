@@ -29,6 +29,10 @@ class PostReservationUpdateTest extends TestBase
         $file->SetKey(LimesurveyScreeningPreConfigKeys::SCREENING_SURVEY_ID, self::SCREENING_SURVEY);
         $file->SetKey(LimesurveyScreeningPreConfigKeys::LOGBOOK_SURVEY_ID, self::LOGBOOK_SURVEY);
         $file->SetKey(LimesurveyScreeningPreConfigKeys::LINK_TO_LOGBOOK, '[LS_BASEURL]/[LogbookSurveyID]?token=[TOKEN]');
+        $file->SetKey(
+            LimesurveyScreeningPreConfigKeys::LINK_TO_SCREENING_RESPONSE,
+            '[LS_BASEURL]/index.php/responses/viewquexmlpdf?surveyId=[SurveyID]&id=[RESPONSE_ID]'
+        );
         $file->SetKey(LimesurveyScreeningPreConfigKeys::MRI_OPERATORS, '{}');
         $file->SetKey(LimesurveyScreeningPreConfigKeys::RESOURCE_NAMES, 'IRM 3T');
         $this->fakeConfig->SetFile(LimesurveyScreeningPreConfigKeys::CONFIG_ID, $file);
@@ -43,14 +47,63 @@ class PostReservationUpdateTest extends TestBase
         $this->assertSame([['token' => self::REFERENCE]], $added[0][1][2]);
     }
 
-    public function testCompletedScreeningLinkLeadsToTheScreeningAnswers()
+    public function testCompletedScreeningLinkLeadsToThePdfOfTheScreeningResponse()
     {
         $this->update($this->context(completed: true))->Notify($this->series());
 
         $this->assertContains(
-            'https://ls/index.php/admin/dataentry/sa/editdata/subaction/edit/surveyid/' . self::SCREENING_SURVEY . '/id/11',
+            'https://ls/index.php/responses/viewquexmlpdf?surveyId=' . self::SCREENING_SURVEY . '&id=11',
             $this->storedAttributeValues()
         );
+    }
+
+    /**
+     * A participant name used by an earlier reservation matches several participants, so LimeSurvey finds none by
+     * name: the responses must be found by the participant's token.
+     */
+    public function testCompletedScreeningResponseIsFoundByTokenWhenTheNameIsAmbiguous()
+    {
+        $this->update($this->context(completed: true))->Notify($this->series());
+
+        $lookups = array_values(array_filter($this->calls, fn (array $call): bool => $call[0] === 'get_response_ids'));
+        $this->assertSame(self::REFERENCE, $lookups[0][1][2]);
+        $this->assertContains(
+            'https://ls/index.php/responses/viewquexmlpdf?surveyId=' . self::SCREENING_SURVEY . '&id=11',
+            $this->storedAttributeValues()
+        );
+    }
+
+    public function testLaterVisitUsesTheResponsesAndLogbookOfTheStudyParticipant()
+    {
+        $this->update($this->context(completed: true, token: 'SHARED'))->Notify($this->series());
+
+        $lookups = array_values(array_filter($this->calls, fn (array $call): bool => $call[0] === 'get_response_ids'));
+        $this->assertSame('SHARED', $lookups[0][1][2]);
+        $this->assertContains('https://ls/' . self::LOGBOOK_SURVEY . '?token=SHARED', $this->storedAttributeValues());
+    }
+
+    public function testCompletedScreeningWithoutResponseLinksToTheSurveyOfItsToken()
+    {
+        $this->responseIds = [];
+
+        $this->update($this->context(completed: true))->Notify($this->series());
+
+        $this->assertContains('https://ls/' . self::SCREENING_SURVEY . '/token/' . self::REFERENCE, $this->storedAttributeValues());
+        foreach ($this->storedAttributeValues() as $value) {
+            $this->assertStringNotContainsString('complét', (string) $value);
+        }
+    }
+
+    /**
+     * The update is saved already: a LimeSurvey failure is logged and the other notifications still run.
+     */
+    public function testLimesurveyFailureAfterTheSaveIsLoggedAndTheBaseNotificationStillRuns()
+    {
+        $this->responseIds = ['status' => 'Invalid session key'];
+        $base = $this->createMock(IReservationNotificationService::class);
+        $base->expects($this->once())->method('Notify');
+
+        $this->update($this->context(completed: true), $base)->Notify($this->series());
     }
 
     public function testUpdateWithoutACompletedScreeningCreatesNoLogbookParticipant()
@@ -78,15 +131,17 @@ class PostReservationUpdateTest extends TestBase
         return $values;
     }
 
-    private function update(MriReservationContext $context): PostReservationUpdate
+    private function update(MriReservationContext $context, ?IReservationNotificationService $base = null): PostReservationUpdate
     {
         $remote = new RemoteControl('https://ls', 'user', 'pass', function (string $method, array $params): mixed {
             $this->calls[] = [$method, $params];
 
             return match ($method) {
                 'get_session_key' => 'KEY',
-                'get_participant_properties' => ['token' => 'SCREEN-1', 'tid' => '5', 'completed' => 'Y'],
-                'get_response_ids' => [11],
+                'get_participant_properties' => isset($params[2]['firstname'])
+                    ? ['status' => 'Error: More than 1 result was found based on your attributes.']
+                    : ['token' => self::REFERENCE, 'tid' => '5', 'completed' => 'Y'],
+                'get_response_ids' => $this->responseIds,
                 'add_participants' => [['token' => self::REFERENCE]],
                 default => null,
             };
@@ -94,7 +149,7 @@ class PostReservationUpdateTest extends TestBase
 
         MriReservationContext::attach($this->series(), $context);
 
-        return new class ($this->createMock(IReservationNotificationService::class), $remote) extends PostReservationUpdate {
+        return new class ($base ?? $this->createMock(IReservationNotificationService::class), $remote) extends PostReservationUpdate {
             public function __construct(IReservationNotificationService $base, private RemoteControl $remote)
             {
                 parent::__construct($base);
@@ -107,12 +162,22 @@ class PostReservationUpdateTest extends TestBase
         };
     }
 
-    private function context(bool $completed): MriReservationContext
+    /**
+     * @param string $token the participant's token: the reservation's reference, or the study participant of a later visit
+     */
+    private function context(bool $completed, string $token = self::REFERENCE): MriReservationContext
     {
-        return new MriReservationContext(new ScreeningState('SCREEN-1', $completed, false, false, false, 'ANT_001', null), false);
+        $isMultiX = $token !== self::REFERENCE;
+
+        return new MriReservationContext(new ScreeningState($token, $completed, $isMultiX, false, $isMultiX, 'ANT_001', null), false);
     }
 
     private ?object $series = null;
+
+    /**
+     * @var array<int|string, mixed> what LimeSurvey answers to get_response_ids
+     */
+    private array $responseIds = [11];
 
     /**
      * A monitored reservation series with one instance, as the notification service receives it.

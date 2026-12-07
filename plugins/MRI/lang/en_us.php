@@ -6,8 +6,6 @@ return [
     'message.regex_file_error' => 'ERROR in REGEX file - contact Support!',
     'text.screening_link_pre' => 'Lien vers le dépistage / Link to Screening :',
     'text.screening_link' => 'UNF - Screening/Dépistage',
-    'text.completed_survey' => 'complété / completed',
-    'text.not_completed_survey' => 'non complété / not completed',
     'text.no_screening_link' => 'Pas de dépistage/No Screening Link',
     'text.requisition_link' => '',
     'text.admin_link' => '',
@@ -150,4 +148,6 @@ You cannot update your reservation because your participant\'s screening does no
     'config.logbook.operator.address.description' => 'Address that receives the reminders about incomplete logbook entries, for example the email address of a Slack channel',
     'config.link.to.logbook' => 'Logbook Link Template',
     'config.link.to.logbook.description' => 'Template of the link to the logbook entry. Placeholders: [LS_BASEURL], [LogbookSurveyID], [TOKEN], [session_name], [RA], [START_TIME], [END_TIME], [DATE], [ETHIC], [URL_ID], [URL_ID2]',
+    'config.link.to.screening.response' => 'Screening Response Link Template',
+    'config.link.to.screening.response.description' => 'Template of the link to a completed screening, as the read-only queXML PDF of its response in the LimeSurvey administration. Placeholders: [LS_BASEURL], [SurveyID], [RESPONSE_ID]. The default suits LimeSurvey 5 and 6; LimeSurvey 3 uses [LS_BASEURL]/index.php/admin/responses/sa/viewquexmlpdf/surveyid/[SurveyID]/id/[RESPONSE_ID]',
 ];

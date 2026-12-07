@@ -85,6 +85,29 @@ class RemoteControlTest extends TestBase
         $this->assertSame(5, $groups[0][0]->id);
     }
 
+    public function testExportedFlatRecordsAreRead()
+    {
+        $json = base64_encode('{"responses":[{"id":"11","submitdate":"2026-11-02 10:00:00","token":"REF-1"},{"id":"13","submitdate":"2026-11-03 10:00:00","token":"REF-1"}]}');
+        $remote = new RemoteControl('https://ls', 'user', 'pass', fn (string $method, array $params) => $json);
+
+        $groups = $remote->exportResponses('KEY', 12, 'REF-1', 'complete');
+
+        $this->assertCount(2, $groups);
+        $this->assertSame(11, RemoteControl::firstResponseId($groups[0]));
+        $this->assertSame(13, RemoteControl::firstResponseId($groups[1]));
+    }
+
+    public function testExportedRecordsKeyedByTheirIdAreRead()
+    {
+        $json = base64_encode('{"responses":[{"11":{"id":"11","token":"REF-1"}},{"13":{"id":"13","token":"REF-1"}}]}');
+        $remote = new RemoteControl('https://ls', 'user', 'pass', fn (string $method, array $params) => $json);
+
+        $groups = $remote->exportResponses('KEY', 12, 'REF-1', 'complete');
+
+        $this->assertSame(11, RemoteControl::firstResponseId($groups[0]));
+        $this->assertSame(13, RemoteControl::firstResponseId($groups[1]));
+    }
+
     public function testExportedResponsesHaveOneListPerGroup()
     {
         $json = base64_encode('{"responses":[[{"id":11},{"id":12}],[{"id":13}]]}');

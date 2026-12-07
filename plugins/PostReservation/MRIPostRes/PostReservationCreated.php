@@ -54,53 +54,55 @@ class PostReservationCreated extends MRIPostResNotifier
     private function storeCompletedScreening($reservationSeries, $instance, MriReservationContext $context, $lsClient, string $sessionKey, int $surveyId): void
     {
         $seriesId = $reservationSeries->SeriesId();
+        $token = $this->participantToken($context, $instance);
+        $phantom = $this->isPhantom($reservationSeries);
 
-        if ($this->isPhantom($reservationSeries)) {
+        if ($phantom) {
             Log::Debug('Validating screening because its a phantom');
             MriAttributeValues::set($seriesId, MriPostResSettings::screeningValidAttributeId(), '1');
             $responseIds = [0, 0];
         } else {
-            $responseIds = $this->screeningResponseIds($lsClient, $sessionKey, $context->screening->participantName, $surveyId);
+            $responseIds = $this->screeningResponseIds($lsClient, $sessionKey, $token, $surveyId);
         }
 
         MriAttributeValues::set(
             $seriesId,
             MriPostResSettings::logbookLinkAttributeId(),
-            $this->logbookLink($reservationSeries, $instance, $responseIds, $this->logbookToken($context, $instance))
+            $this->logbookLink($reservationSeries, $instance, $responseIds, $token)
         );
+
+        // a phantom has no screening, so it shows no screening link at all
+        if ($phantom) {
+            MriAttributeValues::remove($seriesId, MriPostResSettings::screeningLinkAttributeId());
+            return;
+        }
 
         MriAttributeValues::replaceIfPresent(
             $seriesId,
             MriPostResSettings::screeningLinkAttributeId(),
-            $this->completedScreeningLink($surveyId, $responseIds)
+            $this->completedScreeningLink($surveyId, $responseIds, $token)
         );
     }
 
     private function storePendingScreening($reservationSeries, $instance, MriReservationContext $context, int $surveyId): void
     {
-        $seriesId = $reservationSeries->SeriesId();
-        $linkText = MriMessages::text(MriMessages::SCREENING_LINK_TEXT);
-        // a later visit shares the participant of its study, so the link must carry that participant's token
-        $token = $context->screening->participantToken ?? $instance->ReferenceNumber();
-        $baseUrl = MriPostResSettings::lsBaseUrl();
-
-        if ($context->showScreeningLink) {
-            $url = ScreeningLinks::indexedSurveyTokenUrl($baseUrl, $surveyId, $token);
-            echo MriMessages::text(MriMessages::SCREENING_LINK_PRE_TEXT)
-                . '<a href="' . $url . '">' . $linkText . '</a><br>';
-
-            MriAttributeValues::replaceIfPresent(
-                $seriesId,
-                MriPostResSettings::screeningLinkAttributeId(),
-                ScreeningLinks::surveyTokenUrl($baseUrl, $surveyId, $token)
-            );
+        // no survey to fill (the screening was cancelled): the stored link is left as it is
+        if (!$context->showScreeningLink) {
             return;
         }
 
-        $this->replaceScreeningLinkUnlessCompleted(
-            $seriesId,
-            $surveyId,
-            ScreeningLinks::notCompletedText($linkText, MriMessages::text(MriMessages::NOT_COMPLETED_SURVEY_TEXT))
+        $linkText = MriMessages::text(MriMessages::SCREENING_LINK_TEXT);
+        $token = $this->participantToken($context, $instance);
+        $baseUrl = MriPostResSettings::lsBaseUrl();
+
+        $url = ScreeningLinks::indexedSurveyTokenUrl($baseUrl, $surveyId, $token);
+        echo MriMessages::text(MriMessages::SCREENING_LINK_PRE_TEXT)
+            . '<a href="' . $url . '">' . $linkText . '</a><br>';
+
+        MriAttributeValues::replaceIfPresent(
+            $reservationSeries->SeriesId(),
+            MriPostResSettings::screeningLinkAttributeId(),
+            ScreeningLinks::surveyTokenUrl($baseUrl, $surveyId, $token)
         );
     }
 }

@@ -214,6 +214,44 @@ class LimesurveyScreeningValidationTest extends TestBase
         $this->assertSame([self::MSG_UNAVAILABLE], $result->GetErrors());
     }
 
+    /**
+     * The logbook entry of an update is written once it is saved, so an update is refused when it could not be.
+     */
+    public function testUpdateIsDeniedWhenTheLogbookIsNotReady()
+    {
+        $check = fn () => throw new RuntimeException('Invalid Column names supplied');
+
+        $result = $this->validation($this->validBase(), true, $this->gatewayReturning(false), null, $this->reservationsReturning([self::RESOURCE]), $check)
+            ->Validate($this->series([self::RESOURCE], 'ANT_001', referenceNumber: 'REF-1'));
+
+        $this->assertFalse($result->CanBeSaved());
+        $this->assertSame([self::MSG_UNAVAILABLE], $result->GetErrors());
+    }
+
+    public function testUpdateIsAllowedOnceTheLogbookIsChecked()
+    {
+        $checks = 0;
+        $check = function () use (&$checks): void {
+            $checks++;
+        };
+
+        $result = $this->validation($this->validBase(), true, $this->gatewayReturning(false), null, $this->reservationsReturning([self::RESOURCE]), $check)
+            ->Validate($this->series([self::RESOURCE], 'ANT_001', referenceNumber: 'REF-1'));
+
+        $this->assertTrue($result->CanBeSaved());
+        $this->assertSame(1, $checks);
+    }
+
+    public function testNewReservationDoesNotCheckTheLogbook()
+    {
+        $check = fn () => throw new RuntimeException('not expected');
+
+        $result = $this->validation($this->validBase(), false, $this->gatewayReturning(false), null, null, $check)
+            ->Validate($this->series([self::RESOURCE], 'ANT_001'));
+
+        $this->assertTrue($result->CanBeSaved());
+    }
+
     public function testRenamingAnUpdateToAnExistingParticipantIsDenied()
     {
         $gateway = $this->createMock(LimesurveyParticipantGateway::class);
@@ -315,7 +353,8 @@ class LimesurveyScreeningValidationTest extends TestBase
         bool $isUpdate,
         LimesurveyParticipantGateway $gateway,
         ?callable $fetcher = null,
-        ?IReservationRepository $reservations = null
+        ?IReservationRepository $reservations = null,
+        ?callable $checkLogbook = null
     ): LimesurveyScreeningValidation {
         $studies = fn (): StudyCatalog => StudyCatalog::fromDownload(self::URL, 3600, $this->cacheFile, $fetcher ?? fn (string $url): ?string => self::JSON);
 
@@ -337,7 +376,9 @@ class LimesurveyScreeningValidationTest extends TestBase
             $isUpdate,
             $studies,
             $rules,
-            $reservations ?? $this->createMock(IReservationRepository::class)
+            $reservations ?? $this->createMock(IReservationRepository::class),
+            null,
+            $checkLogbook
         );
     }
 

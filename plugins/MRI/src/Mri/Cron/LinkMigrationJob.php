@@ -20,9 +20,11 @@ use LibreBooking\Mri\Settings;
  *
  * Every future reservation of the monitored resources is checked against LimeSurvey and its links are rebuilt the way
  * the post-reservation notifiers and the valid screening cron write them:
- *  - a phantom reservation has no screening participant, so its screening link says the screening is completed;
- *  - a screened reservation links to the answers of its screening (or says completed when it has none);
- *  - a reservation still to be screened links to the survey token page, or says not completed when no link is due.
+ *  - a phantom reservation has no screening, so its screening link is removed;
+ *  - a screened reservation links to the queXML PDF of its screening response, or to the survey of its token when the
+ *    response cannot be found;
+ *  - a reservation still to be screened links to the survey token page of its participant, which a later visit of a
+ *    multi-session study shares with the first visit.
  * The logbook link is only built for reservations whose screening is completed, like the notifiers do.
  *
  * A non-phantom reservation without a screening participant in LimeSurvey is reported and left unchanged. LimeSurvey is
@@ -105,7 +107,7 @@ final class LinkMigrationJob
     }
 
     /**
-     * @param array{screening: string, logbook: ?string} $links
+     * @param array{screening: string, logbook: ?string} $links null leaves the link alone, '' removes it
      * @param callable(string, string=): array{reference: string, session: string, outcome: string, detail: string} $row
      * @return array{reference: string, session: string, outcome: string, detail: string}
      */
@@ -122,12 +124,18 @@ final class LinkMigrationJob
             if ($wanted === null || $attributeId === 0) {
                 continue;
             }
-            if ($this->attributes->read($reservation->seriesId, $attributeId) === $wanted) {
+            $current = $this->attributes->read($reservation->seriesId, $attributeId);
+            if ($current === $wanted || ($wanted === '' && ($current === null || $current === ''))) {
                 continue;
             }
 
             $changes[] = $name . ' link';
-            if ($apply) {
+            if (!$apply) {
+                continue;
+            }
+            if ($wanted === '') {
+                $this->attributes->remove($reservation->seriesId, $attributeId);
+            } else {
                 $this->attributes->set($reservation->seriesId, $attributeId, $wanted);
             }
         }
@@ -143,7 +151,8 @@ final class LinkMigrationJob
     private function phantomLinks(MriReservation $reservation): array
     {
         return [
-            'screening' => ScreeningLinks::completedText($this->settings->screeningLinkText, $this->settings->completedText),
+            // a phantom has no screening, so it shows no screening link at all
+            'screening' => '',
             'logbook' => $this->logbookUrl($reservation, null, [0, 0]),
         ];
     }
@@ -156,21 +165,22 @@ final class LinkMigrationJob
         $responseIds = $this->responseIds($sessionKey, (string) $state->participantToken);
 
         return [
+            // the PDF of the response, or the survey of the token when its response cannot be found
             'screening' => $responseIds[0] > 0
-                ? ScreeningLinks::responseUrl($this->settings->lsBaseUrl, $this->settings->screeningSurveyId, $responseIds[0])
-                : ScreeningLinks::completedText($this->settings->screeningLinkText, $this->settings->completedText),
+                ? ScreeningLinks::responseUrl($this->settings->screeningResponseLink, $this->settings->lsBaseUrl, $this->settings->screeningSurveyId, $responseIds[0])
+                : $this->pendingScreeningLink($reservation, $state),
             'logbook' => $this->logbookUrl($reservation, $state, $responseIds),
         ];
     }
 
     private function pendingScreeningLink(MriReservation $reservation, ScreeningState $state): string
     {
-        // a later visit of a multi-session study is covered by the first visit, so it has no link of its own
-        if ($state->isMultiX) {
-            return ScreeningLinks::notCompletedText($this->settings->screeningLinkText, $this->settings->notCompletedText);
-        }
-
-        return ScreeningLinks::surveyTokenUrl($this->settings->lsBaseUrl, $this->settings->screeningSurveyId, $reservation->referenceNumber);
+        // a later visit of a multi-session study shares the participant, so filling it screens every visit
+        return ScreeningLinks::surveyTokenUrl(
+            $this->settings->lsBaseUrl,
+            $this->settings->screeningSurveyId,
+            $state->participantToken ?? $reservation->referenceNumber
+        );
     }
 
     private function participantExists(string $sessionKey, string $token): bool

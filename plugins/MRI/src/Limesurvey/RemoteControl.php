@@ -149,7 +149,22 @@ final class RemoteControl
         $decoded = json_decode((string) base64_decode(is_string($answer) ? $answer : ''));
         $groups = is_object($decoded) && isset($decoded->responses) ? (array) $decoded->responses : [];
 
-        return array_values(array_map(fn ($group): array => array_values((array) $group), $groups));
+        return array_values(array_map(fn ($group): array => self::recordsOf($group), $groups));
+    }
+
+    /**
+     * The response records of one exported group, whatever the layout of the LimeSurvey version: a flat record
+     * {"id": 5, ...}, a record keyed by its id {"5": {"id": 5, ...}}, or a list of records [{"id": 5, ...}].
+     *
+     * @return list<object>
+     */
+    private static function recordsOf(mixed $group): array
+    {
+        if (is_object($group) && isset($group->id) && !is_object($group->id)) {
+            return [$group];
+        }
+
+        return array_values(array_filter((array) $group, 'is_object'));
     }
 
     /**
@@ -192,6 +207,17 @@ final class RemoteControl
     public function listQuestions(string $sessionKey, int $surveyId): array
     {
         return (array) $this->call('list_questions', [$sessionKey, $surveyId]);
+    }
+
+    /**
+     * The response fields of the survey, keyed by their column name in the response table, each with the code of
+     * its question ("title") and, for a subquestion or an "other" field, its own code ("aid").
+     *
+     * @return array<string, mixed>
+     */
+    public function fieldmap(string $sessionKey, int $surveyId): array
+    {
+        return (array) $this->call('get_fieldmap', [$sessionKey, $surveyId]);
     }
 
     /**

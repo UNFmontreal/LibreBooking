@@ -39,7 +39,18 @@ abstract class MRIPostResNotifier implements IReservationNotificationService
     {
         $context = $this->monitoredContext($reservationSeries);
         if ($context !== null) {
-            $this->process($reservationSeries, $context);
+            try {
+                $this->process($reservationSeries, $context);
+            } catch (RuntimeException $ex) {
+                // the reservation is saved already: the pre-reservation validation checked LimeSurvey to block the
+                // change when it is unavailable, so a failure here is only logged for the team to fix by hand
+                Log::Error(
+                    '%s could not complete the LimeSurvey work of reservation series %s. Error=%s',
+                    static::class,
+                    $reservationSeries->SeriesId(),
+                    $ex->getMessage()
+                );
+            }
         }
 
         $this->base->Notify($reservationSeries);
@@ -107,12 +118,13 @@ abstract class MRIPostResNotifier implements IReservationNotificationService
     protected function logbookAnswers($lsClient, string $sessionKey, string $token, array $values): array
     {
         $surveyId = MriPostResSettings::logbookSurveyId();
-        $questions = new LogbookQuestions(
-            $surveyId,
-            sys_get_temp_dir() . '/librebooking-logbook-questions-' . sha1(MriPostResSettings::lsBaseUrl() . $surveyId) . '.json'
-        );
+        $questions = LogbookQuestions::forSurvey(MriPostResSettings::lsBaseUrl(), $surveyId);
 
-        return ['token' => $token] + $questions->answers($values, fn () => $lsClient->listQuestions($sessionKey, $surveyId));
+        return ['token' => $token] + $questions->answers(
+            $values,
+            fn () => $lsClient->listQuestions($sessionKey, $surveyId),
+            fn () => $lsClient->fieldmap($sessionKey, $surveyId)
+        );
     }
 
     /**
@@ -180,69 +192,64 @@ abstract class MRIPostResNotifier implements IReservationNotificationService
     }
 
     /**
-     * Replaces the screening link, unless it marks the screening as completed already.
-     */
-    protected function replaceScreeningLinkUnlessCompleted(int $seriesId, int $surveyId, string $link): void
-    {
-        $attributeId = MriPostResSettings::screeningLinkAttributeId();
-        $current = MriAttributeValues::read($seriesId, $attributeId);
-        $completedText = ScreeningLinks::completedText(
-            MriMessages::text(MriMessages::SCREENING_LINK_TEXT),
-            MriMessages::text(MriMessages::COMPLETED_SURVEY_TEXT)
-        );
-        if ($current !== null && ScreeningLinks::isCompleted($current, $completedText, MriPostResSettings::lsBaseUrl(), $surveyId)) {
-            return;
-        }
-
-        MriAttributeValues::replaceIfPresent($seriesId, $attributeId, $link);
-    }
-
-    /**
-     * The link to store once the screening is completed: its answers, or plain text when it has none (a phantom).
+     * The link to store once the screening of a (non-phantom) reservation is completed: the queXML PDF of its
+     * response, or the survey of the participant's token when no response is found (an error is logged then).
      *
      * @param int[] $responseIds [first, second] screening response ids, 0 when a response does not exist
+     * @param string $token the participant's token, see participantToken()
      */
-    protected function completedScreeningLink(int $surveyId, array $responseIds): string
+    protected function completedScreeningLink(int $surveyId, array $responseIds, string $token): string
     {
         if ($responseIds[0] > 0) {
-            return ScreeningLinks::responseUrl(MriPostResSettings::lsBaseUrl(), $surveyId, $responseIds[0]);
+            return ScreeningLinks::responseUrl(
+                MriPostResSettings::screeningResponseLinkTemplate(),
+                MriPostResSettings::lsBaseUrl(),
+                $surveyId,
+                $responseIds[0]
+            );
         }
 
-        return ScreeningLinks::completedText(
-            MriMessages::text(MriMessages::SCREENING_LINK_TEXT),
-            MriMessages::text(MriMessages::COMPLETED_SURVEY_TEXT)
-        );
+        return ScreeningLinks::surveyTokenUrl(MriPostResSettings::lsBaseUrl(), $surveyId, $token);
     }
 
     /**
      * Looks up the first two complete screening responses of the participant, used as the logbook link ids.
      *
+     * The responses are found by the participant's token, not by its name: a participant name used by an earlier
+     * reservation matches several participants, and LimeSurvey then returns none.
+     *
      * @param RemoteControl $lsClient LimeSurvey remote control client
+     * @param string $token the participant's token, see participantToken()
      * @param bool $removeIncomplete delete the incomplete responses when the participant has more than two groups
      * @return int[] [first, second], 0 when a response does not exist
      */
-    protected function screeningResponseIds($lsClient, string $sessionKey, string $participantName, int $surveyId, bool $removeIncomplete = false): array
+    protected function screeningResponseIds($lsClient, string $sessionKey, string $token, int $surveyId, bool $removeIncomplete = false): array
     {
         $ids = [0, 0];
 
-        $participant = $lsClient->participant($sessionKey, $surveyId, ['firstname' => $participantName]);
-        if ($participant === null) {
-            return $ids;
-        }
-
-        $responses = $lsClient->responseIds($sessionKey, $surveyId, $participant['token']);
+        $responses = $lsClient->responseIds($sessionKey, $surveyId, $token);
         if (count($responses) === 1) {
             return [$responses[0], 0];
         }
         if (empty($responses)) {
+            Log::Error('MRI: the screening of token %s is completed, but survey %d has no response for that token', $token, $surveyId);
             return $ids;
         }
 
-        $complete = $lsClient->exportResponses($sessionKey, $surveyId, $participant['token'], 'complete');
+        $complete = $lsClient->exportResponses($sessionKey, $surveyId, $token, 'complete');
         $ids = [RemoteControl::firstResponseId($complete[0] ?? []) ?? 0, RemoteControl::firstResponseId($complete[1] ?? []) ?? 0];
+        if ($ids[0] === 0) {
+            Log::Error(
+                'MRI: survey %d has the responses %s for token %s, but none could be read as complete (%d exported groups)',
+                $surveyId,
+                implode(',', $responses),
+                $token,
+                count($complete)
+            );
+        }
 
         if ($removeIncomplete && count($complete) > 2) {
-            foreach ($lsClient->exportResponses($sessionKey, $surveyId, $participant['token'], 'incomplete') as $group) {
+            foreach ($lsClient->exportResponses($sessionKey, $surveyId, $token, 'incomplete') as $group) {
                 $responseId = RemoteControl::firstResponseId($group);
                 if ($responseId !== null) {
                     $lsClient->deleteResponse($sessionKey, $surveyId, $responseId);
@@ -279,10 +286,10 @@ abstract class MRIPostResNotifier implements IReservationNotificationService
     }
 
     /**
-     * The token of the logbook link: the participant of the screening, so a later visit shares the logbook of its
-     * study like it shares the screening; the reservation's own reference otherwise.
+     * The token of the screening participant, which carries the survey link, the responses and the logbook link.
+     * A later visit shares the participant of its study; any other reservation is screened under its own reference.
      */
-    protected function logbookToken(MriReservationContext $context, $instance): string
+    protected function participantToken(MriReservationContext $context, $instance): string
     {
         return $context->screening->participantToken ?? $instance->ReferenceNumber();
     }
@@ -293,7 +300,7 @@ abstract class MRIPostResNotifier implements IReservationNotificationService
      * @param ReservationSeries|ExistingReservationSeries $series
      * @param Reservation $instance
      * @param int[] $responseIds screening response ids, [0] and [1]
-     * @param string $token the logbook token, see logbookToken()
+     * @param string $token the logbook token, see participantToken()
      */
     protected function logbookLink($series, $instance, array $responseIds, string $token): string
     {

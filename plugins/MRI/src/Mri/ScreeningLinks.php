@@ -7,6 +7,9 @@ namespace LibreBooking\Mri;
 /**
  * Values stored in the screening custom attribute of a reservation.
  *
+ * The screening link leads to the survey to fill while the screening is open, and to the read-only queXML PDF of the
+ * response once it is completed. A phantom has no screening and no screening link.
+ *
  * Attributes hold plain text or a plain URL. Templates escape the value and turn URLs into links on display,
  * so no HTML is stored.
  */
@@ -29,39 +32,17 @@ final class ScreeningLinks
     }
 
     /**
-     * The answers of the screening in the LimeSurvey data entry, stored as the screening link once it is completed.
+     * The response of the screening in the LimeSurvey administration, stored as the screening link once it is
+     * completed.
+     *
+     * @param string $template the link.to.screening.response setting, with [LS_BASEURL], [SurveyID] and [RESPONSE_ID]
      */
-    public static function responseUrl(string $baseUrl, int $surveyId, int $responseId): string
+    public static function responseUrl(string $template, string $baseUrl, int $surveyId, int $responseId): string
     {
-        return self::responseUrlPrefix($baseUrl, $surveyId) . $responseId;
-    }
-
-    /**
-     * Screening text once the participant has completed the screening, when there is no response to link to.
-     */
-    public static function completedText(string $screeningText, string $completedText): string
-    {
-        return $screeningText . ' ' . $completedText;
-    }
-
-    /**
-     * Screening text when the participant has not been screened.
-     */
-    public static function notCompletedText(string $screeningText, string $notCompletedText): string
-    {
-        return $screeningText . ' ' . $notCompletedText;
-    }
-
-    /**
-     * Whether a stored screening link marks the screening as completed: a link to its answers, or the completed text.
-     */
-    public static function isCompleted(string $link, string $completedText, string $baseUrl, int $surveyId): bool
-    {
-        return $link === $completedText || str_starts_with($link, self::responseUrlPrefix($baseUrl, $surveyId));
-    }
-
-    private static function responseUrlPrefix(string $baseUrl, int $surveyId): string
-    {
-        return $baseUrl . '/index.php/admin/dataentry/sa/editdata/subaction/edit/surveyid/' . $surveyId . '/id/';
+        return strtr($template, [
+            '[LS_BASEURL]' => $baseUrl,
+            '[SurveyID]' => (string) $surveyId,
+            '[RESPONSE_ID]' => (string) $responseId,
+        ]);
     }
 }

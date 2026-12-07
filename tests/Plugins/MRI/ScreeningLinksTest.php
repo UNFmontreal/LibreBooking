@@ -9,6 +9,8 @@ use TestBase;
 
 class ScreeningLinksTest extends TestBase
 {
+    private const RESPONSE_LINK = '[LS_BASEURL]/index.php/responses/viewquexmlpdf?surveyId=[SurveyID]&id=[RESPONSE_ID]';
+
     public function testSurveyTokenUrlIsStoredWithoutIndexPhp()
     {
         $this->assertSame('https://ls/12/token/REF-1', ScreeningLinks::surveyTokenUrl('https://ls', 12, 'REF-1'));
@@ -19,38 +21,19 @@ class ScreeningLinksTest extends TestBase
         $this->assertSame('https://ls/index.php/12/token/REF-1', ScreeningLinks::indexedSurveyTokenUrl('https://ls', 12, 'REF-1'));
     }
 
-    public function testResponseUrlLeadsToTheAnswersInTheDataEntry()
+    public function testResponseUrlLeadsToTheQuexmlPdfOfTheResponse()
     {
         $this->assertSame(
-            'https://ls/index.php/admin/dataentry/sa/editdata/subaction/edit/surveyid/12/id/345',
-            ScreeningLinks::responseUrl('https://ls', 12, 345)
+            'https://ls/index.php/responses/viewquexmlpdf?surveyId=12&id=345',
+            ScreeningLinks::responseUrl(self::RESPONSE_LINK, 'https://ls', 12, 345)
         );
     }
 
-    public function testCompletedTextIsPlainText()
+    public function testResponseUrlFollowsTheConfiguredTemplate()
     {
-        $this->assertSame('Screen Done', ScreeningLinks::completedText('Screen', 'Done'));
-    }
-
-    public function testNotCompletedTextIsPlainText()
-    {
-        $this->assertSame('Screen Not done', ScreeningLinks::notCompletedText('Screen', 'Not done'));
-    }
-
-    public function testResponseUrlAndCompletedTextMarkACompletedScreening()
-    {
-        $this->assertTrue(ScreeningLinks::isCompleted(ScreeningLinks::responseUrl('https://ls', 12, 5), 'Screen Done', 'https://ls', 12));
-        $this->assertTrue(ScreeningLinks::isCompleted('Screen Done', 'Screen Done', 'https://ls', 12));
-    }
-
-    public function testOpenScreeningLinksAreNotCompleted()
-    {
-        $this->assertFalse(ScreeningLinks::isCompleted(ScreeningLinks::surveyTokenUrl('https://ls', 12, 'REF-1'), 'Screen Done', 'https://ls', 12));
-        $this->assertFalse(ScreeningLinks::isCompleted(ScreeningLinks::notCompletedText('Screen', 'Not done'), 'Screen Done', 'https://ls', 12));
-    }
-
-    public function testResponseOfAnotherSurveyDoesNotMarkTheScreeningCompleted()
-    {
-        $this->assertFalse(ScreeningLinks::isCompleted(ScreeningLinks::responseUrl('https://ls', 99, 5), 'Screen Done', 'https://ls', 12));
+        $this->assertSame(
+            'https://ls/index.php/admin/responses/sa/viewquexmlpdf/surveyid/12/id/345',
+            ScreeningLinks::responseUrl('[LS_BASEURL]/index.php/admin/responses/sa/viewquexmlpdf/surveyid/[SurveyID]/id/[RESPONSE_ID]', 'https://ls', 12, 345)
+        );
     }
 }

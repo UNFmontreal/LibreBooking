@@ -155,6 +155,16 @@ class LimesurveyScreeningPreConfigKeys extends PluginConfigKeys
     public const LINK_TO_LOGBOOK = ['key' => 'link.to.logbook', 'type' => 'string', 'default' => '', 'section' => self::SECTION];
 
     /**
+     * The read-only queXML PDF of a screening response in the LimeSurvey administration.
+     */
+    public const LINK_TO_SCREENING_RESPONSE = [
+        'key' => 'link.to.screening.response',
+        'type' => 'string',
+        'default' => '[LS_BASEURL]/index.php/responses/viewquexmlpdf?surveyId=[SurveyID]&id=[RESPONSE_ID]',
+        'section' => self::SECTION,
+    ];
+
+    /**
      * The keys with the labels and descriptions of the language file.
      *
      * @return list<ConfigKey>

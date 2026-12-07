@@ -28,7 +28,14 @@ class LimesurveyScreeningValidation implements IReservationValidationService
     private ?ScreeningPlanner $planner;
 
     /**
+     * @var (callable(): void)|null
+     */
+    private $checkLogbook;
+
+    /**
      * @param ScreeningPlanner|null $planner plans the LimeSurvey changes; without one no context is attached
+     * @param (callable(): void)|null $checkLogbook throws a RuntimeException when the logbook entry of an update could
+     *        not be written, so the update is refused before it is saved
      */
     public function __construct(
         IReservationValidationService $serviceToDecorate,
@@ -37,7 +44,8 @@ class LimesurveyScreeningValidation implements IReservationValidationService
         callable $studies,
         LimesurveyScreeningRules $rules,
         IReservationRepository $reservations,
-        ?ScreeningPlanner $planner = null
+        ?ScreeningPlanner $planner = null,
+        ?callable $checkLogbook = null
     ) {
         $this->serviceToDecorate = $serviceToDecorate;
         $this->settings = $settings;
@@ -46,6 +54,7 @@ class LimesurveyScreeningValidation implements IReservationValidationService
         $this->rules = $rules;
         $this->reservations = $reservations;
         $this->planner = $planner;
+        $this->checkLogbook = $checkLogbook;
     }
 
     public function Validate($series, $retryParameters = null)
@@ -108,6 +117,11 @@ class LimesurveyScreeningValidation implements IReservationValidationService
 
             if ($this->planner !== null) {
                 MriReservationContext::attach($series, $this->plan($series, $stored, $match, $studies, $request));
+            }
+
+            // an update may add a logbook entry once saved, so LimeSurvey must be ready for it now
+            if ($this->isUpdate && $this->checkLogbook !== null) {
+                ($this->checkLogbook)();
             }
         } catch (RuntimeException $ex) {
             Log::Error('LimesurveyScreeningPre could not complete screening. Error=%s', $ex->getMessage());
