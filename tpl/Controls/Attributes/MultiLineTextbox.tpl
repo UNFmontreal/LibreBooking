@@ -13,9 +13,9 @@
             {/if}</label>
     {/if}
     {if $readonly}
-        <span class="attributeValue {$class}">{$linkedValue}</span>
+        <span class="attributeValue {$class}">{$linkedValue|nl2br}</span>
 	{elseif isset($showLinks) && $showLinks && empty($searchmode) && $valueHasLink}
-		<span class="attributeValue {$class}">{$linkedValue}</span>
+		<span class="attributeValue {$class}">{$linkedValue|nl2br}</span>
 		<input type="hidden" id="{$attributeId}" name="{$attributeName}" value="{$escapedValue}" />
     {else}
         <div class="position-relative">

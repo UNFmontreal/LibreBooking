@@ -39,8 +39,8 @@ class LogbookQuestionsTest extends TestBase
 
     public function testQuestionsListedWithAnIdKeyAreSupported()
     {
+        // the first question of the survey, listed with "id" instead of "qid"
         $survey = [['id' => 9, 'gid' => 4, 'title' => 'comments', 'parent_qid' => 0]] + $this->survey();
-        unset($survey[0]['qid']);
 
         $answers = $this->questions()->answers([LogbookQuestions::COMMENTS => 'hi'], fn () => $survey);
 

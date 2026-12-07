@@ -50,8 +50,10 @@ class PreReservationChainTest extends TestBase
 
         $chain = $this->chain('', $built, $base);
 
-        $this->assertSame('LimesurveyScreeningPre', $chain->CreatePreAddService($this->fakeUser)->plugin);
-        $this->assertSame(['OffHours', 'EnforceStudiesName'], $chain->CreatePreAddService($this->fakeUser)->innerPlugins);
+        $service = $this->described($chain->CreatePreAddService($this->fakeUser));
+
+        $this->assertSame('LimesurveyScreeningPre', $service['plugin']);
+        $this->assertSame(['OffHours', 'EnforceStudiesName'], $service['innerPlugins']);
     }
 
     public function testEveryServiceComesFromTheOutermostPlugin()
@@ -60,8 +62,8 @@ class PreReservationChainTest extends TestBase
         $chain = $this->chain('', $built);
 
         foreach (['Add', 'Update', 'Delete', 'Approval', 'Checkin', 'Checkout'] as $action) {
-            $service = $chain->{"CreatePre{$action}Service"}($this->fakeUser);
-            $this->assertSame('LimesurveyScreeningPre', $service->plugin, $action);
+            $service = $this->described($chain->{"CreatePre{$action}Service"}($this->fakeUser));
+            $this->assertSame('LimesurveyScreeningPre', $service['plugin'], $action);
         }
     }
 
@@ -76,6 +78,16 @@ class PreReservationChainTest extends TestBase
 
         $this->assertSame($service, $chain->CreatePreAddService($this->fakeUser));
         $this->assertSame([], $built);
+    }
+
+    /**
+     * The plugin that built a fake service, and the plugins it decorates, in the order they run.
+     *
+     * @return array{plugin: string, innerPlugins: list<string>}
+     */
+    private function described(object $service): array
+    {
+        return get_object_vars($service);
     }
 
     /**
