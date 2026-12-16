@@ -88,8 +88,8 @@ class LibreBookingReservationSource
             ownerEmail: (string) $owner->EmailAddress(),
             ownerFirstName: (string) $owner->FirstName(),
             ownerLastName: (string) $owner->LastName(),
-            start: $this->inTimezone($item->GetStartDate()->Timestamp(), $timezone),
-            end: $this->inTimezone($item->GetEndDate()->Timestamp(), $timezone),
+            start: $this->inTimezone((int) $item->GetStartDate()->Timestamp(), $timezone),
+            end: $this->inTimezone((int) $item->GetEndDate()->Timestamp(), $timezone),
             statusId: (int) $series->StatusId(),
             logbookLink: (string) $series->GetAttributeValue($this->settings->logbookLinkAttributeId),
         );
